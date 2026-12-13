@@ -114,6 +114,12 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 > 用 $xg-drawio 把订单示例的第二页导出成 SVG，再把两页合成一份 PDF。不要改源文件。
 
+同样是讲订单，如果想让读者看懂订单表和订单明细表是怎么关联的，就可以画一张 ER 图。我把用 `xg-drawio` 画的 **6 种技术图** 拼在了一起，大家可以对比着看。
+
+<p align="center"><a href="docs/order-diagrams.png"><img src="docs/order-diagrams.png" width="680" alt="一笔订单，六张技术图。用架构图、流程图、时序图、状态图、ER 图和思维导图分别展示商城服务、缓存读取、支付通知、订单流转、订单与明细的关系和订单信息"></a></p>
+
+想自己改改看？下载[这 6 张图的 draw.io 源文件](skills/xg-drawio/examples/order-diagrams.drawio)。第 1 页是拼图，第 2～7 页每页一张图，可以单独修改和导出。
+
 生成 `.drawio` 文件不需要接入绘图模型。自动导出 PNG、SVG 或 PDF 需要本机安装 draw.io 桌面版。项目里还附了[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)，都只用 Python 3.9+ 标准库。
 
 ### 配图风格选择

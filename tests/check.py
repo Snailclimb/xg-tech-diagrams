@@ -22,7 +22,7 @@ ART = "skills/xg-tech-diagrams"
 DRAW = "skills/xg-drawio"
 GALLERY = f"{ART}/gallery/index.html"
 README_PREVIEW = f"{ART}/assets/readme/gallery.png"
-DIAGRAMS = ("cache-read", "order-lifecycle")
+DIAGRAMS = ("cache-read", "order-lifecycle", "order-diagrams")
 PREVIEWS = {f"docs/{name}.png" for name in DIAGRAMS}
 IDS = """whiteboard engineering editorial duotone-swimlane highlighter-notes flat-cartoon
 warm-paper-knowledge pixel-art isometric editorial-collage cream-pixel-comic
