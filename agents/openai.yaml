@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文技术配图"
+  short_description: "为中文技术文章选画风、写绘图提示词，生成或检查流程图与架构图"
+  default_prompt: "用 $xg-tech-diagrams 为这段技术说明推荐两种配图风格，解释各自适合展示的关系，先不生图。"
