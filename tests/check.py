@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
 import zipfile
 from html import unescape
 from html.parser import HTMLParser
@@ -22,6 +23,8 @@ ART = "skills/xg-tech-diagrams"
 DRAW = "skills/xg-drawio"
 GALLERY = f"{ART}/gallery/index.html"
 README_PREVIEW = f"{ART}/assets/readme/gallery.png"
+LOGOS = {f"{ART}/assets/brand/{name}.svg"
+         for name in ("logo", "logo-horizontal", "logo-horizontal-dark")}
 DIAGRAMS = ("cache-read", "order-lifecycle", "order-diagrams")
 PREVIEWS = {f"docs/{name}.png" for name in DIAGRAMS}
 IDS = """whiteboard engineering editorial duotone-swimlane highlighter-notes flat-cartoon
@@ -46,6 +49,7 @@ CORE.update(f"{DRAW}/{file}" for file in (
     "references/xml-and-layout.md", "scripts/check_drawio.py", "scripts/export_drawio.py",
     "scripts/edit_page.py"))
 CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
+CORE.update(LOGOS)
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
 IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 4, "illustrated-encyclopedia": 2}
@@ -72,6 +76,16 @@ def read(name):
 
 def check_content(name):
     body = read(name)
+    if name in LOGOS:
+        # The SVG namespace identifies the format. Keep external resources disallowed.
+        namespace = urlunsplit(("http", "www" + ".w3.org", "/2000/svg", "", ""))
+        svg = ET.fromstring(body)
+        require(svg.tag == f"{{{namespace}}}svg" and svg.get("viewBox"), f"Invalid logo: {name}")
+        shapes = {f"{{{namespace}}}{tag}" for tag in ("svg", "title", "g", "path", "rect", "circle")}
+        require(all(node.tag in shapes and not any(
+            key.lower().startswith("on") or key.endswith("href") or "url(" in value.lower()
+            for key, value in node.attrib.items()) for node in svg.iter()), f"Check SVG content: {name}")
+        body = body.replace(f'xmlns="{namespace}"', "", 1)
     if name == "README.md":
         # Match whole URLs before normalization, including a bare URL at end of line.
         body, count = re.subn(rf"(?<!\S){re.escape(REPO_URL)}(?!\S)", "", body)
@@ -136,6 +150,10 @@ class Links(HTMLParser):
         for field in ("src", "href"):
             if field in attrs:
                 self.links.append(attrs[field])
+        if "srcset" in attrs:
+            for candidate in attrs["srcset"].split(","):
+                require(candidate.strip(), "Empty image candidate")
+                self.links.append(candidate.split()[0])
 
     def handle_data(self, data):
         if self.in_catalog:

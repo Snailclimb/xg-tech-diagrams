@@ -8,6 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="在本地筛选技术配图风格，比较已有样图，按实际正文宽度试读。">
 <title>技术配图风格库 · XG Tech Diagrams</title>
+<link rel="icon" type="image/svg+xml" href="../assets/brand/logo.svg">
 <style>
 :root{
   --ink:#202922;--sub:#58645e;--quiet:#66726b;--edge:#e1e6e2;--panel:#f5f7f5;
@@ -48,9 +49,9 @@ button.soft:hover:not(:disabled){background:#d8ecdf}
   background:#f3f6f3;border-right:1px solid var(--edge);padding:0 16px 16px;overflow-y:auto;z-index:5
 }
 .brand{gap:11px;justify-content:flex-start;padding:30px 10px 31px}
-.brand svg{width:36px;height:36px}
+.brand img{flex:none}
 .brand b{display:block;font-size:18px;letter-spacing:.025em;line-height:1.3}
-.brand small{display:block;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--quiet);margin-top:3px}
+.brand small{display:block;font-size:10px;font-weight:600;line-height:1.4;letter-spacing:.05em;white-space:nowrap;color:var(--quiet);margin-top:3px}
 .navitem{border-radius:9px;width:100%;justify-content:flex-start;padding:0 13px;min-height:43px;margin-bottom:3px;gap:12px;color:#414f46;font-size:14px}
 .navitem svg{color:#59695f}
 .navitem .count{margin-left:auto;font:500 12px/1 ui-monospace,Menlo,monospace;color:var(--quiet)}
@@ -260,7 +261,8 @@ details[open] p{margin:9px 0}
 @media(max-width:1320px){
  .brand{gap:8px;padding-inline:6px}
  .brand b{font-size:16px}
- .brand svg{width:31px;height:31px}
+ .brand img{width:32px;height:32px}
+ .brand small{font-size:9px;letter-spacing:.035em}
 }
 .fav{margin-right:0}
 .info .fav{min-width:32px;width:32px}
@@ -297,7 +299,6 @@ details[open] p{margin:9px 0}
  #rail{padding-inline:11px}
  .brand{padding-inline:6px}
  .brand b{font-size:16px}
- .brand svg{width:30px}
  #list.dense{--cols:3}
  .dense .art{height:clamp(235px,22vw,340px)}
  .tabs button{padding-inline:10px;font-size:13px}
@@ -511,7 +512,7 @@ details[open] p{margin:9px 0}
 <aside id="rail" aria-label="风格导航">
   <div class="railbrand">
     <a class="brand" href="#all" data-action="reset">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#174e3c" d="M2 10 17 4v23L2 34z"/><path fill="#5f9b79" d="m13 11 15-6v23l-15 7z"/><path fill="#204f3b" d="m24 12 14-6v23l-14 7z"/><path fill="#e7bc56" d="m13 11 11 1v24l-11-1z"/></svg>
+      <img src="../assets/brand/logo.svg" width="40" height="40" alt="">
       <span><b>配图风格库</b><small>XG TECH DIAGRAMS</small></span>
     </a>
     <button class="iconbtn" id="phoneClose" aria-label="关闭导航" data-action="hideMenu" data-icon="close"></button>
@@ -527,7 +528,7 @@ details[open] p{margin:9px 0}
 <main id="all">
  <div class="main-width">
   <header class="topbar">
-    <div id="phone"><button aria-label="打开导航" aria-controls="rail" aria-expanded="false" data-action="menu" data-icon="menu" class="iconbtn"></button><span>配图风格库</span></div>
+    <div id="phone"><button aria-label="打开导航" aria-controls="rail" aria-expanded="false" data-action="menu" data-icon="menu" class="iconbtn"></button><img src="../assets/brand/logo.svg" width="26" height="26" alt=""><span>配图风格库</span></div>
     <h1><span id="heading">全部风格</span><span id="total" aria-live="polite"></span></h1>
     <button type="button" id="markButton" class="frame" data-action="mark" data-icon="pen" aria-haspopup="dialog">署名<span id="markState" class="markState">跟随 Skill</span></button>
     <label class="search" data-icon="search">

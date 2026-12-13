@@ -1,4 +1,11 @@
-# 技术文章配图 · xg-tech-diagrams
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="skills/xg-tech-diagrams/assets/brand/logo-horizontal-dark.svg">
+    <img src="skills/xg-tech-diagrams/assets/brand/logo-horizontal.svg" width="460" alt="xg-tech-diagrams">
+  </picture>
+</p>
+
+# 技术文章配图
 
 你好，我是小 G，[JavaGuide](https://javaguide.cn/) 作者。
 
