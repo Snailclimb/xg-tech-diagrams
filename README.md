@@ -1,10 +1,13 @@
 # 技术文章配图 · xg-tech-diagrams
 
-我把自己写技术文章时常用的两个配图 Skill 放到了一起。想把一个原理讲得更直观，我会用 `xg-tech-diagrams` 画插图。要是后面还得改节点、调连线，我就用 `xg-drawio` 生成可编辑的图表。
+你好，我是小 G，[JavaGuide](https://javaguide.cn/) 作者。
 
-比如你平时用 Codex 写文章，如果能调用生图工具，直接把需要配图的那段正文发给它，让它画就行。
+有不少读者朋友好奇我的文章里的图片是怎么绘制的，于是我把自己写技术文章时常用的两个画图 Skill 一起开源了：
 
-**模型不支持生图也能用。** 你可以让它帮你选画风、写提示词，再把提示词交给 GPT Image、Nano Banana 等模型来画。要是只想生成可编辑的 `.drawio` 文件，用文本模型就够了。
+- 如果想要更形象的可视化效果，可以用 `xg-tech-diagrams` 画插图。**这个需要模型支持生图，推荐用 GPT Image 或者 Nano Banana。**
+- 如果后面还得调整，可以用 `xg-drawio` 生成可编辑的`.drawio` 配图。**模型不支持生图也能用。**
+
+**Codex、DeepSeek Harness、Claude Code、WorkBuddy** 等支持 Agent Skills 的工具都能用这两个 Skill。
 
 拿**读缓存**举个例子。服务先查缓存，命中就直接返回，没命中才去查数据库，回填缓存后再返回。下面是用两个 Skill 分别画出来的效果。
 
@@ -25,11 +28,9 @@
 
 ## 怎么安装？
 
-**之前装过的同学，请先备份。** 覆盖安装可能会清空旧目录。如果你在 `xg-tech-diagrams` 里保存过画风或署名，更新前先把整个 `.local/` 复制到安装目录之外。装好后再放回新 Skill 目录，核对 `.local/preferences.md` 里的设置。直接用仓库源码的同学，旧版根目录里的 `.local/` 现在应放在 `skills/xg-tech-diagrams/.local/`。
+最省事的办法是让 Agent 帮你装，一句话的事：
 
-在平时写文章的项目里打开 Coding Agent，比如 Codex、Claude Code，把下面这句话发给它就行了。
-
-> 帮我把 https://github.com/Snailclimb/xg-tech-diagrams 里 skills 目录下的两个 Skill 安装到当前项目。如果已经装过，先把旧版的 .local/ 备份到安装目录之外，更新后恢复并核对配置。装好后打开配图风格库。
+> 帮我装一下这个仓库里的绘图 Skill： https://github.com/Snailclimb/xg-tech-diagrams
 
 只需要其中一个，直接告诉它名字就行。习惯用命令行的同学，也可以按需执行下面的命令。
 
@@ -41,29 +42,32 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-tech-diagrams
 npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 ```
 
-如果已经下载到本地，分别安装 [skills/xg-tech-diagrams](skills/xg-tech-diagrams/SKILL.md) 和 [skills/xg-drawio](skills/xg-drawio/SKILL.md) 所在的完整目录。想先看看效果，直接在浏览器里打开本地的 [gallery/index.html](skills/xg-tech-diagrams/gallery/index.html) 即可。
+**想手动安装？** 下载并解压仓库，把 `skills/` 下的 [xg-tech-diagrams](skills/xg-tech-diagrams/SKILL.md) 或 [xg-drawio](skills/xg-drawio/SKILL.md) 整个文件夹复制到对应目录。下面的路径都从你写文章的项目根目录算起。
 
-原来在 AIGuide 里维护的 `drawio-chart` 已改名为 `xg-drawio`。用上面的命令安装后，把常用提示词里的调用名换成 `$xg-drawio`。确认新版本可用后，停用旧版，避免重复加载。
+| 平时用的工具 | 把 Skill 文件夹放到哪里 |
+| --- | --- |
+| Codex | `.agents/skills/` |
+| DeepSeek Harness | `.dsh/skills/` 或 `.agents/skills/`，任选一个 |
+| Claude Code | `.claude/skills/` |
+| WorkBuddy（项目模式） | `.codebuddy/skills/` |
 
-## 想自己改图，怎么用 draw.io？
+比如你在同一个项目里用 Codex 和 DeepSeek Harness，装一份就够了。以 `xg-drawio` 为例，装好后应该能看到 `.agents/skills/xg-drawio/SKILL.md`。
 
-可以先拿上面的缓存流程图试试。
+想先看看有哪些画风，直接用浏览器打开本地的 [gallery/index.html](skills/xg-tech-diagrams/gallery/index.html) 就行，不用安装。
 
-> 用 $xg-drawio 修改这份缓存读取流程图。如果数据库里也没有这条记录，直接返回“未找到”，不回填缓存。保留原图，另存一份 .drawio，再导出 PNG。
+## 如何使用？
 
-我一般会顺着图里的箭头走一遍。比如这次修改，缓存命中时就不该查库，数据库没查到时也不该走到“回填缓存”。
+写完文章后，最简单的方式就是直接把全文发给 Agent，或者告诉它文章的文件路径，让它自己判断哪些地方配上图更容易看懂。这里以 xg-tech-diagrams  为例：
 
-一篇文章要配好几张图，也可以放进同一个文件里。比如[这份订单示例](skills/xg-drawio/examples/order-lifecycle.drawio)就有两页。第一页讲订单在哪一步可以取消，第二页单独讲支付成功后谁来更新订单。
+> 用 $xg-tech-diagrams 给这篇文章配几张书架手绘风格的插图，告诉我每张图适合放在哪一段后面。
 
-<p align="center"><a href="docs/order-lifecycle.png"><img src="docs/order-lifecycle.png" width="620" alt="订单状态图，待支付时可取消，支付确认后依次发货、签收"></a></p>
+如果想先看看配图方案，可以换个说法。
 
-> 用 $xg-drawio 把订单示例的第二页导出成 SVG，再把两页合成一份 PDF。不要改源文件。
+> 用 $xg-tech-diagrams 看看这篇文章哪些地方值得配图，每张图要讲清楚什么，先别画。
 
-生成 `.drawio` 文件不需要接入绘图模型。自动导出 PNG、SVG 或 PDF 需要本机安装 draw.io 桌面版。项目里还附了[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)，都只用 Python 3.9+ 标准库。
+### xg-tech-diagrams 绘制插图
 
-## 想给文章配一张插图，怎么用？
-
-下面是配图风格库的截图。我个人比较喜欢书架手绘，截图下面的两张图用的就是这种风格。
+下面是配图风格库的截图。我个人比较喜欢 **书架手绘**，截图下面的两张图用的就是这种风格。
 
 <table>
   <tr>
@@ -83,13 +87,12 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
   </tr>
 </table>
 
-拿上面截图里的 [LRU 缓存淘汰示意图](skills/xg-tech-diagrams/assets/samples/R01.webp) 举个例子。你可以直接把要讲的内容发给 Coding Agent。
+
+拿上面截图里的 [LRU 缓存淘汰示意图](skills/xg-tech-diagrams/assets/samples/R01.webp) 举个例子。你可以直接把要讲的内容发给 Agent。
 
 > 用 $xg-tech-diagrams 的图解百科插画风格，帮我画一张图，讲清楚 LRU 是怎么淘汰数据的。
 >
 > 缓存最多能放 3 条数据。用一个三格信架表示缓存，最近访问的卡片放在最左边。现在从左到右依次是 A、B、C。先访问一次 B，再放入 D，把每一步的变化画出来。
-
-画完之后，建议重点看一下卡片的顺序。访问 B 之后，B 要移到最左边，顺序变成 `B、A、C`。这时，C 已经最久没被访问了。再放入 D，淘汰的就是 C，信架上剩下 `D、B、A`。
 
 **没想好用哪种风格？** 把文章里需要配图的那一段贴过去，让它先帮你选。
 
@@ -97,7 +100,23 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 **只想要[绘图提示词](skills/xg-tech-diagrams/references/prompt-contract.md)？** 在需求后面加一句“只给我提示词，先别画”就行。
 
-### 怎么选配图风格？
+### xg-drawio 生成 drawio 配图
+
+可以先拿上面的缓存流程图试试。
+
+> 用 $xg-drawio 修改这份缓存读取流程图。如果数据库里也没有这条记录，直接返回“未找到”，不回填缓存。保留原图，另存一份 .drawio，再导出 PNG。
+
+我一般会顺着图里的箭头走一遍。比如这次修改，缓存命中时就不该查库，数据库没查到时也不该走到“回填缓存”。
+
+一篇文章要配好几张图，也可以放进同一个文件里。比如[这份订单示例](skills/xg-drawio/examples/order-lifecycle.drawio)就有两页。第一页讲订单在哪一步可以取消，第二页单独讲支付成功后谁来更新订单。
+
+<p align="center"><a href="docs/order-lifecycle.png"><img src="docs/order-lifecycle.png" width="620" alt="订单状态图，待支付时可取消，支付确认后依次发货、签收"></a></p>
+
+> 用 $xg-drawio 把订单示例的第二页导出成 SVG，再把两页合成一份 PDF。不要改源文件。
+
+生成 `.drawio` 文件不需要接入绘图模型。自动导出 PNG、SVG 或 PDF 需要本机安装 draw.io 桌面版。项目里还附了[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)，都只用 Python 3.9+ 标准库。
+
+### 配图风格选择
 
 我建议先看看风格库里的 **同题对比**。同一段内容换个画法，区别就很直观了。
 
@@ -109,13 +128,13 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 也可以自己挑 2–4 种风格，分别点“加入对比”。如果文章主要在手机上看，建议把图宽切到 320 像素，看看图里的小字和箭头还能不能看清楚。
 
-选好后，点“复制调用”，把复制出来的这句话和正文一起发给 Coding Agent。
+选好后，点“复制调用”，把复制出来的这句话和正文一起发给 Agent。
 
 > $xg-tech-diagrams 用书架手绘风格配图。
 
 一般说清楚[风格名称](skills/xg-tech-diagrams/references/style-catalog.md)就够了。想让新图沿用某张样图的画风，再到详情里勾选“指定这张样图”，复制的内容就会带上[样图编号](skills/xg-tech-diagrams/references/sample-index.md)。
 
-### 怎么给配图加署名？
+### 给配图加署名
 
 点风格库顶部的“署名”，选择“自定义”，填上名字，选好位置，保存即可。比如，你想在左下角加上“技术笔记”，就可以这样调用。
 
@@ -152,11 +171,6 @@ node tests/invocations.mjs
 
 需要离线分发时，可以用 `python3 tests/check.py --pack ../xg-tech-diagrams.zip` 打包整个仓库。只收录通过检查的文件，跳过个人设置，不覆盖已有压缩包。
 
-## 许可与样图使用范围
+## 开源许可
 
-| 内容 | 许可与用法 |
-| --- | --- |
-| 两个 Skill 的指令、脚本、图鉴代码、示例提示词、draw.io 源文件及导出示例、文档和测试 | 采用 [MIT 许可证](LICENSE)。分发时请保留版权和许可声明。 |
-| `skills/xg-tech-diagrams/assets/samples/` 中的 29 张样图 | 适用独立的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。请勿单独转载、上传给绘图服务或直接用作文章插图。 |
-
-图中的署名、项目名和讲师形象不会自动带入新图。你可以使用文字规则独立绘图并自定署名。项目不附带独立头像、历史提示词或私人设置。
+两个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 29 张样图适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。

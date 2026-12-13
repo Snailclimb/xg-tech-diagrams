@@ -17,6 +17,7 @@ from test_examples import check_sources
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "xg-tech-diagrams"
 REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
+AUTHOR_URL = urlunsplit(("https", "javaguide.cn", "/", "", ""))
 ART = "skills/xg-tech-diagrams"
 DRAW = "skills/xg-drawio"
 GALLERY = f"{ART}/gallery/index.html"
@@ -72,9 +73,10 @@ def read(name):
 def check_content(name):
     body = read(name)
     if name == "README.md":
-        # The install request may contain this project's exact URL only.
-        require(body.count(f" {REPO_URL} ") == 1, "Check installation URL")
-        body = body.replace(f" {REPO_URL} ", " ")
+        # Match whole URLs before normalization, including a bare URL at end of line.
+        body, count = re.subn(rf"(?<!\S){re.escape(REPO_URL)}(?!\S)", "", body)
+        require(count == 1, "Check installation URL")
+        body = re.sub(rf"(?<!!)\[JavaGuide\]\({re.escape(AUTHOR_URL)}\)", "JavaGuide", body)
     text = unicodedata.normalize("NFKC", unquote(unescape(body)))
     for pattern in (
         r"(?:https?|ftp|oss|s3|gs|file):/{2}|www\.|/(?:Users|home|private|tmp|root)/|~[\\/]|[a-z]:[\\/]",
@@ -245,6 +247,8 @@ def check_links(files, rows):
             anchors[name].update("topic-" + t["id"] for t in parser.catalog["topics"])
         refs.extend((name, url) for url in urls)
     for name, url in refs:
+        if name == "README.md" and url == AUTHOR_URL:
+            continue
         parts = urlsplit(url)
         require(not parts.scheme and not parts.netloc and not url.startswith("/"),
                 f"Non-portable URL in {name}: {url}")
