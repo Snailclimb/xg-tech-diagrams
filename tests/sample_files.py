@@ -1,16 +1,21 @@
-"""Validate the gallery's static image containers without external codecs."""
+"""Validate gallery images and draw.io previews without external codecs."""
 import struct
 import zlib
 from pathlib import Path
+from typing import Optional
 
 
-def check_sample(path: Path, width: int, height: int) -> None:
+def check_sample(path: Path, width: Optional[int] = None, height: Optional[int] = None,
+                 *, drawio_preview: bool = False) -> None:
     def require(ok, message):
         if not ok:
             raise ValueError(f"{path.name}: {message}")
 
     require(path.is_file() and not path.is_symlink(), "expected a regular file")
-    require(width > 0 and height > 0, "invalid gallery dimensions")
+    if drawio_preview:
+        require(path.suffix == ".png", "expected PNG preview")
+    else:
+        require(width and height and width > 0 and height > 0, "invalid gallery dimensions")
     data = path.read_bytes()
     if path.suffix == ".webp":
         require(len(data) >= 20, "truncated WebP")
@@ -43,11 +48,21 @@ def check_sample(path: Path, width: int, height: int) -> None:
                 f"bad CRC on {tag!r}")
         payload = data[offset + 8:end]
         if offset == 8:
-            require(tag == b"IHDR" and n == 13 and payload[8:] == b"\x08\x06\0\0\0",
-                    "expected 8-bit non-interlaced RGBA PNG")
-            require(struct.unpack_from(">II", payload) == (width, height),
-                    "PNG dimensions differ from gallery")
-        elif offset == 33 and (tag == b"sRGB" or path.parent.name == "samples"):
+            require(tag == b"IHDR" and n == 13, "missing or malformed IHDR")
+            # Desktop exports use RGB or RGBA. Keep gallery files strictly RGBA.
+            channels = {b"\x08\x06\0\0\0": 4}
+            if drawio_preview:
+                channels[b"\x08\x02\0\0\0"] = 3
+            require(payload[8:] in channels,
+                    "unexpected PNG color type, bit depth or interlacing")
+            bytes_per_pixel = channels[payload[8:]]
+            dimensions = struct.unpack_from(">II", payload)
+            if drawio_preview:
+                width, height = dimensions
+                require(0 < width * height <= 32_000_000, "invalid preview dimensions")
+            else:
+                require(dimensions == (width, height), "PNG dimensions differ from gallery")
+        elif not drawio_preview and offset == 33 and (tag == b"sRGB" or path.parent.name == "samples"):
             require(tag == b"sRGB" and n == 1 and payload[0] < 4, "expected sRGB after IHDR")
         elif tag == b"IDAT":
             pixels.extend(payload)
@@ -57,7 +72,7 @@ def check_sample(path: Path, width: int, height: int) -> None:
             break
         offset = end + 4
 
-    size = (4 * width + 1) * height
+    size = (bytes_per_pixel * width + 1) * height
     stream = zlib.decompressobj()
     try:
         decoded = stream.decompress(pixels, size + 1)

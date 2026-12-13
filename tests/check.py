@@ -12,25 +12,39 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 sys.dont_write_bytecode = True
 from sample_files import check_sample
+from test_examples import check_sources
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_NAME = "xg-tech-diagrams"
-REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{SKILL_NAME}", "", ""))
-README_PREVIEW = "assets/readme/gallery.png"
+REPO = "xg-tech-diagrams"
+REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
+ART = "skills/xg-tech-diagrams"
+DRAW = "skills/xg-drawio"
+GALLERY = f"{ART}/gallery/index.html"
+README_PREVIEW = f"{ART}/assets/readme/gallery.png"
+DIAGRAMS = ("cache-read", "order-lifecycle")
+PREVIEWS = {f"docs/{name}.png" for name in DIAGRAMS}
 IDS = """whiteboard engineering editorial duotone-swimlane highlighter-notes flat-cartoon
 warm-paper-knowledge pixel-art isometric editorial-collage cream-pixel-comic
 technical-cutaway paper-cut-theater data-tickets metro-wayfinding chalkboard
 engineering-sketch illustrated-encyclopedia bookshelf-handdrawn""".split()
-CORE = {"README.md", ".gitignore", "LICENSE", "ASSETS-LICENSE.md",
-        "gallery/index.html", "tests/sample_files.py",
-        "SKILL.md", "agents/openai.yaml", "references/style-catalog.md",
-        "references/defaults.md", "references/prompt-contract.md",
-        "references/delivery.md", "references/sample-index.md",
-        "tests/check.py", "tests/cases.md", "tests/invocations.mjs"}
-CORE.update(f"references/styles/{style}.md" for style in IDS)
 EXAMPLES = frozenset(("engineering", "flat-cartoon", "isometric", "editorial-collage",
                       "chalkboard", "engineering-sketch"))
-CORE.update(f"examples/{style}.txt" for style in EXAMPLES)
+CORE = {"README.md", ".gitignore", "LICENSE", "tests/sample_files.py", "tests/check.py",
+        "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
+        "tests/test_examples.py", "tests/test_edit_page.py"}
+for skill in (ART, DRAW):
+    CORE.update(f"{skill}/{file}" for file in ("LICENSE", "SKILL.md", "agents/openai.yaml"))
+CORE.update(f"{ART}/{file}" for file in (
+    "ASSETS-LICENSE.md", "gallery/index.html", "references/style-catalog.md",
+    "references/defaults.md", "references/prompt-contract.md",
+    "references/delivery.md", "references/sample-index.md"))
+CORE.update(f"{ART}/references/styles/{style}.md" for style in IDS)
+CORE.update(f"{ART}/examples/{style}.txt" for style in EXAMPLES)
+CORE.update(f"{DRAW}/{file}" for file in (
+    "references/export-and-files.md", "references/style-spec.md", "references/use-cases.md",
+    "references/xml-and-layout.md", "scripts/check_drawio.py", "scripts/export_drawio.py",
+    "scripts/edit_page.py"))
+CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
 IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 4, "illustrated-encyclopedia": 2}
@@ -42,7 +56,7 @@ def sample_names():
         prefix = "BK" if key == "bookshelf-handdrawn" else chr(65 + number)
         ext = "png" if prefix == "BK" else "webp"
         for i in range(1, IMAGE_COUNTS.get(key, 1) + 1):
-            names.add(f"assets/samples/{prefix}{i:02}.{ext}")
+            names.add(f"{ART}/assets/samples/{prefix}{i:02}.{ext}")
     return names
 
 
@@ -57,11 +71,11 @@ def read(name):
 
 def check_content(name):
     body = read(name)
-    text = unicodedata.normalize("NFKC", unquote(unescape(body)))
     if name == "README.md":
         # The install request may contain this project's exact URL only.
         require(body.count(f" {REPO_URL} ") == 1, "Check installation URL")
-        text = text.replace(f" {REPO_URL} ", " ")
+        body = body.replace(f" {REPO_URL} ", " ")
+    text = unicodedata.normalize("NFKC", unquote(unescape(body)))
     for pattern in (
         r"(?:https?|ftp|oss|s3|gs|file):/{2}|www\.|/(?:Users|home|private|tmp|root)/|~[\\/]|[a-z]:[\\/]",
         r"[\w.+-]+@[\w-]+(?:\.[a-z]{2,})+|(?<!\d)1[3-9]\d{9}(?!\d)",
@@ -74,8 +88,8 @@ def check_content(name):
 
 def check_examples():
     for key in EXAMPLES:
-        rule = f"references/styles/{key}.md"
-        example = f"examples/{key}.txt"
+        rule = f"{ART}/references/styles/{key}.md"
+        example = f"{ART}/examples/{key}.txt"
         page, prompt = read(rule), read(example)
         require(all(h in page for h in ("## 布局与画法", "## 例题", "## 自检")),
                 f"Incomplete style: {key}")
@@ -91,12 +105,14 @@ def check_licenses():
     require(license_text.startswith("MIT License\n") and notice
             and "Permission is hereby granted" in license_text
             and "THE SOFTWARE IS PROVIDED" in license_text, "Check MIT license and copyright")
-    terms = read("ASSETS-LICENSE.md")
+    for skill in (ART, DRAW):
+        require(read(f"{skill}/LICENSE") == license_text, f"Inconsistent license in {skill}")
+    terms = read(f"{ART}/ASSETS-LICENSE.md")
     require(notice[0] in terms.splitlines() and "assets/samples/" in terms
             and f"{len(sample_names())} 张" in terms and "(references/sample-index.md)" in terms,
             "Check sample license, attribution and covered images")
-    require("(LICENSE)" in read("README.md") and "(ASSETS-LICENSE.md)" in read("README.md")
-            and 'href="../ASSETS-LICENSE.md"' in read("gallery/index.html"),
+    require("(LICENSE)" in read("README.md") and f"({ART}/ASSETS-LICENSE.md)" in read("README.md")
+            and 'href="../ASSETS-LICENSE.md"' in read(GALLERY),
             "Missing license links")
 
 
@@ -132,7 +148,7 @@ def check_gallery(catalog, rows):
     require(set(styles) == set(IDS) and len(catalog["styles"]) == len(IDS), "Gallery IDs")
     index = re.findall(
         r"^\| (\w+) \| \[([^]]+)\]\(styles/([^)]*)\) \| \[([^]]+)\]\(([^)]+)\) \|$",
-        read("references/sample-index.md"), re.M)
+        read(f"{ART}/references/sample-index.md"), re.M)
     samples_by_id = {sid: (style, rule, title, path) for sid, style, rule, title, path in index}
     require(len(index) == len(samples_by_id), "Duplicate sample ID in index")
     seen = set()
@@ -173,7 +189,7 @@ def check_gallery(catalog, rows):
                     f"Check secondary example status: {src}")
             require(all(type(image[k]) is int and image[k] > 0 for k in ("width", "height"))
                     and image["alt"].strip() and image["title"].strip(), f"Image metadata: {src}")
-            check_sample(ROOT / src[3:], image["width"], image["height"])
+            check_sample(ROOT / ART / src[3:], image["width"], image["height"])
             urls.append(src)
 
     require(seen == set(samples_by_id), "Orphaned sample IDs in index")
@@ -214,13 +230,16 @@ def check_links(files, rows):
         if not name.endswith((".md", ".html")):
             continue
         body = read(name)
+        if name.endswith(".md"):
+            # XML examples in separate code blocks can legitimately reuse cell IDs.
+            body = re.sub(r"^```.*?^```\s*$", "", body, flags=re.M | re.S)
         parser = Links()
         parser.feed(body)
         anchors[name] = parser.ids
         urls = parser.links
         if name.endswith(".md"):
             urls.extend(re.findall(r'\]\(([^)\s]+)\)', body))
-        if name == "gallery/index.html":
+        if name == GALLERY:
             urls.extend(check_gallery(parser.catalog, rows))
             anchors[name].update(IDS)
             anchors[name].update("topic-" + t["id"] for t in parser.catalog["topics"])
@@ -233,86 +252,111 @@ def check_links(files, rows):
         path = src.parent / unquote(parts.path) if parts.path else src
         target = path.resolve().relative_to(ROOT).as_posix()
         require(target in files, f"Missing target in {name}: {target}")
+        if name.startswith("skills/"):
+            skill = "/".join(name.split("/")[:2])
+            require(target.startswith(skill + "/"), f"Link outside standalone skill in {name}: {url}")
         if parts.fragment:
             require(unquote(parts.fragment) in anchors.get(target, set()),
                     f"Missing anchor in {name}: {url}")
     return len(refs)
 
 
-def check():
-    # A checkout can contain a .git directory or a file pointing to one.
-    # Neither Git internals nor private preferences belong to the distribution.
-    paths = []
-    for child in ROOT.iterdir():
-        if child.name == ".git" or (child.name == ".local" and child.is_dir()):
+def inventory(folder):
+    # Never descend into developer settings, Git metadata or linked directories.
+    for path in folder.iterdir():
+        if path == ROOT / ".git":
             continue
-        paths.append(child)
-        if child.is_dir() and not child.is_symlink():
-            paths.extend(child.rglob("*"))
-    require(not any(p.is_symlink() for p in paths), "Symlink in package")
-    files = {p.relative_to(ROOT).as_posix() for p in paths if p.is_file()
-             and p.name != ".DS_Store" and "__pycache__" not in p.parts}
-    expected = CORE | sample_names() | {README_PREVIEW}
+        require(not path.is_symlink(), f"Symlink in package: {path.name}")
+        if path.is_dir():
+            if path.name == ".local" and folder in (ROOT, ROOT / ART, ROOT / DRAW):
+                continue
+            if path.name != "__pycache__":
+                yield from inventory(path)
+        elif path.name != ".DS_Store":
+            require(path.is_file(), f"Not a regular file: {path.name}")
+            yield path.relative_to(ROOT).as_posix()
+
+
+def check_skills():
+    calls = {}
+    for skill in (ART, DRAW):
+        header = read(f"{skill}/SKILL.md").split("---\n", 2)
+        require(len(header) == 3 and not header[0] and header[2].strip(),
+                f"Check entry point in {skill}")
+        fields = dict(line.split(": ", 1) for line in header[1].splitlines())
+        require(fields["name"] == Path(skill).name and fields["description"].strip(' "'),
+                f"Skill name or description in {skill}")
+        ui = read(f"{skill}/agents/openai.yaml")
+        for key in ("display_name", "short_description", "default_prompt"):
+            require(re.search(rf'^  {key}: "[^"\n]+"$', ui, re.M), f"Check {key} in {skill}")
+        calls[skill] = "$" + fields["name"]
+        prompt = re.search(r'^  default_prompt: "(.+)"$', ui, re.M)
+        require(calls[skill] in prompt[1]
+                and set(re.findall(r"\$[a-z]+(?:-[a-z]+)+", ui)) == {calls[skill]},
+                f"Check invocation in {skill}")
+    require('display_name: "中文技术配图"' in read(f"{ART}/agents/openai.yaml"),
+            "Unexpected display name")
+    for path in ("README.md", GALLERY, "tests/invocations.mjs"):
+        expected = set(calls.values()) if path == "README.md" else {calls[ART]}
+        require(set(re.findall(r"\$[a-z]+(?:-[a-z]+)+", read(path))) == expected,
+                f"Check skill calls in {path}")
+
+
+def check():
+    files = set(inventory(ROOT))
+    expected = CORE | sample_names() | {README_PREVIEW} | PREVIEWS
     require(files == expected, f"Review package file list: {expected ^ files}")
     check_sample(ROOT / README_PREVIEW, 3262, 1436)
+    for name in PREVIEWS:
+        check_sample(ROOT / name, drawio_preview=True)
     for name in CORE:
         check_content(name)
-    defaults = read("references/defaults.md")
+    defaults = read(f"{ART}/references/defaults.md")
     require("默认使用 `engineering`" in defaults and "不开启署名" in defaults,
             "Review packaged defaults")
-    require("/.local/" in read(".gitignore").splitlines(), "Missing private directory exclusion")
+    ignore = set(read(".gitignore").splitlines())
+    require(".local/" in ignore or {"/.local/", "/skills/*/.local/"} <= ignore,
+            "Missing private directory exclusion")
     check_licenses()
     check_examples()
-    header = read("SKILL.md").split("---\n", 2)
-    require(len(header) == 3 and not header[0], "Invalid frontmatter delimiters")
-    fields = dict(line.split(": ", 1) for line in header[1].splitlines())
-    require(fields["name"] == SKILL_NAME
-            and fields["description"].strip(), "Skill name or description")
-    if ROOT.name != SKILL_NAME:
-        print(f"Source folder name is fine for preview. Install as {SKILL_NAME}/.")
-    ui = read("agents/openai.yaml")
-    prompt = re.search(r'^  default_prompt: "(.+)"$', ui, re.M)
-    invocation = "$" + fields["name"]
-    require(prompt and invocation in prompt[1], "Check invocation name")
-    for path in ("README.md", "gallery/index.html", "agents/openai.yaml", "tests/invocations.mjs"):
-        calls = set(re.findall(r"\$[a-z]+(?:-[a-z]+)+", read(path)))
-        require(calls == {invocation}, f"Check skill calls in {path}")
-    require('display_name: "中文技术配图"' in ui, "Unexpected display name")
+    check_sources()
+    check_skills()
     for path in ("SKILL.md", "agents/openai.yaml", "references/delivery.md",
                  "references/defaults.md", "references/prompt-contract.md",
                  "gallery/index.html"):
-        require(not re.search(r"gpt[ -]img2", read(path), re.I), f"Old model binding in {path}")
-    gallery = read("gallery/index.html")
-    require(invocation in gallery and 'id="targetModel"' in gallery and 'id="promptOnly"' in gallery
+        require(not re.search(r"gpt[ -]img2", read(f"{ART}/{path}"), re.I), f"Old model binding in {path}")
+    gallery = read(GALLERY)
+    require('id="targetModel"' in gallery and 'id="promptOnly"' in gallery
             and all(f'id="{control}"' in gallery for control in
                     ("master", "signature", "signText", "signForm", "markButton")),
             "Check gallery invocation and model controls")
-    examples = [line for line in read("references/prompt-contract.md").splitlines() if line.startswith("> ")]
+    examples = [line for line in read(f"{ART}/references/prompt-contract.md").splitlines()
+                if line.startswith("> ")]
     require(len(examples) >= 2 and not any(re.search(
         r"\$[a-z-]+|assets/|references/|参考附图|--ar\b", line) for line in examples),
         "Drawing prompts should be self-contained")
     rows = re.findall(r'^\| (\S+) \| <a id="([^"]+)"></a>\[([^\]]+)\]\(styles/([^)]+)\)',
-                      read("references/style-catalog.md"), re.M)
+                      read(f"{ART}/references/style-catalog.md"), re.M)
     require([r[1] for r in rows] == IDS, "Unexpected style list or order")
     for index, (code, style, title, dest) in enumerate(rows):
         require(code == (chr(65 + index) if index < 18 else "独立"),
                 f"Changed shortcut for {style}")
         require(dest == style + ".md" and title.endswith(f"`{style}`"),
                 f"Misrouted {style}")
-        page = read("references/styles/" + dest).splitlines()
+        page = read(f"{ART}/references/styles/{dest}").splitlines()
         require(page[0] == "# " + title.replace(" `", " · ").rstrip("`")
                 and any(line.strip() for line in page[1:]), f"Check style page {dest}")
-    print(f"{len(files)} files, {len(IDS)} styles, {len(sample_names())} samples, "
+    print(f"{len(files)} files, 2 skills, {len(IDS)} styles, {len(sample_names())} samples, "
           f"{check_links(files, rows)} links OK")
     return expected
 
 
 def package(output, files):
     output = output.expanduser().resolve()
-    require(ROOT not in output.parents and output.suffix == ".zip", "Choose a ZIP outside the skill")
+    require(ROOT not in output.parents and output.suffix == ".zip", "Choose a ZIP outside the repo")
     with zipfile.ZipFile(output, "x") as archive:
         for name in sorted(files):
-            info = zipfile.ZipInfo(f"{SKILL_NAME}/{name}")
+            info = zipfile.ZipInfo(f"{REPO}/{name}")
             info.create_system = 0
             info.external_attr = 0x20
             archive.writestr(info, (ROOT / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
@@ -321,7 +365,7 @@ def package(output, files):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path, metavar="ZIP", help="write a new archive outside the skill")
+    parser.add_argument("--pack", type=Path, metavar="ZIP", help="write a new archive outside the repo")
     args = parser.parse_args()
     checked = check()
     if args.pack:

@@ -1,0 +1,7 @@
+interface:
+  display_name: "draw.io 可编辑技术图表"
+  short_description: "生成、修改和检查可编辑技术图表，支持多页与 PNG、SVG、PDF 导出"
+  default_prompt: "用 $xg-drawio 把这段技术说明画成可编辑的 draw.io 图表，检查分支和箭头，保留源文件。"
+
+policy:
+  allow_implicit_invocation: true

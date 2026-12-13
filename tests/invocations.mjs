@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const html = readFileSync(new URL('../gallery/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../skills/xg-tech-diagrams/gallery/index.html', import.meta.url), 'utf8');
 const catalog = html.match(/<script[^>]*id="catalog"[^>]*>([\s\S]*?)<\/script>/)[1];
 const source = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes = new Map(), events = {};
