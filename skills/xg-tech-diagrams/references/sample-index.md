@@ -44,8 +44,5 @@
 | BK02 | [书架手绘](styles/bookshelf-handdrawn.md) | [检索计数](../assets/samples/BK02.png) |
 | BK03 | [书架手绘](styles/bookshelf-handdrawn.md) | [Redis 消息机制对比](../assets/samples/BK03.png) |
 | BK04 | [书架手绘](styles/bookshelf-handdrawn.md) | [标准与辩论流程](../assets/samples/BK04.png) |
-| BK05 | [书架手绘](styles/bookshelf-handdrawn.md) | [开发工作流](../assets/samples/BK05.png) |
-| BK06 | [书架手绘](styles/bookshelf-handdrawn.md) | [一次请求，如何读取数据？](../assets/samples/BK06.png) |
-| BK07 | [书架手绘](styles/bookshelf-handdrawn.md) | [两种接法，谁来编排？](../assets/samples/BK07.png) |
 
 换题时按当前正文重建关系。为新样图分配新 ID，调整顺序时保持现有 ID 和图片的对应关系。

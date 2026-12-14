@@ -53,7 +53,7 @@ CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
 CORE.update(LOGOS)
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
-IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 7, "illustrated-encyclopedia": 4,
+IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 4, "illustrated-encyclopedia": 4,
                 "isometric": 3, "flat-cartoon": 2, "engineering": 2,
                 "warm-paper-knowledge": 3, "pixel-art": 2}
 
@@ -243,13 +243,13 @@ def check_gallery(catalog, rows):
         groups.append(samples)
     expected = [
         {"engineering": "B01", "flat-cartoon": "F01", "warm-paper-knowledge": "G01",
-         "pixel-art": "H01", "isometric": "I01", "bookshelf-handdrawn": "BK05",
+         "pixel-art": "H01", "isometric": "I01",
          "illustrated-encyclopedia": "R03"},
         {"technical-cutaway": "L01", "paper-cut-theater": "M01",
-         "bookshelf-handdrawn": "BK06", "isometric": "I02",
+         "isometric": "I02",
          "illustrated-encyclopedia": "R04", "pixel-art": "H02", "warm-paper-knowledge": "G02"},
         {"cream-pixel-comic": "K01", "illustrated-encyclopedia": "R02",
-         "bookshelf-handdrawn": "BK07", "flat-cartoon": "F02", "isometric": "I03",
+         "flat-cartoon": "F02", "isometric": "I03",
          "warm-paper-knowledge": "G03", "engineering": "B02"},
     ]
     rows_by_topic = {key: int(n) for key, n in re.findall(

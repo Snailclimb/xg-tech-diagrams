@@ -34,11 +34,29 @@ function choose(name) {
 }
 const toggle = (id, checked) => events.change({target: {id, checked}});
 const catalogData = JSON.parse(catalog);
+assert.match(html, /id="favoriteNote" hidden>收藏仅保存在当前浏览器中/);
+assert.equal(field('#favoriteNote').hidden, true);
+runInNewContext("view = 'fav'; render()", context);
+assert.equal(field('#favoriteNote').hidden, false);
+assert.match(field('#list').innerHTML, /还没有收藏风格/);
+runInNewContext("favorites.add('bookshelf-handdrawn'); render()", context);
+assert.equal(field('#favoriteNote').hidden, false);
+assert.match(field('#list').innerHTML, /书架手绘/);
+runInNewContext("favorites.clear(); view = 'all'; render()", context);
+assert.equal(field('#favoriteNote').hidden, true);
+assert.equal(prefs.size, 0);
+console.log('Local favorites notice OK');
+
 const encyclopedia = catalogData.styles.find(s => s.code === 'R');
 for (const [scene, id] of [['算法推演','R01'], ['方案对比','R02'], ['执行流程','R03'], ['原理讲解','R04'], ['','R01']]) {
   runInNewContext('scene = ' + JSON.stringify(scene), context);
   const match = context.searchMatch(encyclopedia, '');
   assert.equal(encyclopedia.images[match.index].sampleId, id);
+}
+const bookshelf = catalogData.styles.find(s => s.id === 'bookshelf-handdrawn');
+for (const [scene, id] of [['架构设计','BK01'], ['数据变化','BK02'], ['方案对比','BK03'], ['原理讲解','BK03'], ['执行流程','BK04'], ['','BK01']]) {
+  runInNewContext('scene = ' + JSON.stringify(scene), context);
+  assert.equal(bookshelf.images[context.searchMatch(bookshelf, '').index].sampleId, id);
 }
 for (const topic of catalogData.topics) {
   for (const [styleId, index] of topic.items) {

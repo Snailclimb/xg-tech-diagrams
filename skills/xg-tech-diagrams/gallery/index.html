@@ -124,6 +124,7 @@ h3{font-size:18px;line-height:1.4;letter-spacing:-.015em}
 .empty{grid-column:1/-1;text-align:center;padding:clamp(48px,10vw,140px) 12px;display:grid;justify-items:center;gap:14px;color:var(--sub)}
 .empty svg{width:32px;height:32px}
 .empty h3{color:var(--ink)}
+#favoriteNote{margin:-4px 0 18px;color:var(--sub);font-size:13px;text-wrap:pretty}
 #topicTools{margin:0 0 20px}
 #topicTools p{margin-top:10px;color:var(--sub);font-size:14px}
 #topicTools .tabs{gap:8px}
@@ -561,6 +562,7 @@ details[open] p{margin:9px 0}
     </div>
   </div>
   <div id="topics"><div id="topicTools" hidden></div></div>
+  <p id="favoriteNote" hidden>收藏仅保存在当前浏览器中，清除网站数据后将丢失。</p>
   <div id="applied" hidden></div>
   <div id="shortcuts" hidden></div>
   <section id="results" tabindex="-1" aria-labelledby="heading"><div id="list"></div></section>
@@ -1574,7 +1576,7 @@ details[open] p{margin:9px 0}
         "手绘插画"
       ],
       "brief": "用手绘物件讲清组件分工，或对照同一条消息的不同去向。",
-      "limit": "同一物件跨步骤保留标记。留出层板之间的空间，区分连续动作和不同情况。",
+      "limit": "用留白分组，箭头只连接有先后关系的动作。同一物件跨步骤保留标记。",
       "keywords": "书架 透明 水彩 物件 项目概览 Redis 消息队列 消费 投递 检索 计数 RAG 数据变化 评分 Docker 存储 分工 交接 Agent 工作流",
       "density": "适中",
       "colors": [
@@ -1636,49 +1638,10 @@ details[open] p{margin:9px 0}
           "keywords": "工作流 角色 分工 交接 并行 研究员 分析师",
           "focus": "上排两路分析汇合，下排从质疑走向仲裁。",
           "caution": "两排独立阅读，别把两种流程连成先后步骤。"
-        },
-        {
-          "sampleId": "BK05",
-          "src": "../assets/samples/BK05.png",
-          "original": "../assets/samples/BK05.png",
-          "title": "开发工作流",
-          "alt": "三层工作间分别编写代码、测试构建和等待审批，退回箭头从底层指回顶层。",
-          "width": 1122,
-          "height": 1402,
-          "brief": "每层负责一步，退回的稿件沿书架外侧回到编写层。",
-          "keywords": "代码修改 人工审批 返工 测试 构建 工作间",
-          "focus": "从底层的沙漏出发，看哪条箭头把稿件送回顶层。",
-          "caution": "沙漏表示待审。获得批准才进入下方的绿色托盘。"
-        },
-        {
-          "sampleId": "BK06",
-          "src": "../assets/samples/BK06.png",
-          "original": "../assets/samples/BK06.png",
-          "title": "一次请求，如何读取数据？",
-          "alt": "命中时管理员直接交书。未命中时先从大书架取书，把副本放回小书架，再交给读者。",
-          "width": 1122,
-          "height": 1402,
-          "brief": "跟着星标书，看管理员什么时候要去大书架找资料。",
-          "keywords": "图书馆 图书管理员 借书 星标书 Redis",
-          "focus": "沿底层的两枚箭头，看管理员先把副本放回哪里，再交给谁。",
-          "caution": "命中和未命中是两种情况。画回填时保留副本，别让读者以为交书就清空缓存。"
-        },
-        {
-          "sampleId": "BK07",
-          "src": "../assets/samples/BK07.png",
-          "original": "../assets/samples/BK07.png",
-          "title": "两种接法，谁来编排？",
-          "alt": "顶部电脑把任务交给一体机，底部电脑旁的拨杆控制两件独立工具，输出汇成结果单。",
-          "width": 1122,
-          "height": 1402,
-          "brief": "比较封装工具柜和独立工具盒，找出谁在拨动分支开关。",
-          "keywords": "工具箱 万能工具柜 拨杆 计算器 放大镜",
-          "focus": "上层工具装在机箱里，下层拨杆在应用旁边。沿两条线看结果在哪里汇合。",
-          "caution": "拨杆表示谁控制分支。独立工具的位置不代表它们部署在应用本机。"
         }
       ],
-      "visual": "透明留白、圆润墨线与物件内的淡彩，正文优先横幅。",
-      "note": "选择最贴近本节问题的一张。检索计数图只参考排布，不带入底部提醒。"
+      "visual": "圆润墨线勾轮廓，物件内铺淡彩。正文优先横幅和透明留白，也可用纯白或暖白底。",
+      "note": "按内容选择物件和构图。检索计数图只参考排布，不带入底部提醒。"
     }
   ],
   "topics": [
@@ -1708,10 +1671,6 @@ details[open] p{margin:9px 0}
           0
         ],
         [
-          "bookshelf-handdrawn",
-          4
-        ],
-        [
           "illustrated-encyclopedia",
           2
         ]
@@ -1730,10 +1689,6 @@ details[open] p{margin:9px 0}
         [
           "paper-cut-theater",
           0
-        ],
-        [
-          "bookshelf-handdrawn",
-          5
         ],
         [
           "isometric",
@@ -1766,10 +1721,6 @@ details[open] p{margin:9px 0}
         [
           "illustrated-encyclopedia",
           1
-        ],
-        [
-          "bookshelf-handdrawn",
-          6
         ],
         [
           "flat-cartoon",
@@ -1902,7 +1853,7 @@ const picks=new Map(), positions=new Map();
 const active = s=>positions.get(s.id)??0;
 const current = s=>s.images[active(s)];
 const slides = new Map([
- ['bookshelf-handdrawn',['架构设计','数据变化','方案对比','执行流程','','原理讲解']],
+ ['bookshelf-handdrawn',['架构设计','数据变化',['方案对比','原理讲解'],'执行流程']],
  ['isometric',['执行流程','原理讲解','方案对比']],
  ['warm-paper-knowledge',['执行流程','原理讲解','方案对比']],
  ['engineering',['执行流程','方案对比']],
@@ -1933,7 +1884,7 @@ const searchIndex=new Map(styles.map(s=>[s.id,s.images.map((im,i)=>{
  return normalize([im.sampleId,im.title,im.brief,im.alt,im.keywords,t?.title,t?.keywords].join(' '));
 })]));
 function searchMatch(s,q){
- const place=slides.get(s.id)?.indexOf(scene);
+ const place=slides.get(s.id)?.findIndex(tag=>Array.isArray(tag)?tag.includes(scene):tag===scene);
  const fallback=scene&&place>=0?place:0;
  if(!q)return {index:fallback,rank:0};
  if(/^(?:[a-r]|bk)\d{2}$/.test(q)){
@@ -2040,6 +1991,7 @@ function render(resetSlides=false){
  $('.controlbar').hidden=isTopic;
  $('.search').hidden=isTopic;
  $('#heading').textContent=scene||views[view];
+ $('#favoriteNote').hidden=view!=='fav';
  $('#topicTools').hidden=!isTopic;
  if(!isTopic)$('#topicTools').replaceChildren();
  if(isTopic)$('#topicTools').innerHTML=`<div class="between"><div class="tabs">${topics.map(t=>`<button id="topic-${t.id}" ${action('topic',t.id)} ${pressed(t===topic)}>${t.title} · ${t.items.length}</button>`).join('')}</div>
@@ -2316,7 +2268,7 @@ function renderCompare(){
      <dt>${pic?'画新图时':'排版'}</dt><dd>${pic?.caution||s.limit}</dd>
      <dt>样图</dt><dd>${pic?.title||'仅文字规则'}${pic?.referenceOnly?' · 仅指定时参考':''}</dd>
      <dt>适合</dt><dd>${s.tags.join(' · ')}</dd>
-     <dt>画风</dt><dd>${s.looks.join(' · ')}${pic?' · '+(id==='bookshelf-handdrawn'?'透明':id==='chalkboard'||id==='pixel-art'?'深色':'浅色'):''}</dd>
+     <dt>画风</dt><dd>${s.looks.join(' · ')}${pic?' · '+(id==='bookshelf-handdrawn'?'样图透明':id==='chalkboard'||id==='pixel-art'?'深色':'浅色'):''}</dd>
      <dt>建议密度</dt><dd>${s.density}</dd>
      <dt>${pic?'取舍':'规则'}</dt><dd>${pic?s.limit:s.visual}</dd>
     </dl>
