@@ -35,7 +35,7 @@ function choose(name) {
 const toggle = (id, checked) => events.change({target: {id, checked}});
 const catalogData = JSON.parse(catalog);
 const encyclopedia = catalogData.styles.find(s => s.code === 'R');
-for (const [scene, id] of [['算法推演','R01'], ['方案对比','R02'], ['执行流程','R03'], ['','R01']]) {
+for (const [scene, id] of [['算法推演','R01'], ['方案对比','R02'], ['执行流程','R03'], ['原理讲解','R04'], ['','R01']]) {
   runInNewContext('scene = ' + JSON.stringify(scene), context);
   const match = context.searchMatch(encyclopedia, '');
   assert.equal(encyclopedia.images[match.index].sampleId, id);
@@ -44,7 +44,9 @@ for (const topic of catalogData.topics) {
   for (const [styleId, index] of topic.items) {
     const style = catalogData.styles.find(s => s.id === styleId);
     assert.equal(context.searchMatch(style, topic.title).index, index, topic.title + ' ' + styleId);
-    if (topic.id === 'workflow') assert.match(context.bodyText(style.images[index]).join(''), /审批/);
+    if (topic.id === 'cache') assert.equal(context.searchMatch(style, '缓存 命中').index, index);
+    const expected = {workflow: /审批/, cache: /写回缓存/, tools: /内置工具/};
+    assert.match(context.bodyText(style.images[index]).join(''), expected[topic.id]);
   }
 }
 console.log('Content filters, topic lookup and workflow previews OK');

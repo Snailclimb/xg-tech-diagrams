@@ -52,7 +52,9 @@ CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
 CORE.update(LOGOS)
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
-IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 5, "illustrated-encyclopedia": 3}
+IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 7, "illustrated-encyclopedia": 4,
+                "isometric": 3, "flat-cartoon": 2, "engineering": 2,
+                "warm-paper-knowledge": 3, "pixel-art": 2}
 
 
 def sample_names():
@@ -205,7 +207,7 @@ def check_gallery(catalog, rows):
             require(image["original"] == src and "prompt" not in image, f"Extra assets: {sid}")
             require(all(isinstance(image.get(k), str) and image[k].strip()
                         for k in ("focus", "caution")), f"Missing reading notes: {src}")
-            require(image.get("referenceOnly", False) is (sid in {"R02", "R03"}),
+            require(image.get("referenceOnly", False) is (sid in {"R02", "R03", "R04"}),
                     f"Check secondary example status: {src}")
             require(all(type(image[k]) is int and image[k] > 0 for k in ("width", "height"))
                     and image["alt"].strip() and image["title"].strip(), f"Image metadata: {src}")
@@ -236,10 +238,17 @@ def check_gallery(catalog, rows):
         {"engineering": "B01", "flat-cartoon": "F01", "warm-paper-knowledge": "G01",
          "pixel-art": "H01", "isometric": "I01", "bookshelf-handdrawn": "BK05",
          "illustrated-encyclopedia": "R03"},
-        {"technical-cutaway": "L01", "paper-cut-theater": "M01"},
-        {"cream-pixel-comic": "K01", "illustrated-encyclopedia": "R02"},
+        {"technical-cutaway": "L01", "paper-cut-theater": "M01",
+         "bookshelf-handdrawn": "BK06", "isometric": "I02",
+         "illustrated-encyclopedia": "R04", "pixel-art": "H02", "warm-paper-knowledge": "G02"},
+        {"cream-pixel-comic": "K01", "illustrated-encyclopedia": "R02",
+         "bookshelf-handdrawn": "BK07", "flat-cartoon": "F02", "isometric": "I03",
+         "warm-paper-knowledge": "G03", "engineering": "B02"},
     ]
-    require(f"对比 {len(groups[0])} 种画法" in read("README.md"), "Stale workflow count")
+    rows_by_topic = {key: int(n) for key, n in re.findall(
+        r"#topic-([a-z]+)\).*?对比 (\d+) 种画法", read("README.md"))}
+    for topic, group in zip(catalog["topics"], groups):
+        require(rows_by_topic.get(topic["id"]) == len(group), f"Stale topic count: {topic['id']}")
     topic_ids = [t["id"] for t in catalog["topics"]]
     require(topic_ids == ["workflow", "cache", "tools"] and groups == expected,
             "Topic examples do not match")

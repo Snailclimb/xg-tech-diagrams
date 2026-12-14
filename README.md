@@ -28,7 +28,7 @@
     <td align="center"><a href="docs/cache-read.png"><img src="docs/cache-read.png" width="100%" alt="缓存命中后直接返回，未命中时查库、回填缓存再返回的可编辑流程图"></a></td>
   </tr>
   <tr>
-    <td>想换种画法？去<a href="skills/xg-tech-diagrams/gallery/index.html">配图风格库</a>看看 19 种风格、31 张样图。</td>
+    <td>想换种画法？去<a href="skills/xg-tech-diagrams/gallery/index.html">配图风格库</a>看看 19 种风格、41 张样图。</td>
     <td>想给查库加个异常分支？下载 <a href="skills/xg-drawio/examples/cache-read.drawio">.drawio 源文件</a>，直接拖动节点、修改连线。</td>
   </tr>
 </table>
@@ -136,8 +136,8 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 | 同一个问题 | 可以对比什么 |
 | --- | --- |
 | [开发工作流](skills/xg-tech-diagrams/gallery/index.html#topic-workflow) | 审批没通过，退回哪一步？对比 7 种画法，沿着流程图的折线、工厂的回送带或书架外的箭头找答案。 |
-| [缓存读取](skills/xg-tech-diagrams/gallery/index.html#topic-cache) | 缓存没命中，什么时候查数据库？对比技术剖面和剪纸剧场的画法。 |
-| [工具编排](skills/xg-tech-diagrams/gallery/index.html#topic-tools) | 谁决定下一步调用哪个工具？看看左右对照和上下分组的区别。 |
+| [缓存读取](skills/xg-tech-diagrams/gallery/index.html#topic-cache) | 缓存没命中，查到数据后先做什么？对比 7 种画法，跟着图书管理员手里的书或仓库里的包裹看回填过程。 |
+| [工具编排](skills/xg-tech-diagrams/gallery/index.html#topic-tools) | 谁决定下一步调用哪个工具？对比 7 种画法，看看机器人什么时候只要交任务单，什么时候得自己操纵拨杆。 |
 
 也可以自己挑 2–4 种风格，分别点“加入对比”。如果文章主要在手机上看，建议把图宽切到 320 像素，看看图里的小字和箭头还能不能看清楚。
 
@@ -186,4 +186,4 @@ node tests/invocations.mjs
 
 ## 开源许可
 
-两个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 31 张样图适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。
+两个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 41 张样图适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。

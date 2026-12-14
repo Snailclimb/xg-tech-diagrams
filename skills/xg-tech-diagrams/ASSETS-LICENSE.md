@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 JavaGuide
 
-本许可仅适用于 `assets/samples/` 中由[样图索引](references/sample-index.md)列出的 31 张展示图片。它们不适用随本 Skill 分发的 [MIT 许可证](LICENSE)。
+本许可仅适用于 `assets/samples/` 中由[样图索引](references/sample-index.md)列出的 41 张展示图片。它们不适用随本 Skill 分发的 [MIT 许可证](LICENSE)。
 
 ## 允许的用途
 

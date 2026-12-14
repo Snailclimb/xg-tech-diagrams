@@ -737,7 +737,8 @@ details[open] p{margin:9px 0}
       "tags": [
         "架构设计",
         "执行流程",
-        "并发时序"
+        "并发时序",
+        "方案对比"
       ],
       "looks": [
         "简洁专业"
@@ -764,6 +765,19 @@ details[open] p{margin:9px 0}
           "height": 1402,
           "focus": "先看审批菱形的两个出口。沿橙线回到编写，沿绿线继续。",
           "caution": "在分支旁标清「退回修改」和「批准」，让读者不靠颜色也能区分。"
+        },
+        {
+          "sampleId": "B02",
+          "src": "../assets/samples/B02.webp",
+          "original": "../assets/samples/B02.webp",
+          "title": "两种接法，谁来编排？",
+          "alt": "上方服务端封装内置工具，下方应用选择分支并合并结果。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "从两条调用路径里找到决定工具分支的位置。",
+          "keywords": "边界 接口 调用路径 分支节点",
+          "focus": "上图看蓝框里的工具，下图看橙色分支从哪里引出。",
+          "caution": "分支和汇合由应用控制，分支数量不表示实际调用次数。"
         }
       ],
       "visual": "白底细框，蓝灰折线。组件排齐，分组名贴在边界一角。",
@@ -896,7 +910,8 @@ details[open] p{margin:9px 0}
       "tags": [
         "执行流程",
         "原理讲解",
-        "文章封面"
+        "文章封面",
+        "方案对比"
       ],
       "looks": [
         "卡通趣味"
@@ -924,6 +939,19 @@ details[open] p{margin:9px 0}
           "focus": "跟着橙色代码单，从机器人、检查设备一路看到审核人。",
           "caution": "向下的箭头表示交接。只有审批出口标着「批准」，上游的绿箭头不代表通过。",
           "keywords": "代码单 审核人 沙漏"
+        },
+        {
+          "sampleId": "F02",
+          "src": "../assets/samples/F02.webp",
+          "original": "../assets/samples/F02.webp",
+          "title": "两种接法，谁来编排？",
+          "alt": "上方应用机器人提交任务，由服务端执行内置工具。下方机器人控制分支并组合工具结果。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "同一个机器人，一次递交任务，一次自己操作分支。",
+          "keywords": "机器人 操纵杆 任务单 结果单 计算器 放大镜",
+          "focus": "看左边机器人的双手，上面递任务单，下面操纵两条分支。",
+          "caution": "分支表示应用可以选择调用哪些工具，不代表每次都要同时调用两个。"
         }
       ],
       "visual": "深蓝轮廓围住橙色和青色块。角色靠帽子或外形区分。",
@@ -937,7 +965,8 @@ details[open] p{margin:9px 0}
       "tags": [
         "执行流程",
         "原理讲解",
-        "架构设计"
+        "架构设计",
+        "方案对比"
       ],
       "looks": [
         "简洁专业",
@@ -966,6 +995,32 @@ details[open] p{margin:9px 0}
           "focus": "从放着印章的托盘出发，沿橙色纸带找到要改的那叠代码。",
           "caution": "印章放在一旁表示待审批。盖上通过章会让人误以为已经获批。",
           "keywords": "托盘 印章 打印机 纸带"
+        },
+        {
+          "sampleId": "G02",
+          "src": "../assets/samples/G02.webp",
+          "original": "../assets/samples/G02.webp",
+          "title": "一次请求，如何读取数据？",
+          "alt": "命中时直接交付便签。未命中时先查文件柜，把星标便签放入紫色盒子，再返回结果。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "用文件柜、便签盒和发件托盘解释回填顺序。",
+          "keywords": "文件柜 便签盒 便签纸 托盘",
+          "focus": "从底部文件柜找到星标便签，核对先放回紫盒还是先放进绿托盘。",
+          "caution": "紫盒对应缓存，绿托盘对应返回。两个容器的位置和用途要保持一致。"
+        },
+        {
+          "sampleId": "G03",
+          "src": "../assets/samples/G03.webp",
+          "original": "../assets/samples/G03.webp",
+          "title": "两种接法，谁来编排？",
+          "alt": "上方服务端使用工具箱内置工具。下方应用通过拨杆选择工具并组合结果。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "同样的放大镜和计算器，放在工具箱里和分开放有什么区别？",
+          "keywords": "纸艺 纸质工具箱 放大镜 计算器",
+          "focus": "先看蓝色工具箱的边界，再找下方电脑旁的拨杆。",
+          "caution": "工具的摆放体现控制权，不用远近暗示实际部署位置。"
         }
       ],
       "visual": "暖白桌面，纸张微微翘起，短投影分开层次。橙色纸带标出返工路径。",
@@ -977,7 +1032,8 @@ details[open] p{margin:9px 0}
       "name": "像素游戏",
       "tags": [
         "执行流程",
-        "文章封面"
+        "文章封面",
+        "原理讲解"
       ],
       "looks": [
         "卡通趣味"
@@ -1004,6 +1060,19 @@ details[open] p{margin:9px 0}
           "height": 1402,
           "focus": "看沙漏和落下的闸杆，再沿橙色轨道找到编程小屋。",
           "caution": "闸杆表示仍在等待。只有标着「批准」的出口通向下一步。"
+        },
+        {
+          "sampleId": "H02",
+          "src": "../assets/samples/H02.webp",
+          "original": "../assets/samples/H02.webp",
+          "title": "一次请求，如何读取数据？",
+          "alt": "店员先查快捷栏，命中直接交付药水。未命中时开宝箱、补回快捷栏，再交给旅人。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "药水在快捷栏里就能直接交给旅人，什么时候需要开宝箱？",
+          "keywords": "宝箱 商店 药水 物品栏 快捷栏 旅人",
+          "focus": "看蓝色快捷栏与宝箱，沿底部箭头追踪星标药水。",
+          "caution": "区分两种情况。借用游戏道具讲读取时，避免画成取走就删除。"
         }
       ],
       "visual": "阶梯硬边与精灵物件，深海军蓝底、米白大字，路径用青蓝与琥珀。",
@@ -1015,7 +1084,9 @@ details[open] p{margin:9px 0}
       "name": "等轴微缩",
       "tags": [
         "架构设计",
-        "执行流程"
+        "执行流程",
+        "原理讲解",
+        "方案对比"
       ],
       "looks": [
         "立体空间"
@@ -1042,6 +1113,32 @@ details[open] p{margin:9px 0}
           "height": 1402,
           "focus": "从人工审批台出发，沿橙色传送带找到接收返工的工位。",
           "caution": "扫描灯只表示正在检查。批准后才走绿色出口。"
+        },
+        {
+          "sampleId": "I02",
+          "src": "../assets/samples/I02.webp",
+          "original": "../assets/samples/I02.webp",
+          "title": "一次请求，如何读取数据？",
+          "alt": "机械臂先检查小货架。命中直接出货，未命中先从大仓库取货、回填小货架，再返回。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "用前置货架、仓库和运输车讲清查库、回填和返回。",
+          "keywords": "仓储 微缩仓库 物流 包裹 机械臂 前置货架 Redis",
+          "focus": "上层机械臂扫描的空格，在底层回填时放入了星标包裹。",
+          "caution": "命中可直接返回。底层的三个工位只表示未命中且查到数据的路径。"
+        },
+        {
+          "sampleId": "I03",
+          "src": "../assets/samples/I03.webp",
+          "original": "../assets/samples/I03.webp",
+          "title": "两种接法，谁来编排？",
+          "alt": "上层应用向一体化车间提交任务单，下层应用操纵拨杆，分别调度独立工位并汇总结果。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "对照封装车间和分叉传送带，找出控制工具调用的一方。",
+          "keywords": "传送带 工厂 工位 调度台 分叉",
+          "focus": "看操作员手里的任务单和拨杆，再看工具在车间内部还是独立工位。",
+          "caution": "分叉表示可选路径。工位分开不代表工具必须并行执行。"
         }
       ],
       "visual": "斜上方看浅色底板，模块的平行边保持平行，文字横排。",
@@ -1432,10 +1529,24 @@ details[open] p{margin:9px 0}
           "focus": "从沙漏旁的审批桌沿橙线向上，找到最先接手返工的打字机。",
           "caution": "给箭头和步骤名留白，避免管线、齿轮和纹饰混入流程。",
           "referenceOnly": true
+        },
+        {
+          "sampleId": "R04",
+          "src": "../assets/samples/R04.webp",
+          "original": "../assets/samples/R04.webp",
+          "title": "一次请求，如何读取数据？",
+          "alt": "命中时从绿色卡片盒直接取卡。未命中时先查档案柜，把副本放回卡片盒再交付。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "从档案柜查到卡片后，为什么还要放进桌上的小盒子？",
+          "keywords": "档案柜 索引盒 星标卡 档案室",
+          "focus": "绿色卡片盒出现了三次。看底部的星标卡从哪里来，又放回哪里。",
+          "caution": "保持卡片和盒子的标记一致。回填的是副本，读完后缓存中仍有记录。",
+          "referenceOnly": true
         }
       ],
       "visual": "暖白纸面、墨蓝线描、局部淡彩。先找出能说明规则的可见细节，再选视图：看移动就固定位置，看并发就对齐时刻，看归属就画清边界。",
-      "note": "默认参考 LRU 信架。工具编排和开发工作流两张图仅在明确指定时用作外观母版。"
+      "note": "默认参考 LRU 信架。工具编排、开发工作流和缓存读取仅在明确指定时用作外观母版。"
     },
     {
       "id": "bookshelf-handdrawn",
@@ -1445,13 +1556,14 @@ details[open] p{margin:9px 0}
         "架构设计",
         "执行流程",
         "方案对比",
-        "数据变化"
+        "数据变化",
+        "原理讲解"
       ],
       "looks": [
         "手绘插画"
       ],
       "brief": "用手绘物件讲清组件分工，或对照同一条消息的不同去向。",
-      "limit": "按本节问题选择架构、计数、对照、交接或返工样图。透明留白要在深浅底色上试读。",
+      "limit": "同一物件跨步骤保留标记。留出层板之间的空间，区分连续动作和不同情况。",
       "keywords": "书架 透明 水彩 物件 项目概览 Redis 消息队列 消费 投递 检索 计数 RAG 数据变化 评分 Docker 存储 分工 交接 Agent 工作流",
       "density": "适中",
       "colors": [
@@ -1526,6 +1638,32 @@ details[open] p{margin:9px 0}
           "keywords": "代码修改 人工审批 返工 测试 构建 工作间",
           "focus": "从底层的沙漏出发，看哪条箭头把稿件送回顶层。",
           "caution": "沙漏表示待审。获得批准才进入下方的绿色托盘。"
+        },
+        {
+          "sampleId": "BK06",
+          "src": "../assets/samples/BK06.png",
+          "original": "../assets/samples/BK06.png",
+          "title": "一次请求，如何读取数据？",
+          "alt": "命中时管理员直接交书。未命中时先从大书架取书，把副本放回小书架，再交给读者。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "跟着星标书，看管理员什么时候要去大书架找资料。",
+          "keywords": "图书馆 图书管理员 借书 星标书 Redis",
+          "focus": "沿底层的两枚箭头，看管理员先把副本放回哪里，再交给谁。",
+          "caution": "命中和未命中是两种情况。画回填时保留副本，别让读者以为交书就清空缓存。"
+        },
+        {
+          "sampleId": "BK07",
+          "src": "../assets/samples/BK07.png",
+          "original": "../assets/samples/BK07.png",
+          "title": "两种接法，谁来编排？",
+          "alt": "顶部电脑把任务交给一体机，底部电脑旁的拨杆控制两件独立工具，输出汇成结果单。",
+          "width": 1122,
+          "height": 1402,
+          "brief": "比较封装工具柜和独立工具盒，找出谁在拨动分支开关。",
+          "keywords": "工具箱 万能工具柜 拨杆 计算器 放大镜",
+          "focus": "上层工具装在机箱里，下层拨杆在应用旁边。沿两条线看结果在哪里汇合。",
+          "caution": "拨杆表示谁控制分支。独立工具的位置不代表它们部署在应用本机。"
         }
       ],
       "visual": "透明留白、圆润墨线与物件内的淡彩，正文优先横幅。",
@@ -1572,7 +1710,7 @@ details[open] p{margin:9px 0}
     {
       "id": "cache",
       "title": "缓存读取",
-      "note": "先查缓存，未命中才查库。两图都把回填写在底部，试试能否读清先后顺序。",
+      "note": "命中后还需要查库吗？未命中时，找出服务先查库、再回填、最后返回的三个动作。",
       "items": [
         [
           "technical-cutaway",
@@ -1581,6 +1719,26 @@ details[open] p{margin:9px 0}
         [
           "paper-cut-theater",
           0
+        ],
+        [
+          "bookshelf-handdrawn",
+          5
+        ],
+        [
+          "isometric",
+          1
+        ],
+        [
+          "illustrated-encyclopedia",
+          3
+        ],
+        [
+          "pixel-art",
+          1
+        ],
+        [
+          "warm-paper-knowledge",
+          1
         ]
       ],
       "keywords": "查缓存 缓存命中 缓存未命中 查库 回填 缓存回填 数据库 读缓存 缓存查询"
@@ -1588,7 +1746,7 @@ details[open] p{margin:9px 0}
     {
       "id": "tools",
       "title": "工具编排",
-      "note": "谁执行内置工具，谁控制分支？两图文案和画幅不同，重点比较左右分栏和上下分区。",
+      "note": "同一项任务，谁决定调用哪个工具？找出分支从哪里开始，结果由谁组合。",
       "items": [
         [
           "cream-pixel-comic",
@@ -1596,6 +1754,26 @@ details[open] p{margin:9px 0}
         ],
         [
           "illustrated-encyclopedia",
+          1
+        ],
+        [
+          "bookshelf-handdrawn",
+          6
+        ],
+        [
+          "flat-cartoon",
+          1
+        ],
+        [
+          "isometric",
+          2
+        ],
+        [
+          "warm-paper-knowledge",
+          2
+        ],
+        [
+          "engineering",
           1
         ]
       ],
@@ -1713,8 +1891,13 @@ const picks=new Map(), positions=new Map();
 const active = s=>positions.get(s.id)??0;
 const current = s=>s.images[active(s)];
 const slides = new Map([
- ['bookshelf-handdrawn',['架构设计','数据变化','方案对比','执行流程']],
- ['illustrated-encyclopedia',['算法推演','方案对比','执行流程']],
+ ['bookshelf-handdrawn',['架构设计','数据变化','方案对比','执行流程','','原理讲解']],
+ ['isometric',['执行流程','原理讲解','方案对比']],
+ ['warm-paper-knowledge',['执行流程','原理讲解','方案对比']],
+ ['engineering',['执行流程','方案对比']],
+ ['pixel-art',['执行流程','原理讲解']],
+ ['flat-cartoon',['执行流程','方案对比']],
+ ['illustrated-encyclopedia',['算法推演','方案对比','执行流程','原理讲解']],
  ['whiteboard',['执行流程','原理讲解','','','架构设计','','']]
 ]);
 const views={all:'全部风格',common:'常用风格',fav:'我的收藏',topics:'同题对比'};
@@ -1988,8 +2171,9 @@ function toolbar(state,individual){
 function header(id,text,sub){
  return `<div class="dialoghead"><h2 id="${id}-title">${text}<small>${sub}</small></h2>${control('close','','close','关闭预览')}</div>`
 }
+const topicBySample=new Map(topics.flatMap(t=>t.items.map(([id,i])=>[byID.get(id).images[i].sampleId,t.id])));
 function bodyText(pic){
- const subject=pic.sampleId;
+ const subject=topicBySample.get(pic.sampleId)||pic.sampleId;
  const lines={
   'D01':['客户端等到超时也没收到响应。此时，服务端的处理进度如何？','这里的服务端仍在执行。仅凭客户端超时，无法判断服务端的最终结果。'],
   'E01':['消息刚刚入队。此时能确认队列已经接收消息，能确认消费任务也执行了吗？','要判断任务是否执行，还需要查看消费端的执行记录。'],
@@ -2010,12 +2194,12 @@ function bodyText(pic){
   'BK02':['三次检索返回的片段数量不同。哪些请求会进入同一个计数器？','沿每一行的连线，核对右侧的计数变化。'],
   'BK04':['把两条工作流程放在一起看，哪些角色会先后处理同一份信息？','比较两条路径汇合的位置。'],
   'R01':['假设缓存只能装三项，左侧的位置表示最近使用。访问 B 之后再放入 D，会淘汰谁？','对照三次状态，看看卡片的次序如何变化。'],
-  'B01':['一次开发任务从编写到审批，需要经过哪些步骤？','从人工审批沿右侧箭头往回看，退回修改后要从哪一步重做？'],
-  'L01':['服务收到读取请求后，先查询缓存。没有命中时，接下来会到哪里读取数据？','先看服务查缓存的箭头，再读底部的未命中处理顺序。'],
-  'K01':['同一项任务，两种接法。谁执行内置工具，谁决定下一步？','应用编排时，沿分支找到组合结果的一方。'],
+  'workflow':['一次开发任务从编写到审批，需要经过哪些步骤？','从人工审批沿右侧箭头往回看，退回修改后要从哪一步重做？'],
+  'cache':['服务收到读取请求后，先查询缓存。没有命中时，接下来会到哪里读取数据？','这里假设查库能找到数据。服务先把数据写回缓存，再把结果返回给调用方。'],
+  'tools':['同一项任务，两种接法。谁执行内置工具，谁决定下一步？','应用编排时，沿分支找到组合结果的一方。'],
   'P01':['队列中已经有 A，此时 B 入队。下一次出队时谁先离开？','沿着三个状态核对队首和队尾的变化。']
  };
- return lines[({F01:'B01',G01:'B01',H01:'B01',I01:'B01',BK05:'B01',R03:'B01',M01:'L01',R02:'K01'})[subject]||subject]||
+ return lines[subject]||
   ['读这一节时，可以先看图中的主体，再顺着标注找到它与其他对象的关系。','回到正文，结合上图中的关键细节继续阅读。']
 }
 function visual(s,i,mode){
