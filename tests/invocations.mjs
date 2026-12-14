@@ -34,6 +34,20 @@ function choose(name) {
 }
 const toggle = (id, checked) => events.change({target: {id, checked}});
 const catalogData = JSON.parse(catalog);
+const encyclopedia = catalogData.styles.find(s => s.code === 'R');
+for (const [scene, id] of [['算法推演','R01'], ['方案对比','R02'], ['执行流程','R03'], ['','R01']]) {
+  runInNewContext('scene = ' + JSON.stringify(scene), context);
+  const match = context.searchMatch(encyclopedia, '');
+  assert.equal(encyclopedia.images[match.index].sampleId, id);
+}
+for (const topic of catalogData.topics) {
+  for (const [styleId, index] of topic.items) {
+    const style = catalogData.styles.find(s => s.id === styleId);
+    assert.equal(context.searchMatch(style, topic.title).index, index, topic.title + ' ' + styleId);
+    if (topic.id === 'workflow') assert.match(context.bodyText(style.images[index]).join(''), /审批/);
+  }
+}
+console.log('Content filters, topic lookup and workflow previews OK');
 let total = 0;
 for (const style of catalogData.styles) {
   for (let i = 0; i < Math.max(1, style.images.length); i++) {

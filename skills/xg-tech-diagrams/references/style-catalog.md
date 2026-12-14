@@ -1,6 +1,6 @@
 # 风格目录
 
-[打开风格图鉴](../gallery/index.html)查看 19 种风格、29 张样图和 3 组同题对比。已知 ID 可直接读对应文件。按中文名、编号或下面的关系选一种。样图的画幅和内容不限制新图。标题、署名和人物按当前设置开关。
+[打开风格图鉴](../gallery/index.html)查看 19 种风格、31 张样图和 3 组同题对比。已知 ID 可直接读对应文件。按中文名、编号或下面的关系选一种。样图的画幅和内容不限制新图。标题、署名和人物按当前设置开关。
 
 | 编号 | 风格 | 适合展示 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | F | <a id="flat-cartoon"></a>[扁平卡通 `flat-cartoon`](styles/flat-cartoon.md) | 入门科普、角色分工、连续分镜 |
 | G | <a id="warm-paper-knowledge"></a>[暖纸精讲 `warm-paper-knowledge`](styles/warm-paper-knowledge.md) | Agent 分工、工具调用、数据流、执行机制 |
 | H | <a id="pixel-art"></a>[像素游戏 `pixel-art`](styles/pixel-art.md) | 开发者工具、任务闯关、游戏相关内容 |
-| I | <a id="isometric"></a>[等轴微缩 `isometric`](styles/isometric.md) | 部署拓扑、服务分区、系统层次 |
+| I | <a id="isometric"></a>[等轴微缩 `isometric`](styles/isometric.md) | 部署拓扑、服务分区、工序流转 |
 | J | <a id="editorial-collage"></a>[编辑拼贴 `editorial-collage`](styles/editorial-collage.md) | 文章封面、观点解释、工具概念 |
 | K | <a id="cream-pixel-comic"></a>[奶油像素漫画 `cream-pixel-comic`](styles/cream-pixel-comic.md) | 方案对比、职责分工、简短机制讲解 |
 | L | <a id="technical-cutaway"></a>[技术剖面 `technical-cutaway`](styles/technical-cutaway.md) | 存储布局、索引结构、协议封装 |
@@ -21,14 +21,14 @@
 | O | <a id="metro-wayfinding"></a>[地铁导视 `metro-wayfinding`](styles/metro-wayfinding.md) | 流量分流、版本切换、多路径对比 |
 | P | <a id="chalkboard"></a>[黑板粉笔 `chalkboard`](styles/chalkboard.md) | 算法推演、数据结构操作、状态变化 |
 | Q | <a id="engineering-sketch"></a>[工程手稿 `engineering-sketch`](styles/engineering-sketch.md) | 接口构造、部件配合、操作位置 |
-| R | <a id="illustrated-encyclopedia"></a>[图解百科插画 `illustrated-encyclopedia`](styles/illustrated-encyclopedia.md) | 用物件解释状态、归属、时序和分工 |
+| R | <a id="illustrated-encyclopedia"></a>[图解百科插画 `illustrated-encyclopedia`](styles/illustrated-encyclopedia.md) | 用物件解释状态、归属、时序、分工和执行流程 |
 | 独立 | <a id="bookshelf-handdrawn"></a>[书架手绘 `bookshelf-handdrawn`](styles/bookshelf-handdrawn.md) | 技术插画、项目概览、对象分工、短链路 |
 
 ## 用同一个问题比较画法
 
 | 正文问题 | 对比时先看 | 复用前核对 |
 | --- | --- | --- |
-| [开发工作流](../gallery/index.html#topic-workflow)里谁退回给谁？ | B 用直角线标端点，I 让箭头落在代码平台上，G 用色块分步骤。 | G 的退回线起点悬空。F、H 的勾易让检查或等待看起来已经通过。 |
+| [开发工作流](../gallery/index.html#topic-workflow)里谁退回给谁？ | B 看菱形的两个出口，G 看托盘，I 看回送带，F 跟着代码单走，H 看闸杆，BK05 沿书架外侧回到顶层，R03 回到打字机。 | 退回要指向编写，批准后才能继续。F 上游的绿箭头表示交接，判断结果要看出口文字。 |
 | [缓存读取](../gallery/index.html#topic-cache)何时查库？ | L 用切面区分存储，M 用窗口和纸盒讲查询条件。 | 两图都靠底部文字说明回填。不要把左右分支读成同时查询，也别把示例顺序当作所有实现的保证。 |
 | [工具编排](../gallery/index.html#topic-tools)中谁控制分支？ | K 左右逐行对照，R 上下看设备与工作台。文案、画幅不同。 | K 窄屏小注偏小。应用负责编排不能推出工具在本地执行。R 的分工示例不替换默认信架母版。 |
 

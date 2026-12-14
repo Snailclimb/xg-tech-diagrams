@@ -52,7 +52,7 @@ CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
 CORE.update(LOGOS)
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
-IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 4, "illustrated-encyclopedia": 2}
+IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 5, "illustrated-encyclopedia": 3}
 
 
 def sample_names():
@@ -205,7 +205,7 @@ def check_gallery(catalog, rows):
             require(image["original"] == src and "prompt" not in image, f"Extra assets: {sid}")
             require(all(isinstance(image.get(k), str) and image[k].strip()
                         for k in ("focus", "caution")), f"Missing reading notes: {src}")
-            require(image.get("referenceOnly", False) is (Path(src).stem == "R02"),
+            require(image.get("referenceOnly", False) is (sid in {"R02", "R03"}),
                     f"Check secondary example status: {src}")
             require(all(type(image[k]) is int and image[k] > 0 for k in ("width", "height"))
                     and image["alt"].strip() and image["title"].strip(), f"Image metadata: {src}")
@@ -213,6 +213,8 @@ def check_gallery(catalog, rows):
             urls.append(src)
 
     require(seen == set(samples_by_id), "Orphaned sample IDs in index")
+    for path in ("README.md", f"{ART}/references/style-catalog.md"):
+        require(f"{len(seen)} 张样图" in read(path), f"Stale gallery count: {path}")
     rankings = catalog["recommended"]
     require(set(rankings) == TAGS, "Missing content recommendations")
     for tag, keys in rankings.items():
@@ -232,10 +234,12 @@ def check_gallery(catalog, rows):
         groups.append(samples)
     expected = [
         {"engineering": "B01", "flat-cartoon": "F01", "warm-paper-knowledge": "G01",
-         "pixel-art": "H01", "isometric": "I01"},
+         "pixel-art": "H01", "isometric": "I01", "bookshelf-handdrawn": "BK05",
+         "illustrated-encyclopedia": "R03"},
         {"technical-cutaway": "L01", "paper-cut-theater": "M01"},
         {"cream-pixel-comic": "K01", "illustrated-encyclopedia": "R02"},
     ]
+    require(f"对比 {len(groups[0])} 种画法" in read("README.md"), "Stale workflow count")
     topic_ids = [t["id"] for t in catalog["topics"]]
     require(topic_ids == ["workflow", "cache", "tools"] and groups == expected,
             "Topic examples do not match")

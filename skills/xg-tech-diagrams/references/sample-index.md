@@ -31,9 +31,11 @@
 | Q01 | [工程手稿](styles/engineering-sketch.md) | [网线插头如何卡住](../assets/samples/Q01.webp) |
 | R01 | [图解百科插画](styles/illustrated-encyclopedia.md) | [LRU 缓存如何淘汰](../assets/samples/R01.webp) |
 | R02 | [图解百科插画](styles/illustrated-encyclopedia.md) | [两种接法，谁来编排？](../assets/samples/R02.webp) |
+| R03 | [图解百科插画](styles/illustrated-encyclopedia.md) | [开发工作流](../assets/samples/R03.webp) |
 | BK01 | [书架手绘](styles/bookshelf-handdrawn.md) | [本地评分架构](../assets/samples/BK01.png) |
 | BK02 | [书架手绘](styles/bookshelf-handdrawn.md) | [检索计数](../assets/samples/BK02.png) |
 | BK03 | [书架手绘](styles/bookshelf-handdrawn.md) | [Redis 消息机制对比](../assets/samples/BK03.png) |
 | BK04 | [书架手绘](styles/bookshelf-handdrawn.md) | [标准与辩论流程](../assets/samples/BK04.png) |
+| BK05 | [书架手绘](styles/bookshelf-handdrawn.md) | [开发工作流](../assets/samples/BK05.png) |
 
 换题时按当前正文重建关系。为新样图分配新 ID，调整顺序时保持现有 ID 和图片的对应关系。
