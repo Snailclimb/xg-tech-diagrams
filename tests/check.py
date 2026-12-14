@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "xg-tech-diagrams"
 REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
 AUTHOR_URL = urlunsplit(("https", "javaguide.cn", "/", "", ""))
+ONLINE = urlunsplit(("https", "draw.javaguide.cn", "/", "", ""))
 ART = "skills/xg-tech-diagrams"
 DRAW = "skills/xg-drawio"
 GALLERY = f"{ART}/gallery/index.html"
@@ -33,7 +34,7 @@ technical-cutaway paper-cut-theater data-tickets metro-wayfinding chalkboard
 engineering-sketch illustrated-encyclopedia bookshelf-handdrawn""".split()
 EXAMPLES = frozenset(("engineering", "flat-cartoon", "isometric", "editorial-collage",
                       "chalkboard", "engineering-sketch"))
-CORE = {"README.md", ".gitignore", "LICENSE", "tests/sample_files.py", "tests/check.py",
+CORE = {"scripts/build_gallery.py", "README.md", ".gitignore", "LICENSE", "tests/sample_files.py", "tests/check.py",
         "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
         "tests/test_examples.py", "tests/test_edit_page.py"}
 for skill in (ART, DRAW):
@@ -93,6 +94,12 @@ def check_content(name):
         body, count = re.subn(rf"(?<!\S){re.escape(REPO_URL)}(?!\S)", "", body)
         require(count == 1, "Check installation URL")
         body = re.sub(rf"(?<!!)\[JavaGuide\]\({re.escape(AUTHOR_URL)}\)", "JavaGuide", body)
+        body = body.replace(f'href="{ONLINE}"', '').replace(f']({ONLINE})', ']()')
+        body = re.sub(rf"\]\({re.escape(ONLINE)}#topic-[a-z]+\)", "]()", body)
+    if name == GALLERY:
+        link = f'href="{REPO_URL}" target="_blank" rel="noopener noreferrer"'
+        require(body.count(link) == 1, "Check gallery repository link")
+        body = body.replace(link, "")
     text = unicodedata.normalize("NFKC", unquote(unescape(body)))
     for pattern in (
         r"(?:https?|ftp|oss|s3|gs|file):/{2}|www\.|/(?:Users|home|private|tmp|root)/|~[\\/]|[a-z]:[\\/]",
@@ -278,7 +285,12 @@ def check_links(files, rows):
             anchors[name].update("topic-" + t["id"] for t in parser.catalog["topics"])
         refs.extend((name, url) for url in urls)
     for name, url in refs:
-        if name == "README.md" and url == AUTHOR_URL:
+        if name == GALLERY and url == REPO_URL:
+            continue
+        if name == "README.md" and url in (AUTHOR_URL, ONLINE):
+            continue
+        if name == "README.md" and url.startswith(ONLINE + "#"):
+            require(urlsplit(url).fragment in anchors[GALLERY], f"Unknown online anchor: {url}")
             continue
         parts = urlsplit(url)
         require(not parts.scheme and not parts.netloc and not url.startswith("/"),

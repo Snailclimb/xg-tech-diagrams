@@ -6,7 +6,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="在本地筛选技术配图风格，比较已有样图，按实际正文宽度试读。">
+<meta name="description" content="按文章内容筛选技术配图风格，用同一道题对比不同画法，按正文宽度预览效果。">
 <title>技术配图风格库 · XG Tech Diagrams</title>
 <link rel="icon" type="image/svg+xml" href="../assets/brand/logo.svg">
 <style>
@@ -463,7 +463,14 @@ details[open] p{margin:9px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Signature controls share one setting across the gallery. */
 .topbar{justify-content:flex-start}
-#markButton{margin-left:auto;gap:7px;padding:0 12px;min-height:42px}
+#github{margin-left:auto;min-height:42px;padding-inline:13px;gap:7px;font-weight:600}
+#github:hover{background:#203c31;color:white;border-color:#203c31}
+@media(max-width:1100px) and (min-width:841px),(max-width:620px){
+ #github{width:42px;padding:0;flex:none}
+ #github span{display:none}
+}
+@media(max-width:540px){#github{min-height:36px;width:36px}}
+#markButton{gap:7px;padding:0 12px;min-height:42px}
 #markButton svg,.markEdit svg{width:16px;height:16px}
 .markState{font-size:12px;color:var(--sub);border-left:1px solid var(--edge);padding-left:8px}
 #markButton[data-custom=true]{background:#eaf4ee;color:var(--accent);border-color:#cedfd5}
@@ -530,6 +537,10 @@ details[open] p{margin:9px 0}
   <header class="topbar">
     <div id="phone"><button aria-label="打开导航" aria-controls="rail" aria-expanded="false" data-action="menu" data-icon="menu" class="iconbtn"></button><img src="../assets/brand/logo.svg" width="26" height="26" alt=""><span>配图风格库</span></div>
     <h1><span id="heading">全部风格</span><span id="total" aria-live="polite"></span></h1>
+    <a id="github" class="btn frame" href="https://github.com/Snailclimb/xg-tech-diagrams" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 xg-tech-diagrams 项目（新窗口）" title="在 GitHub 查看项目">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span>GitHub</span>
+    </a>
     <button type="button" id="markButton" class="frame" data-action="mark" data-icon="pen" aria-haspopup="dialog">署名<span id="markState" class="markState">跟随 Skill</span></button>
     <label class="search" data-icon="search">
       <input type="search" id="query" placeholder="搜索风格、样图 ID 或场景" aria-label="搜索风格、样图 ID 或场景" autocomplete="off">
@@ -2012,7 +2023,7 @@ function card(s){
  const open=`${action('open',s.id)} data-index="${i}"`;
  const label=sampleLabel(s,i);
  const picture=im?`<a href="${im.original}" ${blank} ${open} class="view" aria-label="预览${s.name} · ${lead}">
-    <img src="${im.src}" alt="${esc(im.alt)}" width="${im.width}" height="${im.height}" decoding="async">
+    <img src="${im.thumb||im.src}" loading="lazy" alt="${esc(im.alt)}" width="${im.width}" height="${im.height}" decoding="async">
     <span class="zoom">${icon('zoom')}</span>
    </a>`:
    `<button class="view noart" ${open}><small>仅文字规则 · 暂无样图</small><strong>${s.brief}</strong>${palette(s)}</button>`;
@@ -2214,7 +2225,7 @@ function visual(s,i,mode){
    ${w?`<div style="width:${w}px"><p class="context">${after}</p></div>`:''}
   </div></div>
   <p class="caption">${w?'模拟正文 · 图宽 '+w+' CSS px':pic.title+' · '+pic.width+' × '+pic.height+' px'}${s.images.length>1?'　'+(i+1)+' / '+s.images.length:''}</p>
-  ${s.images.length>1?`<div class="thumbs">${s.images.map((im,index)=>`<button ${action('image',index)} ${pressed(index===i)} title="${im.title}" aria-label="${im.title}"><img src="${im.src}" alt=""></button>`).join('')}</div>`:''}`
+  ${s.images.length>1?`<div class="thumbs">${s.images.map((im,index)=>`<button ${action('image',index)} ${pressed(index===i)} title="${im.title}" aria-label="${im.title}"><img src="${im.thumb||im.src}" loading="lazy" alt=""></button>`).join('')}</div>`:''}`
 }
 function references(s,im){
  const link=(href,text)=>`<a class="small-link" href="${href}" ${blank}>${text}${icon('external')}</a>`;
