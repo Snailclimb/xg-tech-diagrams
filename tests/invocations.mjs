@@ -67,7 +67,34 @@ for (const topic of catalogData.topics) {
     assert.match(context.bodyText(style.images[index]).join(''), expected[topic.id]);
   }
 }
-console.log('Content filters, topic lookup and workflow previews OK');
+function searchSamples(q, section='all') {
+  context.chooseSection(section);
+  field('#query').value = q;
+  context.render(true);
+  return Array.from(field('#list').innerHTML.matchAll(/class="sample-id">([^<]+)/g), m => m[1]);
+}
+for (const [query, equivalent, first] of [
+  ['ReDiS消息','Redis 消息','BK03'], ['lru缓存','LRU 缓存','R01'], ['MQ','消息队列','BK03'],
+  ['架构图','系统架构','BK01'], ['流程图','执行流程','G01'], ['时序图','并发时序','D01']
+]) {
+  const matches = searchSamples(query);
+  assert.equal(matches[0], first, query);
+  assert.deepEqual(matches, searchSamples(equivalent), query);
+}
+for (const category of Object.keys(catalogData.recommended)) {
+  assert.deepEqual(searchSamples(category), searchSamples('', category), category);
+}
+assert.equal(searchSamples('方案对比')[0], 'BK03');
+for (const [alias, full] of [['微服务 架构图','微服务 架构设计'], ['缓存 流程图','缓存 执行流程']]) {
+  assert.ok(searchSamples(alias).length);
+  assert.deepEqual(searchSamples(alias), searchSamples(full));
+}
+assert.equal(searchSamples('并发时序')[0], 'D01');
+assert.match(field('#list').innerHTML, /样图匹配[\s\S]*仅看画风/);
+assert.deepEqual(searchSamples('分布式锁冲突'), []);
+assert.match(field('#list').innerHTML, /data-action="nav" data-value="并发时序"/);
+searchSamples('');
+console.log('Content filters, multilingual search, topic lookup and workflow previews OK');
 let total = 0;
 for (const style of catalogData.styles) {
   for (let i = 0; i < Math.max(1, style.images.length); i++) {
@@ -156,3 +183,35 @@ for (const bad of ['', '    ', 'a\nb', 'a'.repeat(33), '<b>', '「字」']) {
 }
 assert.equal(prefs.has('xg-tech-diagrams-signature-v1'), false);
 console.log('Signature modes, four corners, drafts, preferences and clearing OK');
+
+const favoriteKey = 'xg-tech-diagrams-gallery-v1';
+field('#detail').close();
+assert.equal(context.toggleFavorite(bookshelf, 2), true);
+assert.equal(searchSamples('', 'fav')[0], 'BK03');
+const stored = JSON.parse(prefs.get(favoriteKey));
+assert.equal(stored.samples[bookshelf.id], 'BK03');
+assert.equal(context.toggleFavorite(bookshelf, 2), false);
+assert.deepEqual(JSON.parse(prefs.get(favoriteKey)).samples, {});
+for (const [samples, expected] of [[undefined, 0], [{[bookshelf.id]:'R01'}, 0], [stored.samples, 2]]) {
+  prefs.set(favoriteKey, JSON.stringify({...stored, samples}));
+  const restored = {...context};
+  runInNewContext(source, restored);
+  assert.equal(restored.favoriteIndex(bookshelf), expected);
+}
+const offline = context.sampleLink('BK03');
+assert.ok(offline.endsWith('/#sample-BK03') && !offline.startsWith('file:'));
+Object.assign(context.location, {protocol:'https:', origin:new URL(offline).origin, pathname:'/demo/', search:'?private=1'});
+assert.equal(context.sampleLink('BK03'), context.location.origin + '/demo/#sample-BK03');
+for (const {items} of catalogData.topics) {
+  for (const size of [2,3]) for (const pin of [null,0,1,items.length-1]) {
+    const seen = new Set();
+    for (let offset = 0; offset <= items.length; offset++) {
+      const {visible} = context.compareWindow({items, layout:'grid', pin, offset}, size);
+      assert.equal(new Set(visible).size, size);
+      if (pin !== null) assert.equal(visible[0], pin);
+      visible.forEach(index => seen.add(index));
+    }
+    assert.deepEqual([...seen].sort(), items.map((_,i) => i));
+  }
+}
+console.log('Favorite sample restoration, share links and pinned comparison paging OK');

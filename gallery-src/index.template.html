@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Generated from gallery-src/ by scripts/build_gallery.py. Edit the sources and run with --offline. -->
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="按文章内容筛选技术配图风格，用同一道题对比不同画法，按正文宽度预览效果。">
+<title>技术配图风格库 · XG Tech Diagrams</title>
+<link rel="icon" type="image/svg+xml" href="../assets/brand/logo.svg">
+<style>
+{{GALLERY_CSS}}
+</style>
+</head>
+<body>
+<a href="#results" class="skip">跳到风格列表</a>
+<div id="mask" data-action="hideMenu"></div>
+<aside id="rail" aria-label="风格导航">
+  <div class="railbrand">
+    <a class="brand" href="#all" data-action="reset">
+      <img src="../assets/brand/logo.svg" width="40" height="40" alt="">
+      <span><b>配图风格库</b><small>XG TECH DIAGRAMS</small></span>
+    </a>
+    <button class="iconbtn" id="phoneClose" aria-label="关闭导航" data-action="hideMenu" data-icon="close"></button>
+  </div>
+  <nav id="views" aria-label="浏览"></nav>
+  <p class="group-label">按内容选择</p>
+  <nav id="scenes" aria-label="文章内容"></nav>
+  <div class="rail-foot">
+    <button class="navitem" data-action="help" data-icon="help">使用帮助</button>
+    <a class="navitem" href="../references/style-catalog.md" target="_blank" rel="noopener" data-icon="external">风格目录</a>
+  </div>
+</aside>
+<main id="all">
+ <div class="main-width">
+  <header class="topbar">
+    <div id="phone"><button aria-label="打开导航" aria-controls="rail" aria-expanded="false" data-action="menu" data-icon="menu" class="iconbtn"></button><img src="../assets/brand/logo.svg" width="26" height="26" alt=""><span>配图风格库</span></div>
+    <h1><span id="heading">全部风格</span><span id="total" aria-live="polite"></span></h1>
+    <a id="github" class="btn frame" href="https://github.com/Snailclimb/xg-tech-diagrams" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 xg-tech-diagrams 项目（新窗口）" title="在 GitHub 查看项目">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <button type="button" id="markButton" class="frame" data-action="mark" data-icon="pen" aria-haspopup="dialog">署名<span id="markState" class="markState">跟随 Skill</span></button>
+    <label class="search" data-icon="search">
+      <input type="search" id="query" placeholder="搜索风格、样图 ID 或场景" aria-label="搜索风格、样图 ID 或场景" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </header>
+  <div class="controlbar">
+    <div id="looks" class="tabs" role="group" aria-label="视觉偏好"></div>
+    <div class="filterline">
+      <label class="sort" data-icon="sort">
+        <select id="sort" aria-label="排序方式"><option value="best">推荐排序</option><option value="fav">收藏优先</option><option value="code">按编号排序</option></select>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <div class="seg" id="columns" role="group" aria-label="布局">
+        <button data-action="cols" data-value="3" data-icon="three" aria-label="三列" title="三列"></button>
+        <button data-action="cols" data-value="4" data-icon="four" aria-label="四列" title="四列"></button>
+      </div>
+    </div>
+  </div>
+  <div id="topics"><div id="topicTools" hidden></div></div>
+  <p id="favoriteNote" hidden>收藏仅保存在当前浏览器中，清除网站数据后将丢失。</p>
+  <div id="applied" hidden></div>
+  <div id="shortcuts" hidden></div>
+  <section id="results" tabindex="-1" aria-labelledby="heading"><div id="list"></div></section>
+  <noscript>请开启 JavaScript 后浏览，或阅读<a href="../references/style-catalog.md">文字版风格目录</a>。</noscript>
+ </div>
+</main>
+<div id="tray" role="region" aria-label="对比栏" hidden></div>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<dialog id="comparison" aria-labelledby="comparison-title"></dialog>
+<dialog id="signature" aria-labelledby="signature-title">
+ <div class="dialoghead"><h2 id="signature-title">配图署名</h2><button class="iconbtn" data-action="close" data-icon="close" aria-label="关闭署名设置"></button></div>
+ <form id="signForm" autocomplete="off">
+  <fieldset><legend>新图如何署名</legend>
+   <div class="choices">
+    <label><input type="radio" name="signMode" value="inherit" checked>跟随 Skill</label>
+    <label><input type="radio" name="signMode" value="off">不署名</label>
+    <label><input type="radio" name="signMode" value="custom">自定义</label>
+   </div>
+  </fieldset>
+  <p id="signHelp"></p>
+  <div id="signFields" hidden>
+   <label for="signText">署名文字<input id="signText" type="text" placeholder="输入作者名或品牌名" maxlength="32" spellcheck="false" aria-describedby="signError"></label>
+   <fieldset><legend>署名位置</legend>
+    <div class="choices corners">
+     <label><input type="radio" name="signPosition" value="左上角"><i class="cornerDot" aria-hidden="true"></i>左上角</label>
+     <label><input type="radio" name="signPosition" value="右上角"><i class="cornerDot" aria-hidden="true"></i>右上角</label>
+     <label><input type="radio" name="signPosition" value="左下角"><i class="cornerDot" aria-hidden="true"></i>左下角</label>
+     <label><input type="radio" name="signPosition" value="右下角" checked><i class="cornerDot" aria-hidden="true"></i>右下角</label>
+    </div>
+   </fieldset>
+   <span id="signError" role="alert" hidden></span>
+  </div>
+  <div><span class="exampleLabel">复制效果</span><output id="signExample" aria-live="polite"></output></div>
+  <p class="captionText">设置只保存在当前浏览器。卡片、详情和对比页复制时都会采用。已有样图保持原样。</p>
+  <div class="foot"><button type="button" data-action="forgetSign">清除署名偏好</button><button type="submit" class="primary">保存设置</button></div>
+ </form>
+</dialog>
+
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="dialoghead"><h2 id="guide-title">挑一张适合正文的图</h2><button class="iconbtn" data-icon="close" data-action="close" aria-label="关闭帮助"></button></div>
+ <div class="explain">
+  <p><b>先选内容，再挑画风。</b> 搜索支持风格名称、编号和主题，例如「LRU」「Redis 消息」。「样图匹配」表示题材命中，「仅看画风」表示可以借鉴外观。按 / 聚焦搜索，按 Esc 退出预览。</p>
+  <p><b>比较已有样图。</b> 打开同题速览，点「固定」把喜欢的图留在左侧，按方向键换一组。用「同位切换」在同一位置逐张看，手机上可左右滑图。也可以跨分类挑 2–4 种风格自由对比。</p>
+  <p><b>收藏与分享。</b> 点星标收藏风格，「我的收藏」会优先展示当时那张图。打开样图后点「复制链接」，对方就能直接看到它。链接不含署名、草稿或个人设置。</p>
+  <p><b>看正文效果。</b> 点击样图切换 320 或 512 像素图宽。预览文字只模拟行距，夜间底色不会把不透明的样图反色。窄屏上可左右滚动查看原尺寸。</p>
+  <p><b>复制调用。</b> 默认只复制风格与任务，助手按文章内容选参考图。想固定某张图的外观，在详情里勾选「指定这张样图」再复制。切换样图或重新打开详情时需重新勾选。复制不会生图或上传文件。</p>
+  <p><b>指定绘图模型。</b> 详情里可选 Nano Banana、GPT Image 或输入其他名称，留空沿用当前设置。想去其他工具绘图，勾选「只写提示词」，把调用语句连同原文交给助手，再将回复里的画面描述粘贴到绘图工具。示例提示词用单独的题目演示画法。</p>
+  <p><b>配图署名。</b> 顶部的「署名」控制所有复制入口。选择自定义后，署名文字会进入剪贴板和你粘贴的对话。清除偏好后恢复跟随 Skill。新图不自动沿用样图中的名称和人物。</p>
+  <p><b>样图使用范围。</b> 样图仅供随项目展示和对比画风。请勿单独转载、上传给绘图服务或直接用作文章插图。<a class="small-link" href="../ASSETS-LICENSE.md" target="_blank" rel="noopener">查看展示样图许可 ↗</a></p>
+  <p>常用收录六种推荐风格。署名、收藏和列数只存当前浏览器，移动 HTML 文件或更换浏览器后可能无法读取。</p>
+  <a class="small-link" href="../SKILL.md" target="_blank" rel="noopener">阅读技能说明 ↗</a>
+  <a class="small-link" href="../LICENSE" target="_blank" rel="noopener">MIT 许可证 ↗</a>
+ </div>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+ <div class="dialoghead"><h2 id="manual-title">请手动复制</h2><button class="iconbtn" data-action="close" data-icon="close" aria-label="关闭手动复制"></button></div>
+ <div class="explain"><p>浏览器没有允许自动复制，已选中下方内容。</p><textarea aria-label="待复制内容" readonly rows="6"></textarea></div>
+</dialog>
+<div id="notice" popover="manual" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="catalog">
+{{GALLERY_CATALOG}}
+</script>
+<script>
+{{GALLERY_JS}}
+</script>
+</body>
+</html>

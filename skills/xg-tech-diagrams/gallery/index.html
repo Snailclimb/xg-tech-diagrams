@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Generated from gallery-src/ by scripts/build_gallery.py. Edit the sources and run with --offline. -->
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
@@ -93,6 +94,7 @@ h1{font-size:28px;line-height:1.35;font-weight:650;letter-spacing:-.03em}
 .card{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid #dfe4df;border-radius:var(--r);overflow:hidden;transition:box-shadow .22s,border-color .22s,transform .22s;scroll-margin-top:22px}
 .card:hover{border-color:#c5cfc8;box-shadow:0 7px 22px #2034260b;transform:translateY(-2px)}
 .card.chosen,.card:target{border-color:#3c876b;box-shadow:0 0 0 1px #3c876b}
+.card .act{scroll-margin-bottom:136px}
 .art{position:relative;background:var(--paper,#f3f4f2);height:clamp(237px,22vw,380px);border-bottom:1px solid var(--edge);isolation:isolate}
 .dense .art{height:clamp(190px,17vw,305px)}
 .view{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;padding:16px;cursor:zoom-in}
@@ -190,6 +192,12 @@ dialog[open]{display:flex;flex-direction:column;animation:show .17s ease-out}
 .muted,.config p{color:var(--sub)}
 .config .note{font-size:13px}
 .config .act{margin-top:0}
+@media(min-width:981px){
+ .config>.act{position:sticky;bottom:-20px;margin:0 -22px -20px;padding:11px 22px 16px;background:white;border-top:1px solid var(--edge);flex:none}
+}
+@media(min-width:981px) and (max-width:1160px){
+ .config>.act{bottom:-16px;margin:0 -16px -16px;padding:10px 16px}
+}
 .draft{border-top:1px solid var(--edge);padding-top:15px;display:grid;gap:10px}
 .draft textarea,#manual textarea{display:block;width:100%;font-size:14px;line-height:1.65;background:#f7f9f7;border:1px solid var(--edge);border-radius:8px;resize:vertical;padding:10px;min-height:84px}
 .draft label{display:flex;gap:6px;align-items:center;cursor:pointer;font-size:13px}
@@ -198,26 +206,67 @@ dialog[open]{display:flex;flex-direction:column;animation:show .17s ease-out}
 input[type=checkbox]{accent-color:var(--green);width:15px;height:15px;margin:0}
 details>summary{cursor:pointer;color:var(--green)}
 details[open] p{margin:9px 0}
-#comparison{width:min(1820px,calc(100vw - 44px))}
-.compare-track{display:grid;grid-template-columns:repeat(var(--n),minmax(var(--min),1fr));padding:14px;gap:13px;align-items:stretch}
-.compare-track .column{background:white;color:var(--ink);border:1px solid var(--edge);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.column .between{padding:9px 14px;gap:5px}
-.column .between h3{font-size:16px}
-.column .sheet{height:var(--art-h);justify-content:center;background:var(--base);border-block:1px solid var(--edge);padding:0 10px}
+.enlarge{display:flex;cursor:zoom-in;padding:0;min-height:0;border-radius:0;max-width:100%;flex:none}
+.sheet.fit .enlarge{max-height:100%}
+.canvas .sheet.fit .enlarge img{max-height:min(100%,51dvh);width:auto}
+.sheet.raw .enlarge{cursor:zoom-out;max-width:none}
+.sheet.fit .enlarge,.compare-track[data-width=fit] a.sheet{touch-action:pan-y pinch-zoom}
+.share{padding:0;color:var(--green)}
+.mobile-actions{display:none}
+#comparison{width:min(1660px,calc(100vw - 44px));height:min(1010px,calc(100dvh - 56px))}
+.compare-head{display:flex;align-items:center;padding:13px 18px;gap:16px;border-bottom:1px solid var(--edge);flex:none}
+.compare-head h2{font-size:19px;white-space:nowrap;line-height:1.4;margin-right:auto}
+.compare-head small{font-weight:400;color:var(--sub);font-size:13px;margin-left:10px}
+.compare-head .toolbar{border:0;padding:0;gap:8px}
+.compare-nav{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.compare-nav button{border:1px solid var(--edge);width:34px;min-width:34px;height:34px;min-height:34px}
+.compare-nav button:hover:not(:disabled){background:var(--light)}
+.compare-nav span{min-width:60px;text-align:center}
+#comparison .layer{display:block;container-type:size}
+.compare-track{display:grid;grid-template-columns:repeat(var(--n),minmax(var(--min,0px),1fr));padding:14px;gap:14px;align-items:start;--art-h:clamp(230px,100cqh - 194px,760px)}
+.column{background:white;color:var(--ink);border:1px solid var(--edge);border-radius:13px;overflow:hidden;min-width:0}
+.column.pinned{border-color:#3a8964;box-shadow:0 0 0 1px #3a8964}
+.column .between{padding:11px 14px;gap:5px}
+.column .between>div{margin-right:auto}
+.column .between h3{font-size:17px}
+.fit-note{font-size:13px;color:var(--sub);margin-top:3px;line-height:1.45}
+.pin{font-size:13px;padding-inline:9px;gap:4px;color:var(--sub);min-height:33px;background:var(--panel)}
+.pin svg{width:15px}
+.pin[aria-pressed=true]{background:#def1e5;color:var(--green)}
+.pin[aria-pressed=true] svg{fill:#a8dbc1}
+.column .sheet{height:var(--art-h);justify-content:center;background:var(--base);border-block:1px solid var(--edge);padding:0 10px;cursor:zoom-in}
 .column .palette{margin-top:8px}
 .column .sheet img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
-.column dl{display:grid;grid-template-columns:4.4em 1fr;gap:11px 7px;padding:14px;font-size:14px}
+.compare-track[data-width=fit] .column .sheet{padding-block:8px}
+.compare-track[data-width=fit] .column .sheet img{box-shadow:0 2px 10px #1b332c10}
+.column dl{display:grid;grid-template-columns:4em 1fr;gap:11px 9px;padding:8px 15px 18px;font-size:14px}
 .column dt{color:var(--quiet);font-size:13px;padding-top:1px}
-.column>.act{padding:5px 14px 16px;flex-wrap:wrap}
-.column .act button{flex-basis:90px}
-#comparison .layer{display:block}
-@supports (grid-template-rows:subgrid) {
- .compare-track .column{display:grid;grid-row:span 10;grid-template-rows:subgrid;row-gap:0}
- .column dl{grid-row:span 7;grid-template-rows:subgrid;row-gap:0;padding:10px 13px}
- .column dt,.column dd{padding:5px 0}
+.column>.act{padding:12px 14px 3px}
+.column .act button{font-size:14px;min-height:39px}
+.guidance summary{font-size:13px;line-height:35px;margin:0 15px 4px;color:var(--sub)}
+.guidance summary:hover{color:var(--green)}
+#comparison .hint{display:flex;align-items:center;gap:12px;flex:none}
+@media(min-width:981px){
+ .compare-track.flip .column{display:grid;grid-template-columns:minmax(var(--min,0px),1fr) 340px;grid-template-rows:auto 1fr auto}
+ .flip .column .sheet{grid-column:1;grid-row:1/-1;height:max(var(--art-h),100cqh - 32px);border:0;border-right:1px solid var(--edge)}
+ .flip .column .between,.flip .column .act,.flip .guidance{grid-column:2}
+ .flip .column .act{grid-row:3;padding:14px}
+ .flip .guidance{grid-row:2}
+ .flip .guidance dl{font-size:13px}
 }
-.compare-nav{display:flex;gap:4px;margin-left:auto}
-.compare-nav button{min-height:32px;width:32px;height:32px;min-width:32px}
+@media(max-width:1230px){
+ .compare-head small{display:none}
+ .compare-head{gap:10px;padding:12px}
+ .compare-head .toolbar .seg button{padding:0 7px}
+ .compare-head .toolbar .seg svg{display:none}
+}
+@media(max-width:999px){
+ .compare-head{flex-wrap:wrap;gap:6px 10px}
+ .compare-head .toolbar{order:4;width:100%}
+ .compare-head h2{font-size:17px}
+ .compare-track{gap:9px;padding:10px}
+ .compare-track.flip{--art-h:max(230px,100cqh - 190px)}
+}
 .card{container-type:inline-size}
 @container (max-width:280px){
  .switch button{width:24px}
@@ -414,23 +463,8 @@ details[open] p{margin:9px 0}
 .reading-notes p+p{margin-top:6px}
 .film{padding:6px 14px;overflow-x:auto;border-bottom:1px solid var(--edge);flex-shrink:0}
 .film button[aria-pressed=true]{background:#203c31;color:#fff}
-.column dl{grid-template-columns:4em 1fr}
 .column dd:nth-of-type(-n+2){line-height:1.65}
 .column dd:nth-of-type(n+3){color:var(--sub)}
-@media(min-width:981px){
- .compare-track.flip .column{display:grid;grid-row:auto;grid-template-columns:minmax(var(--min),1fr) 354px;grid-template-rows:auto 1fr auto}
- .flip .column .sheet{grid-column:1;grid-row:1/-1;align-self:start;height:var(--art-h);border:0;border-right:1px solid var(--edge)}
- .flip .column{background:linear-gradient(to right,var(--base) calc(100% - 354px),white 0)}
- .flip .column .sheet img{max-height:var(--art-h)}
- .flip .column dl{display:grid;grid-row:auto;grid-template-rows:none;align-content:start;padding:0 16px 12px}
- .flip .column .between,.flip .column .act,.flip .column dl{grid-column:2}
-}
-@media(max-width:980px){
- .flip .column .sheet{height:var(--art-h)}
- #comparison .toolbar{justify-content:flex-start;gap:5px}
- #comparison .toolbar .seg button{padding-inline:7px}
- #comparison .compare-nav{margin-left:0}
-}
 @media(max-width:710px){
  #shortcuts{gap:5px}
  #shortcuts strong{flex-basis:100%}
@@ -439,14 +473,59 @@ details[open] p{margin:9px 0}
  #shortcuts button svg{display:none}
  .film{padding:6px;scrollbar-width:thin}
  .film button{font-size:13px;padding-inline:8px}
- #comparison .toolbar .seg button{padding-inline:5px}
- #comparison .toolbar .seg:first-child{order:1}
- #comparison .toolbar .seg:last-child{order:2}
- #comparison .toolbar .seg:nth-child(2){order:3}
- #comparison .compare-nav{order:4}
- #comparison .compare-nav button{min-width:28px;width:28px}
- #comparison .toolbar{justify-content:space-between}
+#comparison{height:calc(100dvh - 16px)}
+ .compare-head{padding:5px 10px 9px;gap:4px}
+ .compare-head .toolbar{flex-wrap:nowrap;gap:4px}
+ .compare-head .toolbar .seg{padding:2px}
+ .compare-head .toolbar .seg button{padding:0 5px;min-height:33px;font-size:12px}
+ .compare-head .toolbar .seg [data-action=mode]{font-size:0;gap:0}
+ .compare-head .toolbar [data-action=mode]::after{content:attr(data-value);font-size:12px}
+ .compare-head .toolbar [data-value=fit]::after{content:"适应"}
+ .compare-head .toolbar .seg [data-action=tone]{font-size:0;gap:0;padding:0 8px}
+ .compare-head .toolbar .seg [data-action=tone] svg{display:block;width:16px}
+ .compare-nav button{border:none;min-height:34px;width:30px;min-width:30px}
+ .compare-nav span{font-size:12px;min-width:45px}
+ .compare-track.flip{--art-h:clamp(230px,100cqh - 125px,610px)}
+ .compare-track.grid{--art-h:clamp(180px,32dvh,380px)}
+ .compare-track{padding:8px;gap:7px}
+ .column .between{padding:10px}
+ .grid .column .between{flex-wrap:wrap;gap:3px;padding:7px}
+ .grid .column .between>div{width:100%}
+ .grid .fit-note{min-height:3em;font-size:12px}
+ .grid .column h3{font-size:14px}
+ .grid .column .sheet{padding-inline:3px}
+ .grid .column .act{display:grid;gap:6px;padding:7px;grid-template-columns:100%}
+ .grid .column .act button{font-size:13px;gap:4px}
+ .grid .column dl{display:block;font-size:13px;padding-inline:9px}
+ .grid .column dd{margin-bottom:9px}
+ .grid .column .sample-id{display:none}
+ .grid .column .fav{margin-left:auto}
+ .mobile-actions{display:flex;gap:7px;align-items:center;flex:none;background:white;padding:10px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+ .mobile-actions button{min-height:42px;padding:0 8px;font-size:13px;flex:1;gap:5px}
+ .mobile-actions button:last-child{background:var(--green);color:white;flex:1.35}
+ .mobile-actions button:last-child:hover{background:var(--accent)}
+ .mobile-actions .share{border:1px solid var(--edge)}
+ #comparison:has(.flip) .hint,.flip .column .act,.flip .column .fav,.config .fav,.config .share,.config [data-action=copyDraft]{display:none}
+ .flip .guidance summary{margin:0;padding:3px 12px}
  .column dl{font-size:14px}
+ .config .between h3{font-size:14px}
+ .config .links{gap:12px}
+ .config .draft input[type=text],.config .draft textarea{font-size:16px}
+}
+@media(max-width:365px){
+ .compare-head .toolbar .seg button{padding-inline:4px}
+ .compare-head .toolbar .seg [data-action=tone]{padding-inline:5px}
+ .mobile-actions{gap:5px;padding-inline:7px}
+ .mobile-actions button{padding:0 5px;gap:4px}
+ .mobile-actions button:last-child svg{display:none}
+ .compare-head .toolbar{gap:1px}
+ .compare-head h2{font-size:15px}
+ .compare-head>.iconbtn{min-width:31px;width:31px}
+ .compare-nav{gap:0}
+ .compare-nav span{min-width:38px;font-size:11px}
+ .compare-nav button{min-width:26px;width:26px}
+ .compare-head{padding-inline:7px;gap:2px}
+ .compare-head .toolbar .seg{padding:1px}
 }
 @media(max-width:414px){
  .canvas:has(.read[data-width="320"]),.read[data-width="320"]{padding-inline:0}
@@ -510,8 +589,6 @@ details[open] p{margin:9px 0}
  #signText{font-size:16px}#signature .foot>button{padding-inline:10px}
 }
 @media(max-width:370px){.topbar #markButton .markState{display:none}#signature .choices label{font-size:12px}}
-
-
 </style>
 </head>
 <body>
@@ -605,7 +682,8 @@ details[open] p{margin:9px 0}
  <div class="dialoghead"><h2 id="guide-title">挑一张适合正文的图</h2><button class="iconbtn" data-icon="close" data-action="close" aria-label="关闭帮助"></button></div>
  <div class="explain">
   <p><b>先选内容，再挑画风。</b> 搜索支持风格名称、编号和主题，例如「LRU」「Redis 消息」。「样图匹配」表示题材命中，「仅看画风」表示可以借鉴外观。按 / 聚焦搜索，按 Esc 退出预览。</p>
-  <p><b>比较已有样图。</b> 同题速览打开整组样图。在「同位切换」中点击风格名或按方向键，固定图宽逐张看。也可以跨分类挑 2–4 种风格自由对比。切换同一风格的样图后，可更新对比栏里保留的那一张。</p>
+  <p><b>比较已有样图。</b> 打开同题速览，点「固定」把喜欢的图留在左侧，按方向键换一组。用「同位切换」在同一位置逐张看，手机上可左右滑图。也可以跨分类挑 2–4 种风格自由对比。</p>
+  <p><b>收藏与分享。</b> 点星标收藏风格，「我的收藏」会优先展示当时那张图。打开样图后点「复制链接」，对方就能直接看到它。链接不含署名、草稿或个人设置。</p>
   <p><b>看正文效果。</b> 点击样图切换 320 或 512 像素图宽。预览文字只模拟行距，夜间底色不会把不透明的样图反色。窄屏上可左右滚动查看原尺寸。</p>
   <p><b>复制调用。</b> 默认只复制风格与任务，助手按文章内容选参考图。想固定某张图的外观，在详情里勾选「指定这张样图」再复制。切换样图或重新打开详情时需重新勾选。复制不会生图或上传文件。</p>
   <p><b>指定绘图模型。</b> 详情里可选 Nano Banana、GPT Image 或输入其他名称，留空沿用当前设置。想去其他工具绘图，勾选「只写提示词」，把调用语句连同原文交给助手，再将回复里的画面描述粘贴到绘图工具。示例提示词用单独的题目演示画法。</p>
@@ -613,6 +691,7 @@ details[open] p{margin:9px 0}
   <p><b>样图使用范围。</b> 样图仅供随项目展示和对比画风。请勿单独转载、上传给绘图服务或直接用作文章插图。<a class="small-link" href="../ASSETS-LICENSE.md" target="_blank" rel="noopener">查看展示样图许可 ↗</a></p>
   <p>常用收录六种推荐风格。署名、收藏和列数只存当前浏览器，移动 HTML 文件或更换浏览器后可能无法读取。</p>
   <a class="small-link" href="../SKILL.md" target="_blank" rel="noopener">阅读技能说明 ↗</a>
+  <a class="small-link" href="../LICENSE" target="_blank" rel="noopener">MIT 许可证 ↗</a>
  </div>
 </dialog>
 <dialog id="manual" aria-labelledby="manual-title">
@@ -651,7 +730,6 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "A01",
           "src": "../assets/samples/A01.webp",
-          "original": "../assets/samples/A01.webp",
           "title": "多 Agent 股票分析流程",
           "alt": "白板样图：浅底、手绘标题、浮动卡片与讲师",
           "width": 1672,
@@ -659,12 +737,19 @@ details[open] p{margin:9px 0}
           "brief": "用讲师和白板卡片串起多个智能体的分工与交接。",
           "keywords": "智能体 DAG 并行 汇合 分工",
           "focus": "从研究员沿两条支路看分工，再找汇合点。",
-          "caution": "横排节点多，手机上先删重复总结，保留分支名。"
+          "caution": "横排节点多，手机上先删重复总结，保留分支名。",
+          "scenes": [
+            "执行流程"
+          ],
+          "preview": [
+            "从一份分析任务开始，沿箭头看不同角色如何接收材料、拆分任务，再汇合结果。",
+            "留意每次交接传递的对象。"
+          ],
+          "original": "../assets/samples/A01.webp"
         },
         {
           "sampleId": "A02",
           "src": "../assets/samples/A02.webp",
-          "original": "../assets/samples/A02.webp",
           "title": "工具调用与权限边界",
           "alt": "工具调用与权限边界示意图",
           "width": 1672,
@@ -672,12 +757,20 @@ details[open] p{margin:9px 0}
           "brief": "把权限检查和工具执行放在同一条调用链上。",
           "keywords": "工具调用 函数调用 tool call MCP Agent",
           "focus": "从调用请求找到工具箱，再看结果回到哪里。",
-          "caution": "工具箱下面的权限说明很小，关键条件应贴近调用处。"
+          "caution": "工具箱下面的权限说明很小，关键条件应贴近调用处。",
+          "scenes": [
+            "执行流程",
+            "原理讲解"
+          ],
+          "preview": [
+            "模型提出调用请求后，谁负责检查权限，又由谁真正执行工具？",
+            "沿着调用链，区分模型、工具和外部服务各自的职责。"
+          ],
+          "original": "../assets/samples/A02.webp"
         },
         {
           "sampleId": "A03",
           "src": "../assets/samples/A03.webp",
-          "original": "../assets/samples/A03.webp",
           "title": "分析结论验证循环",
           "alt": "分析结论验证循环示意图",
           "width": 1672,
@@ -685,12 +778,19 @@ details[open] p{margin:9px 0}
           "brief": "沿着回边看一次分析怎样进入后续验证。",
           "keywords": "验证 复盘 复查 回路",
           "focus": "沿底部回线读复盘，分清建议和后续验证。",
-          "caution": "七个节点挤在一行，窄屏可按验证前后分两段。"
+          "caution": "七个节点挤在一行，窄屏可按验证前后分两段。",
+          "scenes": [
+            "执行流程"
+          ],
+          "preview": [
+            "一个结论产生后，往往还需要在稍后的时间点重新核对。",
+            "顺着回边，可以找到复查结果的去向。"
+          ],
+          "original": "../assets/samples/A03.webp"
         },
         {
           "sampleId": "A04",
           "src": "../assets/samples/A04.webp",
-          "original": "../assets/samples/A04.webp",
           "title": "大模型路由与重试",
           "alt": "大模型路由与重试示意图",
           "width": 1672,
@@ -698,12 +798,19 @@ details[open] p{margin:9px 0}
           "brief": "用判断点区分调用失败后的重试与回退。",
           "keywords": "LLM Provider 熔断 降级 故障切换 回退",
           "focus": "先读菱形框旁的条件，再沿线找到各自出口。",
-          "caution": "分支旁的小字决定走向，先放大条件，再删底部总结。"
+          "caution": "分支旁的小字决定走向，先放大条件，再删底部总结。",
+          "scenes": [
+            "执行流程"
+          ],
+          "preview": [
+            "当一次调用没有按预期返回时，下一步怎么选？",
+            "看清判断条件，再区分重试和切换渠道。"
+          ],
+          "original": "../assets/samples/A04.webp"
         },
         {
           "sampleId": "A05",
           "src": "../assets/samples/A05.webp",
-          "original": "../assets/samples/A05.webp",
           "title": "上下文和状态归属",
           "alt": "上下文和状态归属示意图",
           "width": 1672,
@@ -711,12 +818,19 @@ details[open] p{margin:9px 0}
           "brief": "依照职责分层，区分上下文和持久状态。",
           "keywords": "AnalysisContext 记忆 分层 上下文",
           "focus": "按横条分清谁持有状态，哪些对象在同一层。",
-          "caution": "内部字段密集，正文保留字段清单，图里只标归属。"
+          "caution": "内部字段密集，正文保留字段清单，图里只标归属。",
+          "scenes": [
+            "架构设计"
+          ],
+          "preview": [
+            "把参与任务的上下文分开看，哪些只属于当前请求，哪些需要长期保留？",
+            "注意不同职责各自的边界。"
+          ],
+          "original": "../assets/samples/A05.webp"
         },
         {
           "sampleId": "A06",
           "src": "../assets/samples/A06.webp",
-          "original": "../assets/samples/A06.webp",
           "title": "三方设计取舍",
           "alt": "三方设计取舍示意图",
           "width": 1536,
@@ -724,12 +838,17 @@ details[open] p{margin:9px 0}
           "brief": "把三个互相制约的目标放在同一块白板上。",
           "keywords": "看板 组合 收益 风险 三角 对比",
           "focus": "沿三角形的三个角看目标如何相互制约。",
-          "caution": "别把取舍画成顺序步骤，优先保留三个目标名。"
+          "caution": "别把取舍画成顺序步骤，优先保留三个目标名。",
+          "scenes": [],
+          "preview": [
+            "同一个界面往往要兼顾几个目标。分开看这些目标，才能看清彼此的取舍。",
+            "根据这一节的场景，看看应该优先保留哪些信息。"
+          ],
+          "original": "../assets/samples/A06.webp"
         },
         {
           "sampleId": "A07",
           "src": "../assets/samples/A07.webp",
-          "original": "../assets/samples/A07.webp",
           "title": "多源事件提醒与投递",
           "alt": "多源事件提醒与投递示意图",
           "width": 1672,
@@ -737,11 +856,20 @@ details[open] p{margin:9px 0}
           "brief": "区分多个提醒来源、抢占失败的出口和后续通知。",
           "keywords": "股票 预警 通知 去重 告警 CAS",
           "focus": "先看左侧的两个来源，再找右侧抢占失败的出口。",
-          "caution": "抢占失败和通知投递失败要分开，核对失败发生在哪一步。"
+          "caution": "抢占失败和通知投递失败要分开，核对失败发生在哪一步。",
+          "scenes": [
+            "执行流程"
+          ],
+          "preview": [
+            "当多个来源同时产生事件时，提醒是怎样送达的？",
+            "沿右侧虚线找出抢占失败的出口，再看投递结果记在哪里。"
+          ],
+          "original": "../assets/samples/A07.webp"
         }
       ],
       "visual": "浅灰白开放画布，手绘标题配浮动卡片，少量小图标辅助讲解。",
-      "note": "图中讲师和署名仅供展示。正文窄屏先精简要点框和总结。"
+      "note": "图中讲师和署名仅供展示。正文窄屏先精简要点框和总结。",
+      "fit": "串讲多个角色的分工与交接"
     },
     {
       "id": "engineering",
@@ -771,18 +899,21 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "B01",
           "src": "../assets/samples/B01.webp",
-          "original": "../assets/samples/B01.webp",
           "title": "开发工作流",
           "alt": "编写代码、测试与构建后进入人工审批。菱形向右退回编写，向下获批后继续。",
           "width": 1122,
           "height": 1402,
           "focus": "先看审批菱形的两个出口。沿橙线回到编写，沿绿线继续。",
-          "caution": "在分支旁标清「退回修改」和「批准」，让读者不靠颜色也能区分。"
+          "caution": "在分支旁标清「退回修改」和「批准」，让读者不靠颜色也能区分。",
+          "scenes": [
+            "执行流程"
+          ],
+          "fit": "对照审批通过和退回两条路径",
+          "original": "../assets/samples/B01.webp"
         },
         {
           "sampleId": "B02",
           "src": "../assets/samples/B02.webp",
-          "original": "../assets/samples/B02.webp",
           "title": "两种接法，谁来编排？",
           "alt": "上方服务端封装内置工具，下方应用选择分支并合并结果。",
           "width": 1122,
@@ -790,12 +921,19 @@ details[open] p{margin:9px 0}
           "brief": "从两条调用路径里找到决定工具分支的位置。",
           "keywords": "边界 接口 调用路径 分支节点",
           "focus": "上图看蓝框里的工具，下图看橙色分支从哪里引出。",
-          "caution": "分支和汇合由应用控制，分支数量不表示实际调用次数。"
+          "caution": "分支和汇合由应用控制，分支数量不表示实际调用次数。",
+          "scenes": [
+            "方案对比"
+          ],
+          "fit": "追踪调用从哪分支、在哪汇合",
+          "original": "../assets/samples/B02.webp"
         }
       ],
       "visual": "白底细框，蓝灰折线。组件排齐，分组名贴在边界一角。",
       "note": "示例提示词另用「文档读取权限」演示画法。",
-      "example": "../examples/engineering.txt"
+      "example": "../examples/engineering.txt",
+      "fit": "梳理判断条件和分支出口",
+      "paper": "#edf2f7"
     },
     {
       "id": "editorial",
@@ -824,18 +962,27 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "C01",
           "src": "../assets/samples/C01.webp",
-          "original": "../assets/samples/C01.webp",
           "title": "模型之间如何协作",
           "alt": "暖纸编辑样图：Gemini Orchestrator 的 Neon 规划、Hydrogen 执行及遇阻回边",
           "width": 1086,
           "height": 1448,
           "keywords": "Orchestrator Neon Hydrogen 规划 遇阻",
           "focus": "顺着左边的回线，看执行遇阻时由谁调整计划。",
-          "caution": "保留遇阻条件，模型名和能力需按文章另核。"
+          "caution": "保留遇阻条件，模型名和能力需按文章另核。",
+          "scenes": [
+            "执行流程",
+            "原理讲解"
+          ],
+          "preview": [
+            "两个模型接力完成一项任务。可以先看规划和执行各自承担的工作。",
+            "如果途中遇阻，沿着回边找出下一步由谁接手。"
+          ],
+          "original": "../assets/samples/C01.webp"
         }
       ],
       "visual": "米白纸面、墨黑文字与细分隔线，陶土色少量强调，像技术杂志内页。",
-      "note": "只参考外观，当前文章决定节点、模型名和回边。"
+      "note": "只参考外观，当前文章决定节点、模型名和回边。",
+      "fit": "分栏比较不同方案的取舍"
     },
     {
       "id": "duotone-swimlane",
@@ -863,18 +1010,27 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "D01",
           "src": "../assets/samples/D01.webp",
-          "original": "../assets/samples/D01.webp",
           "title": "客户端超时，服务端呢？",
           "alt": "客户端向服务端发出请求。客户端在橙色标记处等待超时，服务端仍在执行。",
           "width": 1122,
           "height": 1402,
           "keywords": "请求超时 客户端超时 服务端 RPC 超时 等待响应 调用超时 时序图 timeout",
           "focus": "从左侧橙色短线横着看，右侧的执行条还在向下延伸。",
-          "caution": "超时发生在等待方。只有原文明确写了对端仍在执行，才画出延长的执行条。"
+          "caution": "超时发生在等待方。只有原文明确写了对端仍在执行，才画出延长的执行条。",
+          "scenes": [
+            "执行流程",
+            "并发时序"
+          ],
+          "preview": [
+            "客户端等到超时也没收到响应。此时，服务端的处理进度如何？",
+            "这里的服务端仍在执行。仅凭客户端超时，无法判断服务端的最终结果。"
+          ],
+          "original": "../assets/samples/D01.webp"
         }
       ],
       "visual": "用两色浅底区分参与方，共用一条时间轴。谁发起、谁等待、谁返回，一眼能沿线追到。",
-      "note": "借用分道配色、时间对齐和橙色边界。图中的服务端继续执行只是一种可能。"
+      "note": "借用分道配色、时间对齐和橙色边界。图中的服务端继续执行只是一种可能。",
+      "fit": "对齐多方事件的发生时间"
     },
     {
       "id": "highlighter-notes",
@@ -903,18 +1059,26 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "E01",
           "src": "../assets/samples/E01.webp",
-          "original": "../assets/samples/E01.webp",
           "title": "消息入队就执行了吗？",
           "alt": "淡黄标出入队，薄荷绿标出执行。队列已接收消息，执行结果仍未知。",
           "width": 1122,
           "height": 1402,
           "keywords": "E01 消息入队 已入队 已执行 执行结果未知 消息队列 讲义 手写批注 宋体 荧光笔",
           "focus": "对照「入队」和「执行」旁的两行批注，留意第二行的问号。",
-          "caution": "手机上检查细笔批注和「未知」下划线。执行结果未知时，别画成功或失败标记。"
+          "caution": "手机上检查细笔批注和「未知」下划线。执行结果未知时，别画成功或失败标记。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "preview": [
+            "消息刚刚入队。此时能确认队列已经接收消息，能确认消费任务也执行了吗？",
+            "要判断任务是否执行，还需要查看消费端的执行记录。"
+          ],
+          "original": "../assets/samples/E01.webp"
         }
       ],
       "visual": "象牙白纸上用常规字重的宋体排正文，淡黄和薄荷绿划出关键词，蓝黑细笔写旁注。",
-      "note": "沿用第二版讲义的字重与留白。标题和结论保持轻盈，重点靠荧光笔标出。"
+      "note": "沿用第二版讲义的字重与留白。标题和结论保持轻盈，重点靠荧光笔标出。",
+      "fit": "辨析一对容易混淆的概念"
     },
     {
       "id": "flat-cartoon",
@@ -944,19 +1108,22 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "F01",
           "src": "../assets/samples/F01.webp",
-          "original": "../assets/samples/F01.webp",
           "title": "开发工作流",
           "alt": "机器人写好橙色代码单，经过测试与构建后交给人审核。退回箭头指向机器人的工作台。",
           "width": 1122,
           "height": 1402,
           "focus": "跟着橙色代码单，从机器人、检查设备一路看到审核人。",
           "caution": "向下的箭头表示交接。只有审批出口标着「批准」，上游的绿箭头不代表通过。",
-          "keywords": "代码单 审核人 沙漏"
+          "keywords": "代码单 审核人 沙漏",
+          "scenes": [
+            "执行流程"
+          ],
+          "fit": "讲清代码如何交到审核人手里",
+          "original": "../assets/samples/F01.webp"
         },
         {
           "sampleId": "F02",
           "src": "../assets/samples/F02.webp",
-          "original": "../assets/samples/F02.webp",
           "title": "两种接法，谁来编排？",
           "alt": "上方应用机器人提交任务，由服务端执行内置工具。下方机器人控制分支并组合工具结果。",
           "width": 1122,
@@ -964,12 +1131,18 @@ details[open] p{margin:9px 0}
           "brief": "同一个机器人，一次递交任务，一次自己操作分支。",
           "keywords": "机器人 操纵杆 任务单 结果单 计算器 放大镜",
           "focus": "看左边机器人的双手，上面递任务单，下面操纵两条分支。",
-          "caution": "分支表示应用可以选择调用哪些工具，不代表每次都要同时调用两个。"
+          "caution": "分支表示应用可以选择调用哪些工具，不代表每次都要同时调用两个。",
+          "scenes": [
+            "方案对比"
+          ],
+          "fit": "对比提交任务和亲自调度",
+          "original": "../assets/samples/F02.webp"
         }
       ],
       "visual": "深蓝轮廓围住橙色和青色块。角色靠帽子或外形区分。",
       "note": "示例提示词另用「两名工人取任务」演示画法。",
-      "example": "../examples/flat-cartoon.txt"
+      "example": "../examples/flat-cartoon.txt",
+      "fit": "用角色交接解释任务流转"
     },
     {
       "id": "warm-paper-knowledge",
@@ -1000,19 +1173,22 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "G01",
           "src": "../assets/samples/G01.webp",
-          "original": "../assets/samples/G01.webp",
           "title": "开发工作流",
           "alt": "代码纸经过测试与构建设备，进入待审批托盘。橙色箭头从托盘返回顶部的代码纸。",
           "width": 1122,
           "height": 1402,
           "focus": "从放着印章的托盘出发，沿橙色纸带找到要改的那叠代码。",
           "caution": "印章放在一旁表示待审批。盖上通过章会让人误以为已经获批。",
-          "keywords": "托盘 印章 打印机 纸带"
+          "keywords": "托盘 印章 打印机 纸带",
+          "scenes": [
+            "执行流程"
+          ],
+          "fit": "区分测试完成与审批通过",
+          "original": "../assets/samples/G01.webp"
         },
         {
           "sampleId": "G02",
           "src": "../assets/samples/G02.webp",
-          "original": "../assets/samples/G02.webp",
           "title": "一次请求，如何读取数据？",
           "alt": "命中时直接交付便签。未命中时先查文件柜，把星标便签放入紫色盒子，再返回结果。",
           "width": 1122,
@@ -1020,12 +1196,16 @@ details[open] p{margin:9px 0}
           "brief": "用文件柜、便签盒和发件托盘解释回填顺序。",
           "keywords": "文件柜 便签盒 便签纸 托盘",
           "focus": "从底部文件柜找到星标便签，核对先放回紫盒还是先放进绿托盘。",
-          "caution": "紫盒对应缓存，绿托盘对应返回。两个容器的位置和用途要保持一致。"
+          "caution": "紫盒对应缓存，绿托盘对应返回。两个容器的位置和用途要保持一致。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "fit": "辨清查库、回填和返回的先后",
+          "original": "../assets/samples/G02.webp"
         },
         {
           "sampleId": "G03",
           "src": "../assets/samples/G03.webp",
-          "original": "../assets/samples/G03.webp",
           "title": "两种接法，谁来编排？",
           "alt": "上方服务端使用工具箱内置工具。下方应用通过拨杆选择工具并组合结果。",
           "width": 1122,
@@ -1033,11 +1213,18 @@ details[open] p{margin:9px 0}
           "brief": "同样的放大镜和计算器，放在工具箱里和分开放有什么区别？",
           "keywords": "纸艺 纸质工具箱 放大镜 计算器",
           "focus": "先看蓝色工具箱的边界，再找下方电脑旁的拨杆。",
-          "caution": "工具的摆放体现控制权，不用远近暗示实际部署位置。"
+          "caution": "工具的摆放体现控制权，不用远近暗示实际部署位置。",
+          "scenes": [
+            "方案对比"
+          ],
+          "fit": "讲清哪些工具由服务端内置",
+          "original": "../assets/samples/G03.webp"
         }
       ],
       "visual": "暖白桌面，纸张微微翘起，短投影分开层次。橙色纸带标出返工路径。",
-      "note": "摆放物件时，在托盘外侧留出一条完整的返工路线。"
+      "note": "摆放物件时，在托盘外侧留出一条完整的返工路线。",
+      "fit": "分步骤讲清每一步谁来做",
+      "paper": "#f4f2ee"
     },
     {
       "id": "pixel-art",
@@ -1066,18 +1253,21 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "H01",
           "src": "../assets/samples/H01.webp",
-          "original": "../assets/samples/H01.webp",
           "title": "开发工作流",
           "alt": "审批关卡落着闸杆，橙色轨道绕过测试站回到编程小屋。",
           "width": 1122,
           "height": 1402,
           "focus": "看沙漏和落下的闸杆，再沿橙色轨道找到编程小屋。",
-          "caution": "闸杆表示仍在等待。只有标着「批准」的出口通向下一步。"
+          "caution": "闸杆表示仍在等待。只有标着「批准」的出口通向下一步。",
+          "scenes": [
+            "执行流程"
+          ],
+          "fit": "突出审批前流程为何停住",
+          "original": "../assets/samples/H01.webp"
         },
         {
           "sampleId": "H02",
           "src": "../assets/samples/H02.webp",
-          "original": "../assets/samples/H02.webp",
           "title": "一次请求，如何读取数据？",
           "alt": "店员先查快捷栏，命中直接交付药水。未命中时开宝箱、补回快捷栏，再交给旅人。",
           "width": 1122,
@@ -1085,11 +1275,18 @@ details[open] p{margin:9px 0}
           "brief": "药水在快捷栏里就能直接交给旅人，什么时候需要开宝箱？",
           "keywords": "宝箱 商店 药水 物品栏 快捷栏 旅人",
           "focus": "看蓝色快捷栏与宝箱，沿底部箭头追踪星标药水。",
-          "caution": "区分两种情况。借用游戏道具讲读取时，避免画成取走就删除。"
+          "caution": "区分两种情况。借用游戏道具讲读取时，避免画成取走就删除。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "fit": "用游戏快捷栏解释缓存命中",
+          "original": "../assets/samples/H02.webp"
         }
       ],
       "visual": "阶梯硬边与精灵物件，深海军蓝底、米白大字，路径用青蓝与琥珀。",
-      "note": "这张图展示像素画风。需要固定色数或严格像素网格时，另行核验。"
+      "note": "这张图展示像素画风。需要固定色数或严格像素网格时，另行核验。",
+      "fit": "用闯关路线串起操作步骤",
+      "paper": "#e9edf3"
     },
     {
       "id": "isometric",
@@ -1119,18 +1316,21 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "I01",
           "src": "../assets/samples/I01.webp",
-          "original": "../assets/samples/I01.webp",
           "title": "开发工作流",
           "alt": "微型工厂的编写、测试和审批工位共享底座，橙色传送带把代码包送回编写工位。",
           "width": 1122,
           "height": 1402,
           "focus": "从人工审批台出发，沿橙色传送带找到接收返工的工位。",
-          "caution": "扫描灯只表示正在检查。批准后才走绿色出口。"
+          "caution": "扫描灯只表示正在检查。批准后才走绿色出口。",
+          "scenes": [
+            "执行流程"
+          ],
+          "fit": "追踪返工时回到哪道工序",
+          "original": "../assets/samples/I01.webp"
         },
         {
           "sampleId": "I02",
           "src": "../assets/samples/I02.webp",
-          "original": "../assets/samples/I02.webp",
           "title": "一次请求，如何读取数据？",
           "alt": "机械臂先检查小货架。命中直接出货，未命中先从大仓库取货、回填小货架，再返回。",
           "width": 1122,
@@ -1138,12 +1338,16 @@ details[open] p{margin:9px 0}
           "brief": "用前置货架、仓库和运输车讲清查库、回填和返回。",
           "keywords": "仓储 微缩仓库 物流 包裹 机械臂 前置货架 Redis",
           "focus": "上层机械臂扫描的空格，在底层回填时放入了星标包裹。",
-          "caution": "命中可直接返回。底层的三个工位只表示未命中且查到数据的路径。"
+          "caution": "命中可直接返回。底层的三个工位只表示未命中且查到数据的路径。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "fit": "演示查库后如何补回缓存",
+          "original": "../assets/samples/I02.webp"
         },
         {
           "sampleId": "I03",
           "src": "../assets/samples/I03.webp",
-          "original": "../assets/samples/I03.webp",
           "title": "两种接法，谁来编排？",
           "alt": "上层应用向一体化车间提交任务单，下层应用操纵拨杆，分别调度独立工位并汇总结果。",
           "width": 1122,
@@ -1151,12 +1355,19 @@ details[open] p{margin:9px 0}
           "brief": "对照封装车间和分叉传送带，找出控制工具调用的一方。",
           "keywords": "传送带 工厂 工位 调度台 分叉",
           "focus": "看操作员手里的任务单和拨杆，再看工具在车间内部还是独立工位。",
-          "caution": "分叉表示可选路径。工位分开不代表工具必须并行执行。"
+          "caution": "分叉表示可选路径。工位分开不代表工具必须并行执行。",
+          "scenes": [
+            "方案对比"
+          ],
+          "fit": "对照一体化服务和独立工具",
+          "original": "../assets/samples/I03.webp"
         }
       ],
       "visual": "斜上方看浅色底板，模块的平行边保持平行，文字横排。",
       "note": "示例提示词另用「主库向备库异步复制」演示画法。",
-      "example": "../examples/isometric.txt"
+      "example": "../examples/isometric.txt",
+      "fit": "展示多个组件怎样协同工作",
+      "paper": "#ebf0f7"
     },
     {
       "id": "editorial-collage",
@@ -1185,19 +1396,28 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "J01",
           "src": "../assets/samples/J01.webp",
-          "original": "../assets/samples/J01.webp",
           "title": "数据库索引像一本目录",
           "alt": "编辑拼贴样图：网点书页和红色放大镜，把数据库索引比作目录",
           "width": 1448,
           "height": 1086,
           "keywords": "数据库索引 目录 查找",
           "focus": "看放大镜突出哪一段目录，适合用来引出索引。",
-          "caution": "画面只解释缩小范围，具体查找步骤要另讲。"
+          "caution": "画面只解释缩小范围，具体查找步骤要另讲。",
+          "scenes": [
+            "原理讲解",
+            "文章封面"
+          ],
+          "preview": [
+            "翻一本厚书时，可以先从目录找到大致范围，再定位到相应页。",
+            "这个类比解释了为什么可以先缩小查找范围。"
+          ],
+          "original": "../assets/samples/J01.webp"
         }
       ],
       "visual": "暖白纸面，墨色剪影，砖红色集中在要读的细节上。",
       "note": "示例提示词另用「只暂存一处修改」演示画法。",
-      "example": "../examples/editorial-collage.txt"
+      "example": "../examples/editorial-collage.txt",
+      "fit": "用一个比喻点明文章主题"
     },
     {
       "id": "cream-pixel-comic",
@@ -1226,17 +1446,24 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "K01",
           "src": "../assets/samples/K01.webp",
-          "original": "../assets/samples/K01.webp",
           "title": "两种接法，谁来编排？",
           "alt": "奶油像素漫画样图：奶油底、薄荷绿和明黄面板，对比托管执行与应用编排",
           "width": 1448,
           "height": 1086,
           "focus": "左右两栏逐行对照，底栏分别点出执行方和编排方。",
-          "caution": "薄荷色小注在窄屏偏小，可改上下排，并压缩标题和边框。"
+          "caution": "薄荷色小注在窄屏偏小，可改上下排，并压缩标题和边框。",
+          "scenes": [
+            "方案对比",
+            "原理讲解"
+          ],
+          "fit": "逐项对照执行方和编排方",
+          "original": "../assets/samples/K01.webp"
         }
       ],
       "visual": "奶油底、外方内圆阶梯切角配浅硬影、双色漫画图标、薄荷绿分区与克制明黄，中文清晰，带复古印刷漫画讲解感。",
-      "note": "图宽 390 像素时补充说明偏小，标题占比和边框偏重。手机正文可上下排列或拆图。"
+      "note": "图宽 390 像素时补充说明偏小，标题占比和边框偏重。手机正文可上下排列或拆图。",
+      "fit": "逐项对照两种方案的差别",
+      "paper": "#faf3dd"
     },
     {
       "id": "technical-cutaway",
@@ -1264,17 +1491,22 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "L01",
           "src": "../assets/samples/L01.webp",
-          "original": "../assets/samples/L01.webp",
           "title": "一次请求，如何读取数据？",
           "alt": "技术剖面样图：暖白底上的剖切模块与墨蓝箭头，展示服务如何查询缓存与数据库",
           "width": 1122,
           "height": 1402,
           "focus": "顺着蓝箭头看服务先查哪里，未命中才走哪条路。",
-          "caution": "回填只写在底部。正文要讲回填顺序时，单独画出这一步。"
+          "caution": "回填只写在底部。正文要讲回填顺序时，单独画出这一步。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "fit": "梳理服务与两层存储的关系",
+          "original": "../assets/samples/L01.webp"
         }
       ],
       "visual": "暖白底、细轮廓与清楚的切面，让关键部件的内部层次可见。",
-      "note": "与剪纸剧场使用同一请求读取机制和约 4:5 画幅，用于对照外观。"
+      "note": "与剪纸剧场使用同一请求读取机制和约 4:5 画幅，用于对照外观。",
+      "fit": "展示模块内部的分层结构"
     },
     {
       "id": "paper-cut-theater",
@@ -1304,17 +1536,23 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "M01",
           "src": "../assets/samples/M01.webp",
-          "original": "../assets/samples/M01.webp",
           "title": "一次请求，如何读取数据？",
           "alt": "剪纸剧场样图：叠层纸片组成服务窗口、缓存纸盒与数据库，展示请求读取路径",
           "width": 1122,
           "height": 1402,
           "focus": "从服务窗口看纸盒与数据库，分辨两条查询条件。",
-          "caution": "左右并排容易看成同时查。保留「先」和「未命中时」。"
+          "caution": "左右并排容易看成同时查。保留「先」和「未命中时」。",
+          "scenes": [
+            "执行流程",
+            "原理讲解"
+          ],
+          "fit": "讲清什么时候才查数据库",
+          "original": "../assets/samples/M01.webp"
         }
       ],
       "visual": "暖色纸面上叠放剪裁纸片，用轻投影和好认的物件解释节点职责。",
-      "note": "与技术剖面使用同一请求读取机制和约 4:5 画幅，用于对照外观。"
+      "note": "与技术剖面使用同一请求读取机制和约 4:5 画幅，用于对照外观。",
+      "fit": "用日常物件讲解抽象原理"
     },
     {
       "id": "data-tickets",
@@ -1343,18 +1581,27 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "N01",
           "src": "../assets/samples/N01.webp",
-          "original": "../assets/samples/N01.webp",
           "title": "投递两次，为什么只写一次？",
           "alt": "消息 M7 首次投递写入一条记录，第二次投递按消息 ID 去重，跳过写入，累计仍为一条。",
           "width": 1122,
           "height": 1402,
           "keywords": "消息队列 重复投递 幂等消费 消息去重 重复消费 消息 ID M7 去重 幂等 消费幂等 deduplication",
           "focus": "先对齐两张票的 M7，再看第二次跳过写入后，累计记录仍为 1 条。",
-          "caution": "本例按消息 ID 去重。换题时核对实际去重键，别把消息 ID 和订单号混用。"
+          "caution": "本例按消息 ID 去重。换题时核对实际去重键，别把消息 ID 和订单号混用。",
+          "scenes": [
+            "原理讲解",
+            "数据变化"
+          ],
+          "preview": [
+            "同一条消息 M7 到达两次。这里的消费者按消息 ID 去重。",
+            "第二次投递没有新增记录。分别数一数投递次数和写入次数。"
+          ],
+          "original": "../assets/samples/N01.webp"
         }
       ],
       "visual": "把一条记录画成带编号的票据，固定关键字段的位置，让读者追踪同一笔数据发生了什么变化。",
-      "note": "借用票头、同位置字段和单处圈注。标识、去重条件和处理结果以当前文章为准。"
+      "note": "借用票头、同位置字段和单处圈注。标识、去重条件和处理结果以当前文章为准。",
+      "fit": "核对同一笔业务的数据变化"
     },
     {
       "id": "metro-wayfinding",
@@ -1383,18 +1630,27 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "O01",
           "src": "../assets/samples/O01.webp",
-          "original": "../assets/samples/O01.webp",
           "title": "灰度、全量和回滚",
           "alt": "地铁导视样图：站点与实线、虚线对比灰度、全量和回滚状态下的版本路由",
           "width": 1448,
           "height": 1086,
           "keywords": "灰度发布 全量发布 流量分流 版本切换 路由",
           "focus": "逐行对照同一入口，找出哪些版本仍能收到请求。",
-          "caution": "灰度行的「少量流量」偏小，线长不代表流量占比。"
+          "caution": "灰度行的「少量流量」偏小，线长不代表流量占比。",
+          "scenes": [
+            "执行流程",
+            "方案对比"
+          ],
+          "preview": [
+            "同一个请求在不同发布阶段会去哪个版本？每一行都代表一种配置。",
+            "从入口选一条线，一直跟到它的终点。"
+          ],
+          "original": "../assets/samples/O01.webp"
         }
       ],
       "visual": "用圆环表示站点，用折线和线型区分路径，让入口、分流和终点一眼可见。",
-      "note": "4∶3 横版。三行分别展示灰度、全量和回滚状态，每次请求只走一条线路。"
+      "note": "4∶3 横版。三行分别展示灰度、全量和回滚状态，每次请求只走一条线路。",
+      "fit": "追踪不同配置下的流量去向"
     },
     {
       "id": "chalkboard",
@@ -1423,19 +1679,30 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "P01",
           "src": "../assets/samples/P01.webp",
-          "original": "../assets/samples/P01.webp",
           "title": "队列如何保持先进先出",
           "alt": "黑板上依次画出 A、A 和 B、最后只剩 B 的队列",
           "width": 1122,
           "height": 1402,
           "keywords": "队列 FIFO 队首 队尾 出队 入队",
           "focus": "在同一对横线间追踪 A 和 B，谁先离开一目了然。",
-          "caution": "保留入队和出队的动作词，别把 FIFO 当作 LRU 的例图。"
+          "caution": "保留入队和出队的动作词，别把 FIFO 当作 LRU 的例图。",
+          "scenes": [
+            "原理讲解",
+            "算法推演",
+            "数据变化"
+          ],
+          "preview": [
+            "队列中已经有 A，此时 B 入队。下一次出队时谁先离开？",
+            "沿着三个状态核对队首和队尾的变化。"
+          ],
+          "original": "../assets/samples/P01.webp"
         }
       ],
       "visual": "白字写状态，浅蓝线分隔各行，黄色标出变化处。",
       "note": "示例提示词另用「找到第一个 5」演示画法。",
-      "example": "../examples/chalkboard.txt"
+      "example": "../examples/chalkboard.txt",
+      "fit": "逐轮推演算法和数据变化",
+      "paper": "#ebedeb"
     },
     {
       "id": "engineering-sketch",
@@ -1462,19 +1729,27 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "Q01",
           "src": "../assets/samples/Q01.webp",
-          "original": "../assets/samples/Q01.webp",
           "title": "网线插头如何卡住",
           "alt": "网线插头侧视线稿和卡扣局部放大图，箭头标明按压位置",
           "width": 1122,
           "height": 1402,
           "keywords": "以太网 RJ45 接口 按压",
           "focus": "沿引线找到弹性卡扣，再看圆框中箭头的方向。",
-          "caution": "部件引线只定位，黑箭头才表示按压，别混用两者。"
+          "caution": "部件引线只定位，黑箭头才表示按压，别混用两者。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "preview": [
+            "网线插入接口后，弹性卡扣会让插头保持在位。",
+            "对照局部放大图，找到卡扣和插头外壳的相对位置。"
+          ],
+          "original": "../assets/samples/Q01.webp"
         }
       ],
       "visual": "深色石墨线描轮廓，浅蓝圈标出需要细看的区域。",
       "note": "示例提示词另用「齿轮带动齿条」演示画法。",
-      "example": "../examples/engineering-sketch.txt"
+      "example": "../examples/engineering-sketch.txt",
+      "fit": "放大关键部件解释工作原理"
     },
     {
       "id": "illustrated-encyclopedia",
@@ -1506,7 +1781,6 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "R01",
           "src": "../assets/samples/R01.webp",
-          "original": "../assets/samples/R01.webp",
           "title": "LRU 缓存如何淘汰",
           "alt": "三次画出同一信架。访问 B 后黄色 B 卡移到最左，放入 D 后最久未用的 C 卡移到架外。",
           "width": 1122,
@@ -1514,12 +1788,20 @@ details[open] p{margin:9px 0}
           "brief": "用信架上的卡片位置解释 LRU 如何决定淘汰哪一项。",
           "keywords": "LRU 最近最少使用 缓存淘汰 淘汰策略 容量 信架",
           "focus": "跟着黄色 B 卡看位置变化，最后确认 C 在架外。",
-          "caution": "保留「容量为 3，左侧最近使用」，否则无法复算淘汰顺序。"
+          "caution": "保留「容量为 3，左侧最近使用」，否则无法复算淘汰顺序。",
+          "scenes": [
+            "算法推演",
+            "数据变化"
+          ],
+          "preview": [
+            "假设缓存只能装三项，左侧的位置表示最近使用。访问 B 之后再放入 D，会淘汰谁？",
+            "对照三次状态，看看卡片的次序如何变化。"
+          ],
+          "original": "../assets/samples/R01.webp"
         },
         {
           "sampleId": "R02",
           "src": "../assets/samples/R02.webp",
-          "original": "../assets/samples/R02.webp",
           "title": "两种接法，谁来编排？",
           "alt": "上方由服务端执行内置工具，下方由应用控制分支并组合结果。",
           "width": 1122,
@@ -1527,12 +1809,16 @@ details[open] p{margin:9px 0}
           "brief": "同一任务分别放到两张工作台上，看清哪一方在编排工具。",
           "focus": "上图找服务端内置工具，下图找应用控制的分支。",
           "caution": "应用控制流程不代表工具在本地执行。保留两处职责标注。",
-          "referenceOnly": true
+          "referenceOnly": true,
+          "scenes": [
+            "方案对比"
+          ],
+          "fit": "区分控制流程和执行工具",
+          "original": "../assets/samples/R02.webp"
         },
         {
           "sampleId": "R03",
           "src": "../assets/samples/R03.webp",
-          "original": "../assets/samples/R03.webp",
           "title": "开发工作流",
           "alt": "机械臂在打字机上编写代码，纸张经过测试与构建后等待人工审批。橙线从审批桌返回打字机。",
           "width": 1122,
@@ -1541,12 +1827,16 @@ details[open] p{margin:9px 0}
           "keywords": "打字机 机械臂 代码纸 审批桌 测试 构建 沙漏",
           "focus": "从沙漏旁的审批桌沿橙线向上，找到最先接手返工的打字机。",
           "caution": "给箭头和步骤名留白，避免管线、齿轮和纹饰混入流程。",
-          "referenceOnly": true
+          "referenceOnly": true,
+          "scenes": [
+            "执行流程"
+          ],
+          "fit": "跟着一份代码走完开发流程",
+          "original": "../assets/samples/R03.webp"
         },
         {
           "sampleId": "R04",
           "src": "../assets/samples/R04.webp",
-          "original": "../assets/samples/R04.webp",
           "title": "一次请求，如何读取数据？",
           "alt": "命中时从绿色卡片盒直接取卡。未命中时先查档案柜，把副本放回卡片盒再交付。",
           "width": 1122,
@@ -1555,11 +1845,18 @@ details[open] p{margin:9px 0}
           "keywords": "档案柜 索引盒 星标卡 档案室",
           "focus": "绿色卡片盒出现了三次。看底部的星标卡从哪里来，又放回哪里。",
           "caution": "保持卡片和盒子的标记一致。回填的是副本，读完后缓存中仍有记录。",
-          "referenceOnly": true
+          "referenceOnly": true,
+          "scenes": [
+            "原理讲解"
+          ],
+          "fit": "解释读完后缓存为何仍有副本",
+          "original": "../assets/samples/R04.webp"
         }
       ],
       "visual": "暖白纸面、墨蓝线描、局部淡彩。先找出能说明规则的可见细节，再选视图：看移动就固定位置，看并发就对齐时刻，看归属就画清边界。",
-      "note": "默认参考 LRU 信架。工具编排、开发工作流和缓存读取仅在明确指定时用作外观母版。"
+      "note": "默认参考 LRU 信架。工具编排、开发工作流和缓存读取仅在明确指定时用作外观母版。",
+      "fit": "用物件位置变化演示规则",
+      "paper": "#f3efe6"
     },
     {
       "id": "bookshelf-handdrawn",
@@ -1590,7 +1887,6 @@ details[open] p{margin:9px 0}
         {
           "sampleId": "BK01",
           "src": "../assets/samples/BK01.png",
-          "original": "../assets/samples/BK01.png",
           "title": "本地评分架构",
           "alt": "本地评分架构",
           "width": 1536,
@@ -1598,12 +1894,19 @@ details[open] p{margin:9px 0}
           "brief": "用手绘物件区分应用、模型和存储各自的职责。",
           "keywords": "Docker 评分 PostgreSQL RustFS Spring Boot Ollama 任务队列",
           "focus": "沿本地应用的连线，区分模型调用、文件存储和任务排队。",
-          "caution": "右侧服务说明较小，窄屏先保留职责。深底检查箭头轮廓。"
+          "caution": "右侧服务说明较小，窄屏先保留职责。深底检查箭头轮廓。",
+          "scenes": [
+            "架构设计"
+          ],
+          "preview": [
+            "一次评分任务涉及哪些服务？从提交的文件开始，沿着箭头看各个组件的分工。",
+            "再看每条连接，区分模型调用、存储和排队。"
+          ],
+          "original": "../assets/samples/BK01.png"
         },
         {
           "sampleId": "BK02",
           "src": "../assets/samples/BK02.png",
-          "original": "../assets/samples/BK02.png",
           "title": "检索计数",
           "alt": "检索计数",
           "width": 1200,
@@ -1611,12 +1914,19 @@ details[open] p{margin:9px 0}
           "brief": "逐行标出检索结果，追踪哪些请求计入同一个计数器。",
           "keywords": "检索 计数 命中计数 单次检索 检索命中 single no_hit",
           "focus": "看 A、C 两行如何汇入同一处，再单独追踪 B。",
-          "caution": "分清请求数与片段数。底部「核对原文」提醒不沿用。"
+          "caution": "分清请求数与片段数。底部「核对原文」提醒不沿用。",
+          "scenes": [
+            "数据变化"
+          ],
+          "preview": [
+            "三次检索返回的片段数量不同。哪些请求会进入同一个计数器？",
+            "沿每一行的连线，核对右侧的计数变化。"
+          ],
+          "original": "../assets/samples/BK02.png"
         },
         {
           "sampleId": "BK03",
           "src": "../assets/samples/BK03.png",
-          "original": "../assets/samples/BK03.png",
           "title": "Redis 消息机制对比",
           "alt": "Redis 消息机制对比",
           "width": 1536,
@@ -1624,12 +1934,20 @@ details[open] p{margin:9px 0}
           "brief": "同一消息标识下，分别看消费者离线、取走后宕机和待确认时的情况。",
           "keywords": "消息队列 消费者 投递 Pub/Sub 订阅 List Stream PEL 待确认",
           "focus": "逐栏读离线、取走后宕机和待确认三种情形。",
-          "caution": "三栏故障时点不同。空闲超时后可接手，别画成自动转交。"
+          "caution": "三栏故障时点不同。空闲超时后可接手，别画成自动转交。",
+          "scenes": [
+            "方案对比",
+            "原理讲解"
+          ],
+          "preview": [
+            "消费者离线、取走消息后宕机、消息仍待确认，分别会发生什么？",
+            "三栏的故障时点不同。区分消息是否还在，以及谁能接手。"
+          ],
+          "original": "../assets/samples/BK03.png"
         },
         {
           "sampleId": "BK04",
           "src": "../assets/samples/BK04.png",
-          "original": "../assets/samples/BK04.png",
           "title": "标准与辩论流程",
           "alt": "标准与辩论流程",
           "width": 1536,
@@ -1637,11 +1955,21 @@ details[open] p{margin:9px 0}
           "brief": "让两条流程上下对齐，比较角色如何分工和交接。",
           "keywords": "工作流 角色 分工 交接 并行 研究员 分析师",
           "focus": "上排两路分析汇合，下排从质疑走向仲裁。",
-          "caution": "两排独立阅读，别把两种流程连成先后步骤。"
+          "caution": "两排独立阅读，别把两种流程连成先后步骤。",
+          "scenes": [
+            "执行流程"
+          ],
+          "preview": [
+            "把两条工作流程放在一起看，哪些角色会先后处理同一份信息？",
+            "比较两条路径汇合的位置。"
+          ],
+          "original": "../assets/samples/BK04.png"
         }
       ],
       "visual": "圆润墨线勾轮廓，物件内铺淡彩。正文优先横幅和透明留白，也可用纯白或暖白底。",
-      "note": "按内容选择物件和构图。检索计数图只参考排布，不带入底部提醒。"
+      "note": "按内容选择物件和构图。检索计数图只参考排布，不带入底部提醒。",
+      "fit": "用熟悉的物件讲清组件分工",
+      "paper": "#f7f5ed"
     }
   ],
   "topics": [
@@ -1649,6 +1977,11 @@ details[open] p{margin:9px 0}
       "id": "workflow",
       "title": "开发工作流",
       "note": "从「等待人工审批」出发，退回时回到哪里？再看哪条线必须获批才能走。",
+      "keywords": "代码 审批 人工审批 退回修改 返工 检查 Agent 工作流",
+      "preview": [
+        "一次开发任务从编写到审批，需要经过哪些步骤？",
+        "从人工审批沿右侧箭头往回看，退回修改后要从哪一步重做？"
+      ],
       "items": [
         [
           "engineering",
@@ -1674,13 +2007,17 @@ details[open] p{margin:9px 0}
           "illustrated-encyclopedia",
           2
         ]
-      ],
-      "keywords": "代码 审批 人工审批 退回修改 返工 检查 Agent 工作流"
+      ]
     },
     {
       "id": "cache",
       "title": "缓存读取",
       "note": "命中后还需要查库吗？未命中时，找出服务先查库、再回填、最后返回的三个动作。",
+      "keywords": "查缓存 缓存命中 缓存未命中 查库 回填 缓存回填 数据库 读缓存 缓存查询",
+      "preview": [
+        "服务收到读取请求后，先查询缓存。没有命中时，接下来会到哪里读取数据？",
+        "这里假设查库能找到数据。服务先把数据写回缓存，再把结果返回给调用方。"
+      ],
       "items": [
         [
           "technical-cutaway",
@@ -1706,13 +2043,17 @@ details[open] p{margin:9px 0}
           "warm-paper-knowledge",
           1
         ]
-      ],
-      "keywords": "查缓存 缓存命中 缓存未命中 查库 回填 缓存回填 数据库 读缓存 缓存查询"
+      ]
     },
     {
       "id": "tools",
       "title": "工具编排",
       "note": "同一项任务，谁决定调用哪个工具？找出分支从哪里开始，结果由谁组合。",
+      "keywords": "工具调用 工具编排 托管执行 模型托管 应用编排 独立工具 服务端 内置工具",
+      "preview": [
+        "同一项任务，两种接法。谁执行内置工具，谁决定下一步？",
+        "应用编排时，沿分支找到组合结果的一方。"
+      ],
       "items": [
         [
           "cream-pixel-comic",
@@ -1738,8 +2079,7 @@ details[open] p{margin:9px 0}
           "engineering",
           1
         ]
-      ],
-      "keywords": "工具调用 工具编排 托管执行 模型托管 应用编排 独立工具 服务端 内置工具"
+      ]
     }
   ],
   "recommended": {
@@ -1782,20 +2122,52 @@ details[open] p{margin:9px 0}
       "flat-cartoon",
       "pixel-art"
     ]
-  }
+  },
+  "common": [
+    "bookshelf-handdrawn",
+    "illustrated-encyclopedia",
+    "engineering",
+    "warm-paper-knowledge",
+    "cream-pixel-comic",
+    "chalkboard"
+  ]
 }
 </script>
 <script>
 'use strict';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const {styles,topics,recommended} = JSON.parse($('#catalog').textContent);
+function readCatalog(){
+ const source=$('#catalog'),data=JSON.parse(source.textContent);
+ if(!data.embedded)return data;
+ // The portable export has no neighboring files. Reuse one blob per local asset.
+ const urls=new Map();
+ for(const [name,[type,base64]] of Object.entries(data.embedded)){
+  const raw=atob(base64),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  urls.set(name,URL.createObjectURL(new Blob([bytes],{type})))
+ }
+ for(const s of data.styles){
+  s.rule=urls.get(s.rule);
+  if(s.example)s.example=urls.get(s.example);
+  for(const im of s.images)im.original=im.src=urls.get(im.src)
+ }
+ for(const link of $$('a[href]')){
+  const url=urls.get(link.getAttribute('href'));
+  if(url)link.href=url
+ }
+ delete data.embedded;
+ source.textContent='';
+ return data
+}
+const {styles,topics,recommended,common}=readCatalog();
 const byID = new Map(styles.map(s=>[s.id,s]));
 const scenes = ['架构设计','执行流程','方案对比','原理讲解','算法推演','数据变化','并发时序','文章封面'];
 const looks = ['全部','简洁专业','手绘插画','卡通趣味','立体空间'];
-const common = ['bookshelf-handdrawn','illustrated-encyclopedia','engineering','warm-paper-knowledge','cream-pixel-comic','chalkboard'];
 const themes = ['架构','流程','方案','原理','算法','数据','并发','封面'];
 const icons = {
+ link:'M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1-.1l-3 3A5 5 0 0 0 11 21l1.7-1.7',
+ pin:'m15 3 6 6-3 1-5 5-1 4-7-7 4-1 5-5zM3 21l5.5-5.5',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
  star:'m12 3 2.83 5.85 6.44.92-4.65 4.55 1.1 6.45L12 17.7l-5.72 3.07 1.1-6.45-4.65-4.55 6.44-.92Z',
@@ -1830,14 +2202,34 @@ const blank = 'target="_blank" rel="noopener"';
 const control=(act,key,glyph,title,extra='')=>`<button class="iconbtn" ${action(act,key)} aria-label="${title}" title="${title}" ${extra}>${icon(glyph)}</button>`;
 $$('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 
-// The catalog stays in this file for offline browsing without a server.
+// Local preferences are independent of the bundled catalog.
 const personalKey = 'xg-tech-diagrams-gallery-v1';
 let saved;
 try {saved=JSON.parse(localStorage.getItem(personalKey))} catch {}
 const favorites = new Set((Array.isArray(saved?.favorites)?saved.favorites:[]).filter(id=>byID.has(id)));
+// A stable sample ID survives reordering. Older favorites only have a style ID.
+const favoriteSamples=new Map();
+for(const id of favorites){
+ const sample=saved?.samples?.[id];
+ if(byID.get(id).images.some(im=>im.sampleId===sample))favoriteSamples.set(id,sample)
+}
+function favoriteIndex(s){
+ return Math.max(0,s.images.findIndex(im=>im.sampleId===favoriteSamples.get(s.id)))
+}
+function toggleFavorite(s,i){
+ const selected=!favorites.has(s.id);
+ if(selected){
+  favorites.add(s.id);
+  if(s.images[i])favoriteSamples.set(s.id,s.images[i].sampleId)
+ }else{
+  favorites.delete(s.id);favoriteSamples.delete(s.id)
+ }
+ save();
+ return selected
+}
 let columns=saved?.columns===4?4:3;
 function save(){
- try{localStorage.setItem(personalKey,JSON.stringify({favorites:[...favorites],columns}))}
+ try{localStorage.setItem(personalKey,JSON.stringify({favorites:[...favorites],samples:Object.fromEntries(favoriteSamples),columns}))}
  catch{toast('无法写入浏览器存储，设置仅本次有效')}
 }
 let timer;
@@ -1852,16 +2244,20 @@ let view='all',look='全部',scene='',topic=topics[0];
 const picks=new Map(), positions=new Map();
 const active = s=>positions.get(s.id)??0;
 const current = s=>s.images[active(s)];
-const slides = new Map([
- ['bookshelf-handdrawn',['架构设计','数据变化',['方案对比','原理讲解'],'执行流程']],
- ['isometric',['执行流程','原理讲解','方案对比']],
- ['warm-paper-knowledge',['执行流程','原理讲解','方案对比']],
- ['engineering',['执行流程','方案对比']],
- ['pixel-art',['执行流程','原理讲解']],
- ['flat-cartoon',['执行流程','方案对比']],
- ['illustrated-encyclopedia',['算法推演','方案对比','执行流程','原理讲解']],
- ['whiteboard',['执行流程','原理讲解','','','架构设计','','']]
+const sceneAliases=new Map([
+ ['架构图','架构设计'],['系统架构','架构设计'],['系统架构图','架构设计'],
+ ['流程图','执行流程'],['时序图','并发时序'],['对比图','方案对比'],['封面图','文章封面']
 ]);
+function searchQuery(text){
+ const q=normalize(text),compact=q.replace(/\s+/g,'');
+ if(scenes.includes(compact))return compact;
+ if(sceneAliases.has(compact))return sceneAliases.get(compact);
+ if(['mq','消息队列','messagequeue'].includes(compact))return '消息队列';
+ // Match mixed-language queries such as Redis消息 and LRU缓存 without splitting sample IDs.
+ return q.replace(/([a-z0-9])(\p{Script=Han})/gu,'$1 $2').replace(/(\p{Script=Han})([a-z0-9])/gu,'$1 $2')
+   .replace(/\bmq\b/g,'消息队列').split(/\s+/).map(word=>sceneAliases.get(word)||word).join(' ')
+}
+function searchScene(q){return q.split(' ').find(term=>scenes.includes(term))||scene}
 const views={all:'全部风格',common:'常用风格',fav:'我的收藏',topics:'同题对比'};
 function menuRow(key,label,glyph,n,selected){
  return `<button class="navitem" ${action('nav',key)} ${pressed(selected)}>${icon(glyph)}${label}<span class="count" aria-hidden="true">${n}</span></button>`
@@ -1878,14 +2274,19 @@ function filters(){
 }
 function normalize(s){return s.normalize('NFKC').toLowerCase().trim()}
 // Keep a topic tied to an individual image, including secondary examples.
-const topicOf=(id,i)=>topics.find(t=>t.items.some(([key,index])=>id===key&&i===index));
+const topicBySample=new Map(topics.flatMap(t=>t.items.map(([id,i])=>[byID.get(id).images[i].sampleId,t])));
+const topicOf=(id,i)=>topicBySample.get(byID.get(id).images[i]?.sampleId);
 const searchIndex=new Map(styles.map(s=>[s.id,s.images.map((im,i)=>{
  const t=topicOf(s.id,i);
  return normalize([im.sampleId,im.title,im.brief,im.alt,im.keywords,t?.title,t?.keywords].join(' '));
 })]));
 function searchMatch(s,q){
- const place=slides.get(s.id)?.findIndex(tag=>Array.isArray(tag)?tag.includes(scene):tag===scene);
- const fallback=scene&&place>=0?place:0;
+ q=searchQuery(q);
+ const category=searchScene(q);
+ if(category&&!s.tags.includes(category))return null;
+ const place=category?s.images.findIndex(im=>im.scenes.includes(category)):-1;
+ const fallback=place>=0?place:view==='fav'&&!scene&&!q?favoriteIndex(s):0;
+ if(category&&(!q||q===category))return {index:fallback,rank:place>=0?2:1};
  if(!q)return {index:fallback,rank:0};
  if(/^(?:[a-r]|bk)\d{2}$/.test(q)){
    const index=s.images.findIndex(im=>im.sampleId.toLowerCase()===q);
@@ -1902,7 +2303,10 @@ function searchMatch(s,q){
  const best=Math.max(0,...scores);
  const titleHit=s.images.findIndex((im,i)=>scores[i]===best&&terms.some(term=>normalize(im.title).includes(term)));
  const index=best?(titleHit>=0?titleHit:scores.indexOf(best)):fallback;
- if(best===terms.length)return {index,rank:2};
+ if(best===terms.length){
+   const relevant=category?labels.findIndex((_,i)=>scores[i]===best&&s.images[i].scenes.includes(category)):-1;
+   return {index:relevant>=0?relevant:index,rank:category&&relevant<0?1:2}
+ }
  const suggested=normalize(s.keywords+' '+s.brief);
  if(terms.every(term=>suggested.includes(term)||labels[index]?.includes(term)))return {index,rank:1};
  return null
@@ -1914,19 +2318,20 @@ function matching(resetSlides){
  let group=styles.slice();
  if(view==='fav')group=group.filter(s=>favorites.has(s.id));
  if(view==='common')group=group.filter(s=>common.includes(s.id));
- const q=normalize($('#query').value);
+ const q=searchQuery($('#query').value);
+ const category=searchScene(q);
  const rank=new Map();
  group=group.filter(s=>{
    if((scene&&!s.tags.includes(scene))||(look!=='全部'&&!s.looks.includes(look)))return false;
    const match=searchMatch(s,q);
    if(!match)return false;
-   const inTitle=q&&normalize(s.images[match.index]?.title||'').includes(q);
+   const inTitle=q&&q!==category&&normalize(s.images[match.index]?.title||'').replace(/\s+/g,'').includes(q.replace(/\s+/g,''));
    rank.set(s.id,match.rank+(inTitle?0.5:0));
    if(resetSlides)positions.set(s.id,match.index);
    return true
  });
  const sort=$('#sort').value;
- const highlights=recommended[scene]||common;
+ const highlights=recommended[category]||common;
  const order=s=>highlights.includes(s.id)?highlights.indexOf(s.id):s.images.length?20:30;
  group.sort((a,b)=>{
    if(sort==='code')return styles.indexOf(a)-styles.indexOf(b);
@@ -1937,7 +2342,10 @@ function matching(resetSlides){
 }
 function sampleLabel(s,i){
  if(view==='topics'||!s.images.length)return '';
- const match=searchMatch(s,normalize($('#query').value));
+ const q=searchQuery($('#query').value);
+ const category=searchScene(q);
+ if(category&&(!q||q===category))return s.images[i].scenes.includes(category)?'样图匹配':'仅看画风';
+ const match=searchMatch(s,q);
  if(match?.rank===2&&match.index===i)return '样图匹配';
  if(match?.rank===1||match?.rank===2)return '仅看画风';
  return ''
@@ -1946,14 +2354,24 @@ function shortcuts(visible){
  const bar=$('#shortcuts');
  const available=topics.filter(t=>t.items.filter(([id,i])=>{
    const s=byID.get(id);
-   return visible.includes(s)&&(!$('#query').value.trim()||sampleLabel(s,i)==='样图匹配')
+   return visible.includes(s)&&(!(scene||$('#query').value.trim())||sampleLabel(s,i)==='样图匹配')
  }).length>=2);
  bar.hidden=view==='topics'||!available.length;
  if(bar.hidden){bar.replaceChildren();return}
  bar.innerHTML=`<strong>${icon('split')}同题速览</strong>${available.map(t=>`<button ${action('topicCompare',t.id)}>${t.title}<span>${t.items.length} 张</span>${icon('right')}</button>`).join('')}`;
 }
-function favoriteButton(s){
- return `<button class="iconbtn fav" ${action('favorite',s.id)} ${pressed(favorites.has(s.id))} aria-label="收藏${s.name}" title="${favorites.has(s.id)?'取消收藏':'收藏'}">${icon('star')}</button>`
+function emptyResults(emptyFav,q){
+ const reset=`<button class="primary" ${action('reset')}>浏览全部风格</button>`;
+ if(emptyFav)return `<div class="empty">${icon('star')}<h3>还没有收藏风格</h3><p>点卡片上的星标，把常用画风留在这里。</p>${reset}</div>`;
+ const choices=/并发|锁|线程|超时|异步/.test(q)?['并发时序','执行流程']:
+   /缓存|索引|算法|队列|数据/.test(q)?['原理讲解','数据变化']:
+   /架构|服务|部署|集群/.test(q)?['架构设计','方案对比']:['原理讲解','执行流程'];
+ return `<div class="empty">${icon('search')}<h3>没有找到匹配的风格</h3><p>换个关键词，或直接按文章内容挑选。</p>
+   <div class="tabs">${choices.map(name=>`<button class="soft" ${action('nav',name)}>${name}</button>`).join('')}</div>${reset}</div>`
+}
+function favoriteButton(s,i=active(s),withLabel=false){
+ const selected=favorites.has(s.id);
+ return `<button class="${withLabel?'frame':'iconbtn'} fav" ${action('favorite',s.id)} data-index="${i}" ${pressed(selected)} aria-label="收藏${s.name}" title="${selected?'取消收藏':'收藏'}">${icon('star')}${withLabel?'<span>'+(selected?'已收藏':'收藏')+'</span>':''}</button>`
 }
 function pickButton(s,i){
  const picked=picks.has(s.id),same=picks.get(s.id)===i;
@@ -1968,7 +2386,6 @@ function switcher(s,i){
  const nav=(step,label)=>`<button ${action('step',s.id)} data-step="${step}" aria-label="${s.name}${label}">${icon(step===1?'right':'left')}</button>`;
  return `<div class="switch" title="第 ${i+1} 张，共 ${s.images.length} 张">${nav(-1,'上一张')}<span class="counter">${i+1} / ${s.images.length}</span><span class="switchId">${s.images[i].sampleId}</span>${nav(1,'下一张')}</div>`
 }
-const paper={'bookshelf-handdrawn':'#f7f5ed','illustrated-encyclopedia':'#f3efe6',engineering:'#edf2f7','warm-paper-knowledge':'#f4f2ee','cream-pixel-comic':'#faf3dd',chalkboard:'#ebedeb',isometric:'#ebf0f7','pixel-art':'#e9edf3'};
 function card(s){
  const im=current(s), i=active(s), lead=im?.title;
  const open=`${action('open',s.id)} data-index="${i}"`;
@@ -1979,7 +2396,7 @@ function card(s){
    </a>`:
    `<button class="view noart" ${open}><small>仅文字规则 · 暂无样图</small><strong>${s.brief}</strong>${palette(s)}</button>`;
  return `<article class="card${picks.has(s.id)?' chosen':''}" data-id="${s.id}" id="${s.id}">
-   <div class="art" style="--paper:${paper[s.id]||'#f3f4f1'}">${picture}</div>
+   <div class="art" style="--paper:${s.paper||'#f3f4f1'}">${picture}</div>
    <div class="info"><div class="cardhead">
    <h3><button class="name" title="${s.code} · ${s.id}" ${open}>${s.name}</button>${im?'<span class="sample-id">'+im.sampleId+'</span>':''}</h3>${s.images.length>1&&view!=='topics'?switcher(s,i):''}${favoriteButton(s)}</div>
    <p>${label?`<span class="match">${label}</span>`:''}${view==='topics'?im.focus:im?.brief||s.brief}</p><div class="act">${pickButton(s,i)}${copyButton(s,i)}</div></div>
@@ -1995,14 +2412,14 @@ function render(resetSlides=false){
  $('#topicTools').hidden=!isTopic;
  if(!isTopic)$('#topicTools').replaceChildren();
  if(isTopic)$('#topicTools').innerHTML=`<div class="between"><div class="tabs">${topics.map(t=>`<button id="topic-${t.id}" ${action('topic',t.id)} ${pressed(t===topic)}>${t.title} · ${t.items.length}</button>`).join('')}</div>
-    <button class="primary" ${action('topicCompare',topic.id)} >${icon('split')}并排看 ${topic.items.length} 张</button></div><p>${topic.note}</p>`;
+    <button class="primary" ${action('topicCompare',topic.id)} >${icon('split')}对比 ${topic.items.length} 张</button></div><p>${topic.note}</p>`;
  const visible=matching(resetSlides);
  shortcuts(visible);
  $('#total').textContent=visible.length+' 种';
  $('#applied').hidden=!q&&look==='全部';
  $('#applied').innerHTML=`${q?'搜索「'+esc(q)+'」 ':''}${look==='全部'?'':look} <button ${action('resetFilters')}>清除筛选 ${icon('close')}</button>`;
  const emptyFav=view==='fav'&&!favorites.size;
- $('#list').innerHTML=visible.map(card).join('')||`<div class="empty">${icon(emptyFav?'star':'search')}<h3>${emptyFav?'还没有收藏风格':'没有找到匹配的风格'}</h3><p>${emptyFav?'点卡片上的星标，把常用画风留在这里。':'试试「缓存」「消息」或「Agent」，也可以清除筛选。'}</p><button class="primary" ${action('reset')}>浏览全部风格</button></div>`;
+ $('#list').innerHTML=visible.map(card).join('')||emptyResults(emptyFav,q);
 }
 function tray(){
  const target=$('#tray');
@@ -2025,15 +2442,22 @@ function invocation(s,i,{useMaster=false,onlyPrompt=false,model='',mark=signatur
  const sample=useMaster&&pic?.sampleId?`，参考样图 ${pic.sampleId}`:'';
  return `$xg-tech-diagrams ${task}${markClause(mark)}${sample}。`
 }
-async function copy(text){
+async function copy(text,message='调用语句已复制'){
  if(!text.trim()){toast('请先填写调用语句');return}
- try{await navigator.clipboard.writeText(text);toast('调用语句已复制')}
+ try{await navigator.clipboard.writeText(text);toast(message)}
  catch{
   const field=$('#manual textarea');field.value=text;
   $('#manual').showModal();field.focus();field.select()
  }
 }
 const detail=$('#detail'), comparison=$('#comparison');
+const publicGallery='https://draw.javaguide.cn/';
+const samplesById=new Map(styles.flatMap(s=>s.images.map((im,i)=>[im.sampleId,{s,i}])));
+function sampleLink(sampleId){
+ // Offline copies must never put a local file path on the clipboard.
+ const base=['http:','https:'].includes(location.protocol)?location.origin+location.pathname:publicGallery;
+ return base+'#sample-'+sampleId
+}
 const modes=[['fit','适应窗口'],['320','手机 320','phone'],['512','桌面 512','desktop']];
 const bgModes=[['light','纸白','sun'],['night','夜间','moon']];
 let reading,compare;
@@ -2129,41 +2553,13 @@ function switches(items,value,name,label){
 }
 function toolbar(state,individual){
  const opts=individual?[...modes,['raw','原尺寸']]:modes;
- return `<div class="toolbar">${individual?'':switches([['grid','并排','split'],['flip','同位切换','layers']],state.layout,'layout','对比方式')}${state.rulesOnly?'':switches(opts,state.mode,'mode','预览图宽')}${individual?'':`<div class="compare-nav" hidden>${control('pan','-1','left','向左看')}${control('pan','1','right','向右看')}</div>`}${state.rulesOnly?'':switches(bgModes,state.bg,'tone','阅读底色')}</div>`
+ return `<div class="toolbar">${individual?'':switches([['grid','并排','split'],['flip','同位切换','layers']],state.layout,'layout','对比方式')}${state.rulesOnly?'':switches(opts,state.mode,'mode','预览图宽')+switches(bgModes,state.bg,'tone','阅读底色')}</div>`
 }
 function header(id,text,sub){
  return `<div class="dialoghead"><h2 id="${id}-title">${text}<small>${sub}</small></h2>${control('close','','close','关闭预览')}</div>`
 }
-const topicBySample=new Map(topics.flatMap(t=>t.items.map(([id,i])=>[byID.get(id).images[i].sampleId,t.id])));
 function bodyText(pic){
- const subject=topicBySample.get(pic.sampleId)||pic.sampleId;
- const lines={
-  'D01':['客户端等到超时也没收到响应。此时，服务端的处理进度如何？','这里的服务端仍在执行。仅凭客户端超时，无法判断服务端的最终结果。'],
-  'E01':['消息刚刚入队。此时能确认队列已经接收消息，能确认消费任务也执行了吗？','要判断任务是否执行，还需要查看消费端的执行记录。'],
-  'N01':['同一条消息 M7 到达两次。这里的消费者按消息 ID 去重。','第二次投递没有新增记录。分别数一数投递次数和写入次数。'],
-  'A01':['从一份分析任务开始，沿箭头看不同角色如何接收材料、拆分任务，再汇合结果。','留意每次交接传递的对象。'],
-  'A02':['模型提出调用请求后，谁负责检查权限，又由谁真正执行工具？','沿着调用链，区分模型、工具和外部服务各自的职责。'],
-  'A03':['一个结论产生后，往往还需要在稍后的时间点重新核对。','顺着回边，可以找到复查结果的去向。'],
-  'A04':['当一次调用没有按预期返回时，下一步怎么选？','看清判断条件，再区分重试和切换渠道。'],
-  'A05':['把参与任务的上下文分开看，哪些只属于当前请求，哪些需要长期保留？','注意不同职责各自的边界。'],
-  'A06':['同一个界面往往要兼顾几个目标。分开看这些目标，才能看清彼此的取舍。','根据这一节的场景，看看应该优先保留哪些信息。'],
-  'A07':['当多个来源同时产生事件时，提醒是怎样送达的？','沿右侧虚线找出抢占失败的出口，再看投递结果记在哪里。'],
-  'J01':['翻一本厚书时，可以先从目录找到大致范围，再定位到相应页。','这个类比解释了为什么可以先缩小查找范围。'],
-  'O01':['同一个请求在不同发布阶段会去哪个版本？每一行都代表一种配置。','从入口选一条线，一直跟到它的终点。'],
-  'Q01':['网线插入接口后，弹性卡扣会让插头保持在位。','对照局部放大图，找到卡扣和插头外壳的相对位置。'],
-  'C01':['两个模型接力完成一项任务。可以先看规划和执行各自承担的工作。','如果途中遇阻，沿着回边找出下一步由谁接手。'],
-  'BK03':['消费者离线、取走消息后宕机、消息仍待确认，分别会发生什么？','三栏的故障时点不同。区分消息是否还在，以及谁能接手。'],
-  'BK01':['一次评分任务涉及哪些服务？从提交的文件开始，沿着箭头看各个组件的分工。','再看每条连接，区分模型调用、存储和排队。'],
-  'BK02':['三次检索返回的片段数量不同。哪些请求会进入同一个计数器？','沿每一行的连线，核对右侧的计数变化。'],
-  'BK04':['把两条工作流程放在一起看，哪些角色会先后处理同一份信息？','比较两条路径汇合的位置。'],
-  'R01':['假设缓存只能装三项，左侧的位置表示最近使用。访问 B 之后再放入 D，会淘汰谁？','对照三次状态，看看卡片的次序如何变化。'],
-  'workflow':['一次开发任务从编写到审批，需要经过哪些步骤？','从人工审批沿右侧箭头往回看，退回修改后要从哪一步重做？'],
-  'cache':['服务收到读取请求后，先查询缓存。没有命中时，接下来会到哪里读取数据？','这里假设查库能找到数据。服务先把数据写回缓存，再把结果返回给调用方。'],
-  'tools':['同一项任务，两种接法。谁执行内置工具，谁决定下一步？','应用编排时，沿分支找到组合结果的一方。'],
-  'P01':['队列中已经有 A，此时 B 入队。下一次出队时谁先离开？','沿着三个状态核对队首和队尾的变化。']
- };
- return lines[subject]||
-  ['读这一节时，可以先看图中的主体，再顺着标注找到它与其他对象的关系。','回到正文，结合上图中的关键细节继续阅读。']
+ return pic.preview||topicBySample.get(pic.sampleId).preview
 }
 function visual(s,i,mode){
  const pic=s.images[i];
@@ -2173,15 +2569,18 @@ function visual(s,i,mode){
  const src=raw?pic.original:pic.src;
  return `<div class="canvas"><div data-width="${mode}" class="sheet ${w?'read':mode}">
    ${w?`<div style="width:${w}px"><h3>${pic.title}</h3><p>${before}</p></div>`:''}
-   <img src="${src}" alt="${esc(pic.alt)}" width="${w||pic.width}" style="${w?'width:'+w+'px':''}">
+   <button class="enlarge" ${action('mode',raw?'fit':'raw')} aria-label="${raw?'适应窗口':'放大到原尺寸'}"><img src="${src}" alt="${esc(pic.alt)}" width="${w||pic.width}" style="${w?'width:'+w+'px':''}"></button>
    ${w?`<div style="width:${w}px"><p class="context">${after}</p></div>`:''}
   </div></div>
   <p class="caption">${w?'模拟正文 · 图宽 '+w+' CSS px':pic.title+' · '+pic.width+' × '+pic.height+' px'}${s.images.length>1?'　'+(i+1)+' / '+s.images.length:''}</p>
   ${s.images.length>1?`<div class="thumbs">${s.images.map((im,index)=>`<button ${action('image',index)} ${pressed(index===i)} title="${im.title}" aria-label="${im.title}"><img src="${im.thumb||im.src}" loading="lazy" alt=""></button>`).join('')}</div>`:''}`
 }
+function shareButton(im){
+ return im?`<button class="small-link share" ${action('share',im.sampleId)} aria-label="复制样图 ${im.sampleId} 的链接">${icon('link')}复制链接</button>`:''
+}
 function references(s,im){
  const link=(href,text)=>`<a class="small-link" href="${href}" ${blank}>${text}${icon('external')}</a>`;
- return link(s.rule,'风格规则')+(im?link(im.original,'查看大图'):'')+(s.example?link(s.example,'示例提示词'):'')
+ return shareButton(im)+link(s.rule,'风格规则')+(im?link(im.original,'查看大图'):'')+(s.example?link(s.example,'示例提示词'):'')
 }
 function readingNotes(pic){
  if(!pic)return '';
@@ -2194,7 +2593,7 @@ function renderDetail(){
  `<div class="layer"><div class="detailgrid">
    <section class="stage ${bg}">${visual(s,i,mode)}</section>
    <section class="config">
-    <div class="between"><h3>${s.tags.join(' · ')}</h3>${favoriteButton(s)}</div>
+    <div class="between"><h3>${s.tags.join(' · ')}</h3>${favoriteButton(s,i)}</div>
     <p class="description">${pic?.brief||s.brief}</p>${palette(s)}
     <div class="reading-notes">${readingNotes(pic)}</div>
     <p class="note">${s.limit}</p>
@@ -2211,12 +2610,15 @@ function renderDetail(){
      ${pic?`<div class="small-actions"><label><input type="checkbox" id="master" ${master?'checked':''}>指定这张样图 <span id="chosenId">${pic.sampleId}</span></label>
      <label><input type="checkbox" id="promptOnly" ${only?'checked':''}>只写提示词</label></div>`:'<p class="note">暂无已确认样图，默认只写提示词。</p>'}
      <textarea id="draft" rows="3" aria-label="编辑调用语句" spellcheck="false"></textarea>
-     <div class="act">${pickButton(s,i)}<button class="primary" ${action('copyDraft')}>${icon('copy')}复制调用</button></div>
     </div>
+    <div class="act">${pickButton(s,i)}<button class="primary" ${action('copyDraft')}>${icon('copy')}复制调用</button></div>
    </section>
-  </div></div>`;
+  </div></div>${detailActions(s,i)}`;
  $('#targetModel').oninput=updateDraft;
  updateDraft();
+}
+function detailActions(s,i){
+ return `<div class="mobile-actions">${favoriteButton(s,i,true)}${shareButton(s.images[i])}<button class="primary" ${action('copyDraft')}>${icon('copy')}复制调用</button></div>`
 }
 // Preserve edits when changing the signature. Track the generated clause separately.
 function draftFor(mark){
@@ -2250,74 +2652,144 @@ function openDetail(s,i,fromCompare){
  reading={s,i,mode:fromCompare?compare.mode:'fit',bg:fromCompare?compare.bg:'light',master:false,only:false,fromCompare,drafts:new Map()};
  renderDetail();detail.showModal();
 }
-function renderCompare(){
- const {items,bg,mode,group,layout,index}=compare;
- const flip=layout==='flip',w=Number(mode)||0;
- const min=w?w+22:224;
- const count=items.length;
- const maxRatio=Math.max(0,...items.map(([id,i])=>{const pic=byID.get(id).images[i];return pic?pic.height/pic.width:0}));
- const height=!maxRatio?'110px':w?Math.ceil(w*maxRatio+2)+'px':flip?'clamp(230px,52dvh,670px)':'clamp(215px,39dvh,520px)';
- const track=items.map(([id,i],pos)=>{
-   const s=byID.get(id),pic=s.images[i];
-   const art=pic?`<a href="${pic.original}" ${blank} ${action('open',id)} data-index="${i}" class="sheet" aria-label="预览${s.name}"><img src="${pic.src}" style="${w?'width:'+w+'px':''}" alt="${esc(pic.alt)}"></a>`:`<div class="sheet"><p>仅文字规则 · 暂无样图</p>${palette(s)}</div>`;
-   return `<section class="column" ${flip&&index!==pos?'hidden':''}>
-    <div class="between"><h3>${s.name}</h3>${favoriteButton(s)}</div>
-    ${art}
-    <dl>
-     <dt>${pic?'看哪里':'适用问题'}</dt><dd>${pic?.focus||s.brief}</dd>
+const narrow=()=>matchMedia('(max-width:710px)').matches;
+function gridSize(){
+ const wide=compare.mode==='512'?1670:compare.mode==='320'?1160:1000;
+ return Math.min(compare.items.length,matchMedia('(min-width:'+wide+'px)').matches?3:2)
+}
+// Keep a pinned sample separate from the range of pictures being paged.
+function compareWindow({items,layout,index,pin,offset},size){
+ if(layout==='flip')return {visible:[index],start:index,end:index+1,total:items.length};
+ const rest=items.map((_,j)=>j).filter(j=>j!==pin);
+ const slots=size-(pin===null?0:1);
+ const start=Math.max(0,Math.min(offset,rest.length-slots));
+ const visible=rest.slice(start,start+slots);
+ if(pin!==null)visible.unshift(pin);
+ return {visible,start,end:start+slots,total:rest.length}
+}
+function compareCard(pos){
+ const {items,pin,layout,mode}=compare;
+ const [id,i]=items[pos],s=byID.get(id),pic=s.images[i],fixed=pos===pin;
+ const flip=layout==='flip',w=Number(mode);
+ const art=pic?`<a href="${pic.original}" ${blank} ${action('open',id)} data-index="${i}" class="sheet" aria-label="预览${s.name}"><img src="${pic.src}" style="${w?'width:'+w+'px':''}" alt="${esc(pic.alt)}"></a>`:`<div class="sheet"><p>仅文字规则 · 暂无样图</p>${palette(s)}</div>`;
+ const pinButton=!flip&&items.length>2?`<button class="pin" ${action('pin',pos)} ${pressed(fixed)} aria-label="${fixed?'取消固定':'固定'}${s.name}">${icon('pin')}${fixed?'已固定':'固定'}</button>`:'';
+ return `<section class="column${fixed&&!flip?' pinned':''}" data-pos="${pos}">
+   <div class="between">
+    <div><h3>${s.name}${pic?'<span class="sample-id">'+pic.sampleId+'</span>':''}</h3>
+    <p class="fit-note">${pic?.fit||s.fit}</p></div>
+    ${pinButton}${favoriteButton(s,i)}
+   </div>
+   ${art}
+   <div class="act">
+    <button class="frame" ${action('open',id)} data-index="${i}">${pic?'正文预览':'查看规则'}</button>
+    ${copyButton(s,i)}
+   </div>
+   <details class="guidance" ${flip&&!narrow()?'open':''}>
+    <summary>画法与取舍</summary>
+    <dl><dt>${pic?'看哪里':'适用问题'}</dt><dd>${pic?.focus||s.brief}</dd>
      <dt>${pic?'画新图时':'排版'}</dt><dd>${pic?.caution||s.limit}</dd>
      <dt>样图</dt><dd>${pic?.title||'仅文字规则'}${pic?.referenceOnly?' · 仅指定时参考':''}</dd>
      <dt>适合</dt><dd>${s.tags.join(' · ')}</dd>
      <dt>画风</dt><dd>${s.looks.join(' · ')}${pic?' · '+(id==='bookshelf-handdrawn'?'样图透明':id==='chalkboard'||id==='pixel-art'?'深色':'浅色'):''}</dd>
      <dt>建议密度</dt><dd>${s.density}</dd>
-     <dt>${pic?'取舍':'规则'}</dt><dd>${pic?s.limit:s.visual}</dd>
+     <dt>取舍</dt><dd>${pic?s.limit:s.visual}</dd>
     </dl>
-    <div class="act"><button class="frame" ${action('open',id)} data-index="${i}">${pic?'正文预览':'查看规则'}</button>${copyButton(s,i)}</div>
-   </section>`
- }).join('');
- const note=compare.rulesOnly?'这组只有文字规则，无法检验样图在正文中的可读性。':group?.note||'跨题材或含文字规则，仅比较画风与排版。';
- const switcher=flip?`<div class="film" role="group" aria-label="切换画风">${items.map(([id],j)=>`<button ${action('flip',j)} ${pressed(index===j)}>${byID.get(id).name}</button>`).join('')}</div>`:'';
- comparison.innerHTML=header('comparison',group?group.title+' · 同题对比':'自由对比',count+' 种风格')+toolbar(compare,false)+switcher+
- `<div class="layer stage ${bg}"><div data-width="${mode}" class="compare-track ${flip?'flip':''}" style="--n:${flip?1:count};--min:${min}px;--art-h:${height}">${track}</div></div>
- <p class="hint"><button data-action="mark" class="markEdit">设置署名</button> ${flip?'按 ← → 切换。':''}${note}${w?' 图宽 '+w+' CSS px，空间不足可横滑。':''}</p>`
+   </details>
+  </section>`
 }
-function flipTo(index){
- const count=compare.items.length;
- compare.index=(index+count)%count;
- comparison.querySelectorAll('.column').forEach((col,i)=>col.hidden=i!==compare.index);
- comparison.querySelectorAll('[data-action=flip]').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===compare.index));
- const active=comparison.querySelector('[data-action=flip][aria-pressed=true]');
- active.focus({preventScroll:true});
- active.scrollIntoView({block:'nearest',inline:'nearest'});
- checkTrack()
+function renderCompare(focusKey,focusValue){
+ const {items,bg,mode,group,layout,index,pin}=compare;
+ const flip=layout==='flip',w=Number(mode)||0;
+ compareWidth=gridSize();
+ const page=compareWindow(compare,compareWidth);
+ if(!flip)compare.offset=page.start;
+ const count=items.length;
+ const ratio=Math.max(...items.map(([id,i])=>{const pic=byID.get(id).images[i];return pic?pic.height/pic.width:0}));
+ const dimensions=w?`--art-h:${Math.ceil(w*ratio+2)}px;--min:${w+22}px`:'';
+ const note=compare.rulesOnly?'这组只有文字规则，无法检验样图在正文中的可读性。':group?.note||'跨题材对比，重点看画风和排版。';
+ const switcher=flip?`<div class="film" role="group" aria-label="切换画风">${items.map(([id],j)=>`<button ${action('flip',j)} ${pressed(index===j)}>${byID.get(id).name}</button>`).join('')}</div>`:'';
+ const pager=!flip&&page.total>page.end-page.start?`<div class="compare-nav">
+   ${control('pan','-1','left','向左看',page.start===0?'disabled':'')}
+   <span aria-live="polite">${pin===null?'':'其余 '}${page.start+1}–${page.end} / ${page.total}</span>
+   ${control('pan','1','right','向右看',page.end===page.total?'disabled':'')}
+ </div>`:'';
+ const [id,i]=items[index],s=byID.get(id);
+ comparison.innerHTML=`<div class="compare-head">
+  <h2 id="comparison-title">${group?group.title+' · 同题对比':'自由对比'}<small>${count} 种风格</small></h2>
+  ${toolbar(compare,false)}${pager}${control('close','','close','关闭预览')}</div>${switcher}
+  <div class="layer stage ${bg}"><div data-width="${mode}" class="compare-track ${flip?'flip':'grid'}" style="--n:${page.visible.length};${dimensions}">${page.visible.map(compareCard).join('')}</div></div>
+  <div class="hint"><button data-action="mark" class="markEdit">设置署名</button><span>${note}${w?' 图宽 '+w+' CSS px，空间不足可横滑。':''}</span></div>
+  ${flip?`<div class="mobile-actions">${favoriteButton(s,i,true)}<button class="frame" ${action('open',id)} data-index="${i}">正文预览</button>${copyButton(s,i)}</div>`:''}`;
+ if(comparison.open){
+  const selected=comparison.querySelector('[data-action=flip][aria-pressed=true]');
+  selected?.scrollIntoView({block:'nearest',inline:'nearest'});
+  const target=comparison.querySelector(`[data-action="${focusKey}"][data-value="${focusValue}"]:not(:disabled)`);
+  (target||selected||comparison.querySelector('[data-action=pan]:enabled')||comparison.querySelector('[data-action=close]')).focus({preventScroll:true})
+ }
+}
+function moveCompare(direction){
+ if(compare.layout==='flip'){
+  const n=compare.items.length;
+  compare.index=(compare.index+n+direction)%n;
+  renderCompare('flip',compare.index)
+ }else{
+  const page=compareWindow(compare,gridSize());
+  if(direction<0?page.start===0:page.end===page.total)return;
+  compare.offset+=direction;
+  renderCompare('pan',direction)
+ }
+}
+// Leave vertical scrolling, pinch zoom and panning oversize previews to the browser.
+function onPictureSwipe(panel,select,directionChange){
+ let start;
+ panel.addEventListener('touchstart',event=>{
+  const image=event.target.closest(select);
+  const scroller=image?.closest('.canvas,.layer');
+  start=event.touches.length===1&&scroller&&scroller.scrollWidth<=scroller.clientWidth+1?event.touches[0]:null
+ },{passive:true});
+ panel.addEventListener('touchcancel',()=>{start=null});
+ panel.addEventListener('touchend',event=>{
+  if(!start)return;
+  const end=event.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){
+   if(event.cancelable)event.preventDefault();
+   directionChange(dx<0?1:-1)
+  }
+ },{passive:false})
+}
+onPictureSwipe(comparison,'.compare-track .sheet',moveCompare);
+onPictureSwipe(detail,'.sheet.fit img',step=>{
+ const n=reading.s.images.length;
+ if(n>1)detail.querySelector(`[data-action=image][data-value="${(reading.i+step+n)%n}"]`)?.click()
+});
+function pinColumn(pos){
+ const page=compareWindow(compare,gridSize());
+ const first=page.visible.find(j=>j!==pos);
+ compare.pin=compare.pin===pos?null:pos;
+ compare.offset=compare.pin===null?Math.min(pos,first):first-Number(first>pos);
+ renderCompare('pin',pos)
 }
 comparison.addEventListener('keydown',event=>{
- if(detail.open||compare.layout!=='flip'||event.altKey||event.ctrlKey||event.metaKey)return;
+ if(detail.open||event.altKey||event.ctrlKey||event.metaKey)return;
  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
-   event.preventDefault();flipTo(compare.index+(event.key==='ArrowLeft'?-1:1))
+   event.preventDefault();moveCompare(event.key==='ArrowLeft'?-1:1)
  }
 });
-function columnOffset(index){
- const cols=comparison.querySelectorAll('.column');
- return cols[index].offsetLeft-cols[0].offsetLeft
-}
-function nearestColumn(layer){
- return Math.min(compare.items.length-1,Math.round(layer.scrollLeft/columnOffset(1)))
-}
-function checkTrack(){
- if(!comparison.open)return;
- const layer=comparison.querySelector('.layer');
- comparison.querySelector('.compare-nav').hidden=compare.layout==='flip'||layer.scrollWidth<=layer.clientWidth+1
-}
-window.addEventListener('resize',checkTrack);
 function openCompare(whole){
  const items=whole?whole.items:[...picks];
  if(items.length<2)return;
  const group=whole||topics.find(t=>items.every(([id,i])=>topicOf(id,i)===t));
- compare={items,rulesOnly:items.every(([id])=>!byID.get(id).images.length),mode:'fit',bg:'light',layout:'grid',index:0,group};
- renderCompare();comparison.showModal();checkTrack()
+ compare={items,rulesOnly:items.every(([id])=>!byID.get(id).images.length),mode:'fit',bg:'light',
+   layout:narrow()?'flip':'grid',index:0,offset:0,pin:null,group};
+ renderCompare();comparison.showModal()
 }
-
+let compareWidth;
+function reflowComparison(){
+ if(!comparison.open||detail.open)return;
+ if(compareWidth!==gridSize())renderCompare()
+}
+window.addEventListener('resize',reflowComparison);
 function resetFilters(){
  look='全部';$('#query').value='';
 }
@@ -2347,7 +2819,6 @@ function refreshPanel(el){
  const panel=isDetail?detail:comparison;
  const scroll=panel.querySelector('.layer');
  const pos=['mode','layout'].includes(el.dataset.action)?[0,0]:[scroll.scrollLeft,scroll.scrollTop];
- const start=isDetail?0:compare.layout==='grid'?nearestColumn(scroll):compare.index;
  const key=el.dataset.action,value=el.dataset.value;
  const state=isDetail?reading:compare;
  if(key==='tone'){
@@ -2357,8 +2828,12 @@ function refreshPanel(el){
   return
  }
  if(key==='mode')state.mode=value;
- if(key==='layout'){
-   state.index=start;
+ if(key==='layout'&&state.layout!==value){
+   if(value==='flip'){
+    const visible=compareWindow(compare,gridSize()).visible;
+    if(!visible.includes(state.index))state.index=visible[0]
+   }
+   else if(state.index!==state.pin)state.offset=state.index-Number(state.pin!==null&&state.pin<state.index);
    state.layout=value;
  }
  if(key==='image'&&reading.i!==Number(value)){
@@ -2371,19 +2846,20 @@ function refreshPanel(el){
   const {s,i,mode}=reading;
   const stage=detail.querySelector('.stage');
   stage.innerHTML=visual(s,i,mode);
-  detail.querySelectorAll('[data-action=mode]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.value===mode));
+  detail.querySelectorAll('.toolbar [data-action=mode]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.value===mode));
   const im=s.images[i];
   detail.querySelector('.description').textContent=im.brief||s.brief;
 
   detail.querySelector('.reading-notes').innerHTML=readingNotes(im);
   detail.querySelector('.links').innerHTML=references(s,im);
+  detail.querySelector('.config .fav').outerHTML=favoriteButton(s,i);
+  detail.querySelector('.mobile-actions').outerHTML=detailActions(s,i);
+  if(reading.shared)replaceHash('#sample-'+im.sampleId);
   $('#chosenId').textContent=im.sampleId;
   detail.querySelector('.pick').outerHTML=pickButton(s,i);
   updateDraft();
  }else{
-  renderCompare();checkTrack();
-  if(compare.layout==='grid')pos[0]=columnOffset(start);
-  else comparison.querySelector('[data-action=flip][aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+  renderCompare(key,value);return
  }
  panel.querySelector('.layer').scrollTo(...pos);
  panel.querySelector(`[data-action="${key}"][data-value="${value}"]`)?.focus({preventScroll:true})
@@ -2398,7 +2874,7 @@ document.addEventListener('click',event=>{
  const inCompare=el.closest('dialog')===comparison;
  if(['reset','nav','topic'].includes(key)){
   const next=key==='topic'?'#topic-'+id:key==='nav'&&id==='topics'?'#topic-'+topic.id:'#all';
-  if(location.hash!==next){try{history.replaceState(null,'',next)}catch{/* file URL policy */}}
+  if(location.hash!==next)replaceHash(next);
  }
  const navigation=el.closest('#rail')&&document.body.classList.contains('nav-open');
  if(navigation)setMenu(false);
@@ -2417,19 +2893,28 @@ document.addEventListener('click',event=>{
    document.getElementById(id).querySelector(`[data-step="${el.dataset.step}"]`).focus({preventScroll:true});break
   }
   case 'favorite':{
-   const selected=!favorites.has(id);
-   if(selected)favorites.add(id);else favorites.delete(id);
-   save();render();
-   $$('.fav').filter(b=>b.dataset.value===id).forEach(b=>b.setAttribute('aria-pressed',selected));
-   const context=detail.open?detail:comparison.open?comparison:document;
-   const replacement=context.querySelector(`.fav[data-value="${id}"]`);
-   (replacement||$('#results')).focus({preventScroll:true});break
+   const selected=toggleFavorite(s,i);
+   render();
+   $$('.fav').filter(b=>b.dataset.value===id).forEach(b=>{
+     b.setAttribute('aria-pressed',selected);
+     b.title=selected?'取消收藏':'收藏';
+     const label=b.querySelector('span');
+     if(label)label.textContent=selected?'已收藏':'收藏'
+   });
+   if(!detail.open&&!comparison.open)(document.querySelector(`.fav[data-value="${id}"]`)||$('#results')).focus({preventScroll:true});
+   break
   }
   case 'pick':{
+   const row=el.closest('.act');
    if(picks.get(id)===i)picks.delete(id);
    else if(picks.has(id)||picks.size<4)picks.set(id,i);
    else{toast('最多对比 4 种风格，请先移除一种');return}
    tray();
+   if(!detail.open&&picks.size&&row){
+    // Keep the other buttons in this row above the floating comparison bar.
+    const overlap=row.getBoundingClientRect().bottom-$('#tray').getBoundingClientRect().top+16;
+    if(overlap>0)window.scrollBy(0,Math.ceil(overlap))
+   }
    if(detail.open)toast(picks.has(id)?'已加入对比栏':'已从对比栏移除');
    (detail.open?detail:document).querySelector(`.pick[data-value="${id}"]`)?.focus({preventScroll:true});break
   }
@@ -2437,13 +2922,14 @@ document.addEventListener('click',event=>{
   case 'clear':picks.clear();tray();break;
   case 'compare':openCompare(false);break;
   case 'topicCompare':openCompare(topics.find(t=>t.id===id));break;
-  case 'flip':flipTo(Number(id));break;
+  case 'flip':compare.index=Number(id);renderCompare(key,id);break;
+  case 'pin':pinColumn(Number(id));break;
   case 'open':openDetail(s,i,inCompare);break;
-  case 'pan':{
-   const layer=comparison.querySelector('.layer');
-   const delta=columnOffset(1);
-   layer.scrollBy({left:Number(id)*delta,behavior:'smooth'});break
-  }
+  case 'pan':moveCompare(Number(id));break;
+  case 'share':if(samplesById.has(id)){
+   const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+   copy(sampleLink(id),local?'本地预览链接已复制，仅本机可用':'样图链接已复制')
+  }break;
   case 'layout':case 'mode':case 'tone':case 'image':refreshPanel(el);break;
   case 'mark':openMark();break;
   case 'forgetSign':applyMark(freshMark(),true);break;
@@ -2472,6 +2958,9 @@ document.addEventListener('keydown',event=>{
  }
 });
 detail.addEventListener('close',()=>{
+ if(detail.open)return;
+ reflowComparison();
+ if(reading.shared&&location.hash.startsWith('#sample-'))replaceHash('#all');
  if(!reading.fromCompare){
   const s=reading.s;
   if(view!=='topics'&&active(s)!==reading.i)changeCard(s,reading.i);
@@ -2485,15 +2974,28 @@ $$('dialog').forEach(d=>d.addEventListener('click',event=>{
  if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)d.close()
 }));
 matchMedia('(max-width:840px)').addEventListener('change',()=>{if(document.body.classList.contains('nav-open'))setMenu(false)});
+function replaceHash(hash){
+ try{history.replaceState(null,'',hash)}catch{/* File URLs may restrict history changes. */}
+}
 function route(){
  const key=location.hash.slice(1);
- if(byID.has(key)){
+ if(detail.open)detail.close();
+ if(comparison.open)comparison.close();
+ if(key.startsWith('sample-')){
+  const sample=samplesById.get(key.slice(7).toUpperCase());
+  chooseSection('all');
+  if(!sample){toast('这张样图不存在或已下架，请重新选择');replaceHash('#all');return}
+  changeCard(sample.s,sample.i);
+  document.getElementById(sample.s.id).scrollIntoView({block:'center'});
+  openDetail(sample.s,sample.i,false);reading.shared=true
+ }else if(byID.has(key)){
   chooseSection('all');document.getElementById(key).scrollIntoView({block:'center'})
  }else if(key==='text-styles'){
   chooseSection('all');document.getElementById('highlighter-notes').scrollIntoView({block:'start'})
  }else if(key==='topics'||topics.some(t=>'topic-'+t.id===key)){
    topic=topics.find(t=>'topic-'+t.id===key)||topics[0];chooseSection('topics')
  }
+ else if(key==='all')chooseSection('all');
  else render(true)
 }
 window.addEventListener('storage',event=>{
@@ -2505,7 +3007,6 @@ window.addEventListener('storage',event=>{
 window.addEventListener('hashchange',route);
 refreshMark();
 route();
-
 </script>
 </body>
 </html>

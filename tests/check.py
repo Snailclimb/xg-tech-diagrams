@@ -16,6 +16,8 @@ from sample_files import check_sample
 from test_examples import check_sources
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_gallery import offline
 REPO = "xg-tech-diagrams"
 REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
 LATEST_RELEASE = REPO_URL + "/releases/latest"
@@ -27,6 +29,8 @@ DRAW = "skills/xg-drawio"
 DRAW_EDITOR = urlunsplit(("https", "app.diagrams.net", "/", "", ""))
 DRAW_EDITOR_DOCS = {"README.md", f"{DRAW}/references/export-and-files.md"}
 GALLERY = f"{ART}/gallery/index.html"
+TEMPLATE = "gallery-src/index.template.html"
+GALLERY_JS = "gallery-src/gallery.js"
 README_PREVIEW = f"{ART}/assets/readme/gallery.png"
 LOGOS = {f"{ART}/assets/brand/{name}.svg"
          for name in ("logo", "logo-horizontal", "logo-horizontal-dark")}
@@ -39,7 +43,9 @@ technical-cutaway paper-cut-theater data-tickets metro-wayfinding chalkboard
 engineering-sketch illustrated-encyclopedia bookshelf-handdrawn""".split()
 EXAMPLES = frozenset(("engineering", "flat-cartoon", "isometric", "editorial-collage",
                       "chalkboard", "engineering-sketch"))
-CORE = {"scripts/build_gallery.py", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE", "tests/sample_files.py", "tests/check.py",
+CORE = {"scripts/build_gallery.py", "AGENTS.md", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE",
+        TEMPLATE, GALLERY_JS, "gallery-src/gallery.css", "gallery-src/catalog.json", "tests/test_gallery_build.py",
+        "tests/sample_files.py", "tests/check.py",
         "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
         "tests/test_examples.py", "tests/test_edit_page.py", "tests/test_build_drawio.py"}
 for skill in (ART, DRAW):
@@ -111,7 +117,11 @@ def check_content(name):
         body = re.sub(rf"(?<!!)\[JavaGuide\]\({re.escape(AUTHOR_URL)}\)", "JavaGuide", body)
         body = body.replace(f'href="{ONLINE}"', '').replace(f']({ONLINE})', ']()')
         body = re.sub(rf"\]\({re.escape(ONLINE)}#topic-[a-z]+\)", "]()", body)
-    if name == GALLERY:
+    if name in (GALLERY, GALLERY_JS):
+        public_base = f"const publicGallery='{ONLINE}';"
+        require(body.count(public_base) == 1, "Check offline sample share base")
+        body = body.replace(public_base, "")
+    if name in (GALLERY, TEMPLATE):
         link = f'href="{REPO_URL}" target="_blank" rel="noopener noreferrer"'
         require(body.count(link) == 1, "Check gallery repository link")
         body = body.replace(link, "")
@@ -185,11 +195,19 @@ class Links(HTMLParser):
             self.in_catalog = False
 
 
+def has_preview(entry):
+    lines = entry.get("preview")
+    return isinstance(lines, list) and len(lines) == 2 and all(isinstance(s, str) and s.strip() for s in lines)
+
+
 def check_gallery(catalog, rows):
     """Validate the same inline data that drives the offline gallery."""
     require(catalog, "Missing gallery catalog")
     styles = {s["id"]: s for s in catalog["styles"]}
     require(set(styles) == set(IDS) and len(catalog["styles"]) == len(IDS), "Gallery IDs")
+    common = catalog["common"]
+    require(len(common) == len(set(common)) == 6 and set(common) <= set(styles), "Common styles")
+    topic_samples = set()
     index = re.findall(
         r"^\| (\w+) \| \[([^]]+)\]\(styles/([^)]*)\) \| \[([^]]+)\]\(([^)]+)\) \|$",
         read(f"{ART}/references/sample-index.md"), re.M)
@@ -205,8 +223,9 @@ def check_gallery(catalog, rows):
         urls.append(style["rule"])
         require(style["tags"] and set(style["tags"]) <= TAGS
                 and style["looks"] and set(style["looks"]) <= LOOKS, f"Filters: {key}")
-        require(all(style.get(k) for k in ("brief", "limit", "keywords", "density")),
+        require(all(style.get(k) for k in ("brief", "limit", "keywords", "density", "fit")),
                 f"Missing search or comparison data: {key}")
+        require(re.fullmatch(r"#[a-fA-F0-9]{6}", style.get("paper", "#f3f4f1")), f"Paper color: {key}")
         images = style["images"]
         if key in EXAMPLES:
             require(style.get("example") == f"../examples/{key}.txt", f"Check example: {key}")
@@ -222,6 +241,8 @@ def check_gallery(catalog, rows):
             require(re.fullmatch(prefix + r"[0-9]{2}", sid) and sid not in seen,
                     f"Missing, invalid or duplicate sample ID: {sid} ({src})")
             seen.add(sid)
+            require(isinstance(image.get("scenes"), list) and set(image["scenes"]) <= set(style["tags"]),
+                    f"Check sample scenes: {sid}")
             require(samples_by_id.get(sid) == (style["name"], dest, image["title"], src),
                     f"Sample ID does not resolve to the gallery reference: {sid}")
             require(src == f"../assets/samples/{sid}" + (".png" if prefix == "BK" else ".webp"),
@@ -248,14 +269,22 @@ def check_gallery(catalog, rows):
 
     groups = []
     for topic in catalog["topics"]:
+        require(has_preview(topic), f"Missing topic preview: {topic['id']}")
         require(all(topic.get(field, "").strip() for field in ("title", "note", "keywords")),
                 f"Missing topic guidance: {topic['id']}")
         samples = {}
         for key, index in topic["items"]:
             require(key in styles and key not in samples and type(index) is int
                     and 0 <= index < len(styles[key]["images"]), f"Topic item: {key} {index}")
-            samples[key] = Path(styles[key]["images"][index]["src"]).stem
+            sample = styles[key]["images"][index]
+            samples[key] = sample["sampleId"]
+            require(sample.get("fit") and samples[key] not in topic_samples, f"Check topic sample {samples[key]}")
+            topic_samples.add(samples[key])
         groups.append(samples)
+    for style in styles.values():
+        for sample in style["images"]:
+            require(has_preview(sample) if sample["sampleId"] not in topic_samples else "preview" not in sample,
+                    f"Check body preview for {sample['sampleId']}")
     expected = [
         {"engineering": "B01", "flat-cartoon": "F01", "warm-paper-knowledge": "G01",
          "pixel-art": "H01", "isometric": "I01",
@@ -282,7 +311,8 @@ def check_gallery(catalog, rows):
 def check_links(files, rows):
     anchors, refs = {}, []
     for name in sorted(files):
-        if not name.endswith((".md", ".html")):
+        # Template links are relative to the rendered Skill page, checked below.
+        if name == TEMPLATE or not name.endswith((".md", ".html")):
             continue
         body = read(name)
         if name.endswith(".md"):
@@ -367,6 +397,7 @@ def check_skills():
 
 
 def check():
+    offline(check=True)
     files = set(inventory(ROOT))
     expected = CORE | sample_names() | {README_PREVIEW} | PREVIEWS
     require(files == expected, f"Review package file list: {expected ^ files}")

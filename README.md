@@ -206,6 +206,39 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 ## 开发和测试
 
+### 怎么维护配图风格库？
+
+平时只用风格库的同学，和之前一样，双击 Skill 里的 [gallery/index.html](skills/xg-tech-diagrams/gallery/index.html) 就能用。保留整个 Skill 文件夹，页面会直接读取里面的样图和风格说明。
+
+如果想改风格库，改下面这几个源文件就行。
+
+| 想改什么 | 源文件 |
+| --- | --- |
+| 页面结构和帮助文案 | [index.template.html](gallery-src/index.template.html) |
+| 布局、配色和手机端样式 | [gallery.css](gallery-src/gallery.css) |
+| 搜索、对比、收藏和复制调用 | [gallery.js](gallery-src/gallery.js) |
+| 风格、样图、同题分组和选用建议 | [catalog.json](gallery-src/catalog.json) |
+
+改完后，在仓库根目录执行下面的命令。只需要 Python 3.9+ 标准库。
+
+```bash
+# 重新生成 Skill 里的 gallery/index.html
+python3 scripts/build_gallery.py --offline
+
+# 只检查生成页是否与源码一致
+python3 scripts/build_gallery.py --check-offline
+```
+
+提交时记得带上生成的 HTML。想把风格库拷到另一台电脑上，只带一个文件也可以。下面的命令会把现有样图、风格说明和许可一起打包，生成的 HTML 可以单独打开，样图仍遵循[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)。
+
+```bash
+python3 scripts/build_gallery.py --standalone ../xg-tech-diagrams-offline.html
+```
+
+网站的静态目录另用 ImageMagick 7 生成预览图，构建和复核步骤见[回归用例](tests/cases.md)。
+
+### 运行测试
+
 在仓库根目录执行下面的命令，无需额外安装第三方库。
 
 ```bash
@@ -214,7 +247,7 @@ python3 -m unittest discover -s tests
 node tests/invocations.mjs
 ```
 
-第一项检查两个 Skill 的文件、链接、样图、许可和分发范围。第二项检查 draw.io 精简生成器、布局防穿节点、示例技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴复制的调用语句、署名和样图选择。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
+第一项检查两个 Skill 的文件、链接、样图、许可、分发范围和生成页是否同步。第二项检查离线页构建和 draw.io 的图表生成、布局、示例技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴搜索、对比、收藏、复制调用和署名。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
 
 需要离线分发时，可以用 `python3 tests/check.py --pack ../xg-tech-diagrams.zip` 打包整个仓库。只收录通过检查的文件，跳过个人设置，不覆盖已有压缩包。
 
