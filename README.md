@@ -109,7 +109,13 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 ### xg-drawio 生成 drawio 配图
 
-可以先拿上面的缓存流程图试试。
+**电脑上没装 draw.io，也能用这个 Skill 画图。** 比如，想给一篇讲缓存的文章配图，直接把流程说清楚就行。
+
+> 用 $xg-drawio 画一张缓存读取流程图。命中就直接返回，未命中才查数据库、回填缓存，最后返回数据。
+
+默认会得到一份可编辑的 `.drawio` 文件。打开 [draw.io 在线编辑器](https://app.diagrams.net/)，选择「文件 → 从以下位置打开 → 设备」，就能打开这份文件，拖动节点、修改连线。想放到文章里，再点「文件 → 导出为」，选 PNG 或 SVG 就行。
+
+如果你安装了 draw.io 桌面版，还可以让 Agent 改完图顺手导出 PNG。拿上面的缓存流程图试试。
 
 > 用 $xg-drawio 修改这份缓存读取流程图。如果数据库里也没有这条记录，直接返回“未找到”，不回填缓存。保留原图，另存一份 .drawio，再导出 PNG。
 
@@ -127,7 +133,7 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 想自己改改看？下载[这 6 张图的 draw.io 源文件](skills/xg-drawio/examples/order-diagrams.drawio)。第 1 页是拼图，第 2～7 页每页一张图，可以单独修改和导出。
 
-生成 `.drawio` 文件不需要接入绘图模型。自动导出 PNG、SVG 或 PDF 需要本机安装 draw.io 桌面版。项目里还附了[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)，都只用 Python 3.9+ 标准库。
+画图不需要接入绘图模型。项目里附带的[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)都只用 Python 3.9+ 标准库。自动导出时找不到桌面版，Agent 会保留源文件，不会自动安装软件或把图传到网上。
 
 ### 配图风格选择
 

@@ -22,6 +22,8 @@ AUTHOR_URL = urlunsplit(("https", "javaguide.cn", "/", "", ""))
 ONLINE = urlunsplit(("https", "draw.javaguide.cn", "/", "", ""))
 ART = "skills/xg-tech-diagrams"
 DRAW = "skills/xg-drawio"
+DRAW_EDITOR = urlunsplit(("https", "app.diagrams.net", "/", "", ""))
+DRAW_EDITOR_DOCS = {"README.md", f"{DRAW}/references/export-and-files.md"}
 GALLERY = f"{ART}/gallery/index.html"
 README_PREVIEW = f"{ART}/assets/readme/gallery.png"
 LOGOS = {f"{ART}/assets/brand/{name}.svg"
@@ -79,6 +81,10 @@ def read(name):
 
 def check_content(name):
     body = read(name)
+    if name in DRAW_EDITOR_DOCS:
+        link = f"[draw.io 在线编辑器]({DRAW_EDITOR})"
+        require(body.count(link) == 1 and "!" + link not in body, f"Check editor link in {name}")
+        body = body.replace(link, "")
     if name in LOGOS:
         # The SVG namespace identifies the format. Keep external resources disallowed.
         namespace = urlunsplit(("http", "www" + ".w3.org", "/2000/svg", "", ""))
@@ -285,6 +291,8 @@ def check_links(files, rows):
             anchors[name].update("topic-" + t["id"] for t in parser.catalog["topics"])
         refs.extend((name, url) for url in urls)
     for name, url in refs:
+        if name in DRAW_EDITOR_DOCS and url == DRAW_EDITOR:
+            continue
         if name == GALLERY and url == REPO_URL:
             continue
         if name == "README.md" and url in (AUTHOR_URL, ONLINE):

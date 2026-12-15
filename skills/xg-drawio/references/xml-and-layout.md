@@ -35,7 +35,9 @@ python3 scripts/check_drawio.py "修订.drawio"
         </mxCell>
         <mxCell id="e-read" value="读取" edge="1" parent="1" source="n-service" target="n-cache"
                 style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset"/>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
@@ -47,6 +49,12 @@ python3 scripts/check_drawio.py "修订.drawio"
 - 标签默认 `html=0`，用 `&#xa;` 换行。属性里的特殊字符只转义一次，例如 `A &amp; B`、`x &lt; 3`、`List&lt;T&gt;`。比较符和泛型是正常文字，不要把它们当成 HTML 清除。用 XML 库时传原始文本，让序列化器转义。
 - 连接线写入真实的 `source` 与 `target`，端点在同一页。用 `exitX/exitY` 和 `entryX/entryY` 控制出入点，例如右中为 `1,0.5`。给回路留外侧通道，必要时在边的几何对象中加入 `Array as="points"` 和折点。移动节点后复查折点。
 - 时序图用 `shape=umlLifeline`，消息绑定生命线，水平连线用 `edgeStyle=none` 和 `exitPerimeter=0;entryPerimeter=0;`。等高生命线用相同的相对纵坐标，参与者起点或高度不同时先换算成相同的画布纵坐标。ER 图的基数、状态图的动作放在关系上。
+
+## 分支标签怎么放
+
+把条件写进边的 `value`，用 `mxGeometry relative="1"` 让标签跟随连线。先选一段远离拐角和箭头的直线，再用子元素 `mxPoint as="offset"` 把字移到旁边。水平线可像上例向上移一个字号。竖线向外移约半个标签宽度，再留 8～12 个画布单位。
+
+[缓存读取](../examples/cache-read.drawio)的两条边先横后竖。几何对象的 `x="0.32"` 把锚点放到全程约 66% 的位置，正好落在竖段。字号 20，左边“命中”用 `<mxPoint x="-32" as="offset"/>`，右边“未命中”用 `<mxPoint x="42" as="offset"/>`。换布局时按实际折线选锚点，检查两侧留白和画布边界，别照搬比例或另外贴文本框。
 
 ## 如何判断检查结果
 
