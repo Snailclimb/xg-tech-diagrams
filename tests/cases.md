@@ -112,9 +112,11 @@
 
 ## draw.io 本地验收
 
-仅使用 [缓存读取](../skills/xg-drawio/examples/cache-read.drawio) 与 [订单生命周期](../skills/xg-drawio/examples/order-lifecycle.drawio) 的临时副本。输出写到空的临时目录，保留原件。
+仅使用 [缓存读取](../skills/xg-drawio/examples/cache-read.drawio)、[订单生命周期](../skills/xg-drawio/examples/order-lifecycle.drawio)、[事务发件箱事件流](../skills/xg-drawio/examples/outbox-event-flow.drawio) 与 [支付扣款超时与重试](../skills/xg-drawio/examples/payment-retry-flow.drawio) 的临时副本。输出写到空的临时目录，保留原件。
 
-1. 两份示例执行严格检查，分别为 1 页和 2 页。在桌面版拖动节点，检查端点是否跟随。导出缓存 PNG，在正文尺寸查看分支标签、中文和箭头。命中路径不得经过查库或回填。
-2. 按[单页编辑说明](../skills/xg-drawio/references/xml-and-layout.md)将订单第二页的“更新 1 行”改为“成功写入 1 行”。原文件及第一页字节不变，第二页只有指定文字发生语义变化。对压缩格式再做一次。
-3. 按[导出说明](../skills/xg-drawio/references/export-and-files.md)把第二页导成 SVG，核对通知、写入、更新结果和回执的顺序。整份 PDF 应有两页，页序正确。错误页码、输出已存在、工具缺失或 CLI 没有生成文件时应明确失败，保留原文件。
-4. 同名项目根目录与内层 Skill 不要混淆。新图工具单独安装后无需读取插图、历史素材或用户偏好。未安装桌面版也可运行离线测试。
+1. 四份示例执行严格检查，分别为 1 页、2 页、1 页和 1 页。在桌面版拖动节点与分区容器，检查端点与子节点是否跟随。导出缓存与支付重试 PNG，在 320 宽正文尺寸查看分支标签、中文和箭头。命中路径不得经过查库或回填；支付重试仅对超时或断网有限重试、耗尽后挂起对账，明确拒绝不重试，并注明“处理中”需查单而非再次扣款。
+2. 事务发件箱示例导出 PNG 后核对三分区与生产/消费双侧嵌套本地事务框：投递与确认入队双通道无重合、状态回写走外侧通道不穿节点且不与消费端绑定固定先后、消费端去重与扣库存同事务提交后再确认、重复只跳过已成功处理消息、死信出口跨区无穿线。
+3. 使用 `build_drawio.py --stats` 从两份 `.spec.json` 复现生成到临时目录，核对生成结果与示例 `.drawio` 逐字节一致，且输出已有文件时拒绝覆盖。无 Python 时按原生 XML 手写；修改已有旧图走 `edit_page.py`，不重生成整图。
+4. 按[单页编辑说明](../skills/xg-drawio/references/xml-and-layout.md)将订单第二页的“更新 1 行”改为“成功写入 1 行”。原文件及第一页字节不变，第二页只有指定文字发生语义变化。对压缩格式再做一次。
+5. 按[导出说明](../skills/xg-drawio/references/export-and-files.md)把第二页导成 SVG，核对通知、写入、更新结果和回执的顺序。整份 PDF 应有两页，页序正确。错误页码、输出已存在、工具缺失或 CLI 没有生成文件时应明确失败，保留原文件。
+6. 同名项目根目录与内层 Skill 不要混淆。新图工具单独安装后无需读取插图、历史素材或用户偏好。未安装桌面版也可运行离线测试。

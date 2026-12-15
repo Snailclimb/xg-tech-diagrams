@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="payment-retry-flow" name="支付扣款超时与重试">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="640" pageHeight="890" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="扣款请求超时或失败，怎么重试才安全？" style="text;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#142F3C;fontStyle=1;fontSize=30;" vertex="1" parent="1">
+          <mxGeometry x="12" y="12" width="616" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="渠道支持幂等 · 超时或断网最多重试 2 次" style="text;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#435F72;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="12" y="58" width="616" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n-start" value="发起扣款请求" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="114" width="204" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n-call" value="调用渠道扣款&#10;携带同一幂等键" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="204" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n-backoff" value="指数退避等待&#10;准备下次重试" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="396" y="220" width="204" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n-timeout" value="超时或断网？" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFFFFF;strokeColor=#142F3C;fontColor=#142F3C;rhombus;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="38" y="356" width="208" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="n-retry-limit" value="已重试满&#10;2 次？" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFFFFF;strokeColor=#142F3C;fontColor=#142F3C;rhombus;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="398" y="356" width="200" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="n-ok" value="渠道返回&#10;扣款成功？" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFFFFF;strokeColor=#142F3C;fontColor=#142F3C;rhombus;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="38" y="544" width="208" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="n-reconcile" value="挂起待查单对账&#10;不直接判失败" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#F2F5F8;strokeColor=#8095A4;fontColor=#435F72;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="396" y="562" width="204" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="n-paid" value="更新订单为已支付" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="726" width="204" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n-failed" value="标记扣款失败&#10;不再重试" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FDECEC;strokeColor=#C0392B;fontColor=#8E241C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="396" y="722" width="204" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="n-scope-note" value="本例只画成功、明确拒绝、超时或断网；&#10;若渠道返回“处理中”，需查单对账而非再次扣款" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=0;fillColor=#F8FAFC;strokeColor=#94A3B8;fontColor=#435F72;rounded=1;arcSize=12;dashed=1;dashPattern=6 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="818" width="560" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e-start-call" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="n-start" target="n-call" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-call-wait" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="n-call" target="n-timeout" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-is-timeout" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#A8430D;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#A8430D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-timeout" target="n-retry-limit" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-23" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-can-retry" value="未满" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#A8430D;strokeWidth=2.2;fontSize=18;fontStyle=1;fontColor=#A8430D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="n-retry-limit" target="n-backoff" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" x="30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-retry-back" value="同键重试" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#A8430D;strokeWidth=2.2;fontSize=18;fontStyle=1;fontColor=#A8430D;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="n-backoff" target="n-call" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-23" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-retry-exhausted" value="已满" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="n-retry-limit" target="n-reconcile" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" x="30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-got-response" value="否，终态响应" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="n-timeout" target="n-ok" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" x="67" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-paid" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="n-ok" target="n-paid" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" x="21" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-rejected" value="明确拒绝" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#C0392B;strokeWidth=2.2;fontSize=18;fontStyle=1;fontColor=#C0392B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-ok" target="n-failed" parent="1">
+          <mxGeometry relative="1" x="0.05" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="600" />
+              <mxPoint x="320" y="758" />
+            </Array>
+            <mxPoint as="offset" x="49" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

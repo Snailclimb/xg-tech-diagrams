@@ -18,6 +18,8 @@ from test_examples import check_sources
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "xg-tech-diagrams"
 REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
+LATEST_RELEASE = REPO_URL + "/releases/latest"
+RELEASE_BADGE = urlunsplit(("https", "img.shields.io", f"/github/v/release/Snailclimb/{REPO}", "", ""))
 AUTHOR_URL = urlunsplit(("https", "javaguide.cn", "/", "", ""))
 ONLINE = urlunsplit(("https", "draw.javaguide.cn", "/", "", ""))
 ART = "skills/xg-tech-diagrams"
@@ -28,17 +30,18 @@ GALLERY = f"{ART}/gallery/index.html"
 README_PREVIEW = f"{ART}/assets/readme/gallery.png"
 LOGOS = {f"{ART}/assets/brand/{name}.svg"
          for name in ("logo", "logo-horizontal", "logo-horizontal-dark")}
-DIAGRAMS = ("cache-read", "order-lifecycle", "order-diagrams")
+DIAGRAMS = ("cache-read", "order-lifecycle", "order-diagrams", "outbox-event-flow", "payment-retry-flow")
 PREVIEWS = {f"docs/{name}.png" for name in DIAGRAMS}
+SPEC_DIAGRAMS = ("outbox-event-flow", "payment-retry-flow")
 IDS = """whiteboard engineering editorial duotone-swimlane highlighter-notes flat-cartoon
 warm-paper-knowledge pixel-art isometric editorial-collage cream-pixel-comic
 technical-cutaway paper-cut-theater data-tickets metro-wayfinding chalkboard
 engineering-sketch illustrated-encyclopedia bookshelf-handdrawn""".split()
 EXAMPLES = frozenset(("engineering", "flat-cartoon", "isometric", "editorial-collage",
                       "chalkboard", "engineering-sketch"))
-CORE = {"scripts/build_gallery.py", "README.md", ".gitignore", "LICENSE", "tests/sample_files.py", "tests/check.py",
+CORE = {"scripts/build_gallery.py", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE", "tests/sample_files.py", "tests/check.py",
         "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
-        "tests/test_examples.py", "tests/test_edit_page.py"}
+        "tests/test_examples.py", "tests/test_edit_page.py", "tests/test_build_drawio.py"}
 for skill in (ART, DRAW):
     CORE.update(f"{skill}/{file}" for file in ("LICENSE", "SKILL.md", "agents/openai.yaml"))
 CORE.update(f"{ART}/{file}" for file in (
@@ -48,10 +51,11 @@ CORE.update(f"{ART}/{file}" for file in (
 CORE.update(f"{ART}/references/styles/{style}.md" for style in IDS)
 CORE.update(f"{ART}/examples/{style}.txt" for style in EXAMPLES)
 CORE.update(f"{DRAW}/{file}" for file in (
-    "references/export-and-files.md", "references/style-spec.md", "references/use-cases.md",
-    "references/xml-and-layout.md", "scripts/check_drawio.py", "scripts/export_drawio.py",
-    "scripts/edit_page.py"))
+    "references/export-and-files.md", "references/spec-and-routing.md", "references/style-spec.md",
+    "references/use-cases.md", "references/xml-and-layout.md", "scripts/build_drawio.py",
+    "scripts/check_drawio.py", "scripts/export_drawio.py", "scripts/edit_page.py"))
 CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
+CORE.update(f"{DRAW}/examples/{name}.spec.json" for name in SPEC_DIAGRAMS)
 CORE.update(LOGOS)
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
@@ -96,6 +100,11 @@ def check_content(name):
             for key, value in node.attrib.items()) for node in svg.iter()), f"Check SVG content: {name}")
         body = body.replace(f'xmlns="{namespace}"', "", 1)
     if name == "README.md":
+        badge = f'<a href="{LATEST_RELEASE}"><img src="{RELEASE_BADGE}" alt="GitHub 最新正式版"></a>'
+        download = f"[下载最新正式版]({LATEST_RELEASE})"
+        require(body.count(badge) == 1, "Check latest release badge")
+        require(body.count(download) == 1 and "!" + download not in body, "Check latest release link")
+        body = body.replace(badge, "").replace(download, "")
         # Match whole URLs before normalization, including a bare URL at end of line.
         body, count = re.subn(rf"(?<!\S){re.escape(REPO_URL)}(?!\S)", "", body)
         require(count == 1, "Check installation URL")
@@ -295,7 +304,7 @@ def check_links(files, rows):
             continue
         if name == GALLERY and url == REPO_URL:
             continue
-        if name == "README.md" and url in (AUTHOR_URL, ONLINE):
+        if name == "README.md" and url in (AUTHOR_URL, ONLINE, LATEST_RELEASE, RELEASE_BADGE):
             continue
         if name == "README.md" and url.startswith(ONLINE + "#"):
             require(urlsplit(url).fragment in anchors[GALLERY], f"Unknown online anchor: {url}")
@@ -366,6 +375,10 @@ def check():
         check_sample(ROOT / name, drawio_preview=True)
     for name in CORE:
         check_content(name)
+    latest = re.search(r"^## (v\d+\.\d+\.\d+ · \d{4}-\d{2}-\d{2})$", read("CHANGELOG.md"), re.M)
+    readme = read("README.md")
+    require(latest and f"### {latest[1]}" in readme.splitlines()
+            and "](CHANGELOG.md)" in readme, "Check latest version and changelog link")
     defaults = read(f"{ART}/references/defaults.md")
     require("默认使用 `engineering`" in defaults and "不开启署名" in defaults,
             "Review packaged defaults")

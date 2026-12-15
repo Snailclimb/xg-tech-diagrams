@@ -1,0 +1,32 @@
+{
+  "id": "payment-retry-flow",
+  "name": "支付扣款超时与重试",
+  "preset": "compact",
+  "title": "扣款请求超时或失败，怎么重试才安全？",
+  "subtitle": "渠道支持幂等 · 超时或断网最多重试 2 次",
+  "width": 640,
+  "height": 890,
+  "nodes": [
+    {"id": "n-start", "label": "发起扣款请求", "role": "terminal", "cx": 142, "y": 114, "w": 204, "h": 56},
+    {"id": "n-call", "label": "调用渠道扣款\n携带同一幂等键", "cx": 142, "y": 220, "w": 204, "h": 68},
+    {"id": "n-backoff", "label": "指数退避等待\n准备下次重试", "role": "warn", "cx": 498, "y": 220, "w": 204, "h": 68},
+    {"id": "n-timeout", "label": "超时或断网？", "role": "decision", "cx": 142, "y": 356, "w": 208, "h": 112},
+    {"id": "n-retry-limit", "label": "已重试满\n2 次？", "role": "decision", "cx": 498, "y": 356, "w": 200, "h": 112},
+    {"id": "n-ok", "label": "渠道返回\n扣款成功？", "role": "decision", "cx": 142, "y": 544, "w": 208, "h": 112},
+    {"id": "n-reconcile", "label": "挂起待查单对账\n不直接判失败", "role": "muted", "cx": 498, "y": 562, "w": 204, "h": 76},
+    {"id": "n-paid", "label": "更新订单为已支付", "role": "success", "cx": 142, "y": 726, "w": 204, "h": 64},
+    {"id": "n-failed", "label": "标记扣款失败\n不再重试", "role": "danger", "cx": 498, "y": 722, "w": 204, "h": 72},
+    {"id": "n-scope-note", "label": "本例只画成功、明确拒绝、超时或断网；\n若渠道返回“处理中”，需查单对账而非再次扣款", "role": "note", "cx": 320, "y": 818, "w": 560, "h": 56, "font_size": 16}
+  ],
+  "edges": [
+    {"id": "e-start-call", "from": "n-start", "to": "n-call"},
+    {"id": "e-call-wait", "from": "n-call", "to": "n-timeout"},
+    {"id": "e-is-timeout", "from": "n-timeout", "to": "n-retry-limit", "label": "是", "kind": "branch", "tone": "warn"},
+    {"id": "e-can-retry", "from": "n-retry-limit", "to": "n-backoff", "label": "未满", "kind": "loop", "label_side": "right"},
+    {"id": "e-retry-back", "from": "n-backoff", "to": "n-call", "label": "同键重试", "kind": "loop"},
+    {"id": "e-retry-exhausted", "from": "n-retry-limit", "to": "n-reconcile", "label": "已满", "kind": "branch", "label_side": "right"},
+    {"id": "e-got-response", "from": "n-timeout", "to": "n-ok", "label": "否，终态响应", "label_side": "right"},
+    {"id": "e-paid", "from": "n-ok", "to": "n-paid", "label": "是", "kind": "branch", "tone": "success", "label_side": "right"},
+    {"id": "e-rejected", "from": "n-ok", "to": "n-failed", "label": "明确拒绝", "kind": "fail", "from_port": "right:0.5", "to_port": "left:0.5", "route": "via_x", "via_x": 320, "label_seg": 1, "label_pos": 0.05, "label_side": "right"}
+  ]
+}

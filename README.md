@@ -3,6 +3,8 @@
     <source media="(prefers-color-scheme: dark)" srcset="skills/xg-tech-diagrams/assets/brand/logo-horizontal-dark.svg">
     <img src="skills/xg-tech-diagrams/assets/brand/logo-horizontal.svg" width="460" alt="xg-tech-diagrams">
   </picture>
+  <br>
+  <a href="https://github.com/Snailclimb/xg-tech-diagrams/releases/latest"><img src="https://img.shields.io/github/v/release/Snailclimb/xg-tech-diagrams" alt="GitHub 最新正式版"></a>
 </p>
 
 # 技术文章配图
@@ -32,6 +34,16 @@
     <td>想给查库加个异常分支？下载 <a href="skills/xg-drawio/examples/cache-read.drawio">.drawio 源文件</a>，直接拖动节点、修改连线。</td>
   </tr>
 </table>
+
+## 最近更新
+
+### v1.0.0 · 2026-12-15
+
+- **[配图风格库](https://draw.javaguide.cn/)上线了！** 19 种风格、38 张样图。没想好用哪种画风？可以先看看同一个技术问题用不同风格画出来的效果，选好后直接复制调用语句。
+- 想自己改图的同学，可以试试 `xg-drawio`。**不用接入绘图模型，也不用安装 draw.io，就能生成可编辑的源文件。**
+- 补了两张后端开发中常见的图，分别讲[订单事件怎么可靠投递](docs/outbox-event-flow.png)和[扣款超时后怎么重试](docs/payment-retry-flow.png)。画这类图时，Agent 只需要描述节点、连线和布局，重复的 XML 交给本地脚本生成。
+
+[查看完整更新记录](CHANGELOG.md) · [下载最新正式版](https://github.com/Snailclimb/xg-tech-diagrams/releases/latest)
 
 ## 怎么安装？
 
@@ -133,7 +145,23 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 
 想自己改改看？下载[这 6 张图的 draw.io 源文件](skills/xg-drawio/examples/order-diagrams.drawio)。第 1 页是拼图，第 2～7 页每页一张图，可以单独修改和导出。
 
-画图不需要接入绘图模型。项目里附带的[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)都只用 Python 3.9+ 标准库。自动导出时找不到桌面版，Agent 会保留源文件，不会自动安装软件或把图传到网上。
+写到更复杂的后端设计时，同样用自然语言把边界、异步通道和异常出口讲清楚就行。比如讲**事务发件箱（Outbox）**怎么保证下单事件不丢：
+
+> 用 $xg-drawio 画一张订单事务发件箱架构图，分生产侧、消息通道区和消费侧。生产侧同事务写订单表和发件箱表，中继拉取待发事件投递到主题并在确认入队后回写已发送；消费侧同事务记 event_id 去重并扣减库存、提交后再确认，重复只跳过已处理消息，重试耗尽转死信队列。
+
+<p align="center"><a href="docs/outbox-event-flow.png"><img src="docs/outbox-event-flow.png" width="760" alt="订单事务发件箱架构图，分生产侧、消息通道区和消费侧，包含本地事务、异步投递、确认入队回写、消费事务幂等去重与死信队列"></a></p>
+
+需要调整分区或增减下游服务？直接打开[事务发件箱 .drawio 源文件](skills/xg-drawio/examples/outbox-event-flow.drawio)拖动修改。
+
+如果配图主要在文章正文或手机里阅读，可以让它画成两列竖向流程。比如讲**支付扣款超时与重试**时，把“超时或断网”和“明确终态”分开：
+
+> 用 $xg-drawio 画一张适合手机正文阅读的支付扣款重试流程图。限定渠道支持幂等，只画成功、明确拒绝、超时或断网这几类结果：超时或断网带同一幂等键退避重试最多 2 次，耗尽后挂起待查单对账、不直接判失败；终态响应中成功更新已支付，明确拒绝直接标记失败不再重试，并在图底注明“处理中”需查单对账而非再次扣款。
+
+<p align="center"><a href="docs/payment-retry-flow.png"><img src="docs/payment-retry-flow.png" width="440" alt="支付扣款超时与重试流程图，两列竖向排版，区分超时或断网的有限幂等重试、挂起待对账，以及终态响应中的明确成功和明确拒绝出口，并注明处理中需查单而非再次扣款"></a></p>
+
+这份[支付重试 .drawio 源文件](skills/xg-drawio/examples/payment-retry-flow.drawio)也可以按你的业务重试次数直接改字。
+
+画图不需要接入绘图模型。项目里附带的[生成](skills/xg-drawio/references/spec-and-routing.md)、[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)都只用 Python 3.9+ 标准库。自动导出时找不到桌面版，Agent 会保留源文件，不会自动安装软件或把图传到网上。
 
 ### 配图风格选择
 
@@ -186,7 +214,7 @@ python3 -m unittest discover -s tests
 node tests/invocations.mjs
 ```
 
-第一项检查两个 Skill 的文件、链接、样图、许可和分发范围。第二项检查 draw.io 示例里的技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴复制的调用语句、署名和样图选择。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
+第一项检查两个 Skill 的文件、链接、样图、许可和分发范围。第二项检查 draw.io 精简生成器、布局防穿节点、示例技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴复制的调用语句、署名和样图选择。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
 
 需要离线分发时，可以用 `python3 tests/check.py --pack ../xg-tech-diagrams.zip` 打包整个仓库。只收录通过检查的文件，跳过个人设置，不覆盖已有压缩包。
 

@@ -1,0 +1,45 @@
+{
+  "id": "outbox-event-flow",
+  "name": "事务发件箱事件流",
+  "preset": "wide",
+  "title": "下单成功后，异步事件如何避免丢失？",
+  "subtitle": "假设生产与消费端各自同库事务原子提交；消息至少投递一次，仅跳过已成功处理的 event_id",
+  "width": 1356,
+  "height": 660,
+  "groups": [
+    {"id": "g-producer", "label": "生产侧 · 订单服务区", "tone": "blue", "x": 16, "y": 106, "w": 476, "h": 534},
+    {"id": "g-tx", "label": "本地事务", "parent": "g-producer", "tone": "amber", "dashed": true, "x": 108, "y": 296, "w": 368, "h": 148},
+    {"id": "g-broker", "label": "消息通道区", "x": 588, "y": 106, "w": 228, "h": 534},
+    {"id": "g-consumer", "label": "消费侧 · 履约服务区", "tone": "green", "x": 910, "y": 106, "w": 430, "h": 534},
+    {"id": "g-consumer-tx", "label": "消费事务", "parent": "g-consumer", "tone": "green", "dashed": true, "x": 930, "y": 296, "w": 390, "h": 148}
+  ],
+  "nodes": [
+    {"id": "n-client", "label": "下单请求", "role": "terminal", "group": "g-producer", "x": 122, "y": 156, "w": 130, "h": 56},
+    {"id": "n-order-svc", "label": "订单服务", "group": "g-producer", "x": 322, "y": 156, "w": 142, "h": 56},
+    {"id": "n-outbox-db", "label": "发件箱表\n待发送事件", "role": "warn", "shape": "db", "group": "g-tx", "x": 122, "y": 346, "w": 156, "h": 82},
+    {"id": "n-order-db", "label": "订单表\n写入订单", "role": "success", "shape": "db", "group": "g-tx", "x": 314, "y": 346, "w": 146, "h": 82},
+    {"id": "n-relay", "label": "中继投递任务\n定时拉取待发", "group": "g-producer", "x": 122, "y": 546, "w": 180, "h": 68},
+    {"id": "n-topic", "label": "订单事件主题\norder.created", "role": "warn", "shape": "queue", "group": "g-broker", "x": 606, "y": 156, "w": 192, "h": 76},
+    {"id": "n-dlq", "label": "死信队列 DLQ\n待告警与补偿", "role": "danger", "shape": "queue", "group": "g-broker", "x": 606, "y": 546, "w": 192, "h": 68},
+    {"id": "n-consumer", "label": "履约消费服务\n订阅并查重", "group": "g-consumer", "x": 930, "y": 156, "w": 174, "h": 68},
+    {"id": "n-skip", "label": "跳过重复\n直接确认", "role": "muted", "group": "g-consumer", "x": 1194, "y": 156, "w": 126, "h": 68},
+    {"id": "n-dedup-db", "label": "已处理事件表\nevent_id 唯一", "role": "muted", "shape": "db", "group": "g-consumer-tx", "x": 946, "y": 346, "w": 168, "h": 82},
+    {"id": "n-inventory-db", "label": "库存与履约表\n扣减库存", "role": "success", "shape": "db", "group": "g-consumer-tx", "x": 1146, "y": 346, "w": 156, "h": 82},
+    {"id": "n-ack-done", "label": "事务提交后\n确认消费", "role": "success", "group": "g-consumer", "x": 1134, "y": 546, "w": 180, "h": 68}
+  ],
+  "edges": [
+    {"id": "e-submit", "from": "n-client", "to": "n-order-svc", "label": "提交"},
+    {"id": "e-write-order", "from": "n-order-svc", "to": "n-order-db", "label": "写订单", "tone": "success", "from_port": "bottom:0.46", "to_port": "top:0.5", "label_pos": -0.45, "label_offset": [36, 0]},
+    {"id": "e-write-outbox", "from": "n-order-svc", "to": "n-outbox-db", "label": "写待发事件", "kind": "branch", "tone": "warn", "from_port": "bottom:0.2", "to_port": "top:0.68", "route": "via_y", "via_y": 258, "label_seg": 1, "label_offset": [0, -16]},
+    {"id": "e-poll", "from": "n-outbox-db", "to": "n-relay", "label": "待发事件", "kind": "async", "from_port": "bottom:0.5", "to_port": "top:0.43", "route": "direct", "label_side": "right"},
+    {"id": "e-publish", "from": "n-relay", "to": "n-topic", "label": "投递事件", "kind": "branch", "tone": "warn", "from_port": "right:0.32", "to_port": "left:0.3", "route": "via_x", "via_x": 524, "label_seg": 0, "label_side": "top"},
+    {"id": "e-ack", "from": "n-topic", "to": "n-relay", "label": "确认入队", "kind": "reply", "from_port": "left:0.72", "to_port": "right:0.72", "route": "via_x", "via_x": 566, "label_seg": 2, "label_side": "bottom"},
+    {"id": "e-mark-sent", "from": "n-relay", "to": "n-outbox-db", "label": "标记\n已发送", "kind": "loop", "tone": "accent", "route": "loop-left", "clearance": 62, "label_seg": 1, "label_offset": [0, 0]},
+    {"id": "e-consume", "from": "n-topic", "to": "n-consumer", "label": "投递", "kind": "async", "from_port": "right:0.355", "to_port": "left:0.397", "route": "direct"},
+    {"id": "e-skip", "from": "n-consumer", "to": "n-skip", "label": "已处理过", "kind": "branch"},
+    {"id": "e-dedup", "from": "n-consumer", "to": "n-dedup-db", "label": "首次写去重", "kind": "branch", "from_port": "bottom:0.7", "to_port": "top:0.65", "route": "direct", "label_pos": -0.45, "label_offset": [-52, 0]},
+    {"id": "e-inventory", "from": "n-consumer", "to": "n-inventory-db", "label": "同事务扣库存", "kind": "branch", "tone": "success", "from_port": "bottom:0.86", "to_port": "top:0.5", "route": "via_y", "via_y": 258, "label_seg": 1, "label_offset": [0, -16]},
+    {"id": "e-ack-done", "from": "n-inventory-db", "to": "n-ack-done", "label": "提交成功", "kind": "branch", "tone": "success", "from_port": "bottom:0.5", "to_port": "top:0.5", "label_side": "right"},
+    {"id": "e-dlq", "from": "n-consumer", "to": "n-dlq", "label": "重试耗尽\n转入死信", "kind": "fail", "from_port": "left:0.82", "to_port": "right:0.5", "route": "via_x", "via_x": 858, "label_seg": 1, "label_offset": [0, 0]}
+  ]
+}

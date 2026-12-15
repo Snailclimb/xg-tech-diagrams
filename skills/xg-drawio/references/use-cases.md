@@ -15,6 +15,24 @@
 
 - [缓存读取](../examples/cache-read.drawio)回答“什么时候查库”。限定数据库有记录、读写成功。命中时用缓存值直接返回。未命中时先查库、再回填、最后返回。原文没说回填时，别把此例的步骤带过去。
 - [订单生命周期](../examples/order-lifecycle.drawio)有两页。第一页只允许待支付订单被取消。第二页把“支付确认”展开成时序图，先收到通知，再更新订单，更新成功后才确认已处理。没有展开重复通知、并发取消和退款。
+- [事务发件箱事件流](../examples/outbox-event-flow.drawio)（由[精简描述](../examples/outbox-event-flow.spec.json)生成）回答“下单成功后异步事件如何不丢”。展示生产侧（含嵌套本地事务框）、消息通道区和消费侧（含嵌套消费事务框）三个分区：生产端同事务写订单表与发件箱表，中继拉取待发事件、投递确认后走外侧回路回写状态；消费端独立异步消费，同事务记录 `event_id` 并扣减库存、提交后才确认消费，重复仅跳过已成功处理的消息，重试耗尽跨区转入死信队列。
+- [支付扣款超时与重试](../examples/payment-retry-flow.drawio)（由[精简描述](../examples/payment-retry-flow.spec.json)生成）回答“扣款请求超时或失败怎么重试才安全”。正文两列竖向易读布局，严格限定在渠道支持幂等、仅含成功、明确拒绝、超时或断网四类结果：超时或断网带同一幂等键最多重试 2 次，耗尽后挂起待查单对账而不直接判失败；否分支限定为终态响应（成功更新已支付、明确拒绝直接标失败且不重试），并在图底注明“处理中”需查单对账而非再次扣款。
+
+### 可复现的输入长度对比
+
+下表为两份新例运行 `build_drawio.py --stats` 的客观文本长度实测（不估算耗时或 token）：
+
+| 示例 | 精简描述输入 | 生成原生 `.drawio` XML | 展开倍数 / 输入缩减 |
+| --- | --- | --- | --- |
+| [outbox-event-flow.spec.json](../examples/outbox-event-flow.spec.json) → [outbox-event-flow.drawio](../examples/outbox-event-flow.drawio) | 4,936 字符 / 45 行 | 16,169 字符 / 159 行 | 3.28x / 缩减 69.5% |
+| [payment-retry-flow.spec.json](../examples/payment-retry-flow.spec.json) → [payment-retry-flow.drawio](../examples/payment-retry-flow.drawio) | 2,391 字符 / 32 行 | 9,609 字符 / 92 行 | 4.02x / 缩减 75.1% |
+
+在 Skill 目录运行即可复现（输出到新文件名，不覆盖示例）：
+
+```bash
+python3 scripts/build_drawio.py examples/outbox-event-flow.spec.json "outbox-copy.drawio" --stats
+python3 scripts/build_drawio.py examples/payment-retry-flow.spec.json "retry-copy.drawio" --stats
+```
 
 ## 一篇文章画多页
 
