@@ -198,6 +198,12 @@ class WebGalleryTests(unittest.TestCase):
                 self.assertIn(source, web)
                 self.assertNotIn(source, offline)
             payload = catalog(web)
+            art = payload["libraries"]["authorArt"]
+            original = (ROOT / "gallery-src/author-moon.webp").read_bytes()
+            self.assertEqual(art, f"images/author-moon-{hashlib.sha256(original).hexdigest()[:16]}.webp")
+            self.assertEqual((site / art).read_bytes(), original)
+            self.assertNotIn("me.javaguide.cn", offline)
+            self.assertNotIn(art, offline)
             for section in ("svg", "drawio"):
                 item = payload["libraries"][section][0]
                 path = site / item["download"]

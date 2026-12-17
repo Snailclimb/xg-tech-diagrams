@@ -337,6 +337,7 @@ console.log('Shared gallery viewer fit, original, widths, pinch and image replac
 // Exercise the website's shared search and routes without spinning up a browser.
 const gallerySource = name => readFileSync(new URL('../gallery-src/' + name, import.meta.url), 'utf8');
 const libraries = {
+  authorArt:'images/author-moon-demo.webp',
   stylePicker,
   svg: svgCards.map(card => ({id:card.id, groups:[card.dataset.group], title:card.querySelector('h2').textContent,
     alt:card.querySelector('img').alt, caption:card.querySelector('p').textContent, search:card.dataset.search})),
@@ -353,6 +354,11 @@ const webDocument = {
   querySelectorAll: selector => selector === '#collections a' ? tabs : []
 };
 field('.topbar').after = field('.topbar').insertAdjacentHTML = field('#rail').insertAdjacentHTML = () => {};
+const authorLinks = [];
+field('#github').insertAdjacentHTML = (where, html) => {
+  assert.equal(where, 'beforebegin');
+  authorLinks.push(html);
+};
 field('#list').classList.remove = () => {};
 field('#catalog').textContent = JSON.stringify({...catalogData, libraries});
 const web = {...context, document:webDocument, location:{hash:'#svg'}, navigator:{clipboard}, setupImageViewer:() => {}};
@@ -370,6 +376,10 @@ function openTab(name) {
   assert.equal(field('#svg-styles').hidden, name !== 'svg');
 }
 assert.ok(pickerMounted);
+assert.equal(authorLinks.length,1);
+assert.ok(authorLinks[0].includes('作者小 G') && authorLinks[0].includes(libraries.authorArt));
+assert.ok(authorLinks[0].includes('target="_blank" rel="noopener noreferrer"'));
+assert.ok(!html.includes('id="author-link"'));
 assert.equal(field('#svg-styles').hidden, false);
 for (const target of svgChoices) {
   events.click({target});

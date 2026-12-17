@@ -179,6 +179,8 @@ def web_libraries(emit):
         raise ValueError(f"Missing draw.io files in drawio.json: {sorted(expected)}")
 
     libraries = {"svg": svg, "drawio": drawio, "stylePicker": style_picker()}
+    # Keep the author card on the gallery origin, including its background.
+    libraries["authorArt"] = hashed_asset(emit, "author-moon", read_file(SOURCE / "author-moon.webp"), ".webp")
     for key, name in (("svgLicense", "ASSETS-LICENSE.md"), ("upstreamLicense", "DIAGRAM-DESIGN-LICENSE.txt")):
         dest = "svg-" + name + ("" if name.endswith(".txt") else ".txt")
         emit(dest, read_file(svg_skill / name))

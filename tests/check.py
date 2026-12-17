@@ -26,6 +26,8 @@ REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
 LATEST_RELEASE = REPO_URL + "/releases/latest"
 RELEASE_BADGE = urlunsplit(("https", "img.shields.io", f"/github/v/release/Snailclimb/{REPO}", "", ""))
 AUTHOR_URL = urlunsplit(("https", "javaguide.cn", "/", "", ""))
+PERSONAL_SITE = urlunsplit(("https", "me.javaguide.cn", "/", "", ""))
+AUTHOR_ART = "gallery-src/author-moon.webp"
 ONLINE = urlunsplit(("https", "draw.javaguide.cn", "/", "", ""))
 ART = "skills/xg-tech-diagrams"
 GOPHER_CREDITS = {
@@ -164,6 +166,10 @@ def check_content(name):
     if name in (GALLERY, TEMPLATE):
         link = f'href="{REPO_URL}" target="_blank" rel="noopener noreferrer"'
         require(body.count(link) == 1, "Check gallery repository link")
+        body = body.replace(link, "")
+    if name == "gallery-src/library.js":
+        link = f'href="{PERSONAL_SITE}" target="_blank" rel="noopener noreferrer"'
+        require(body.count(link) == 1, "Check gallery author link")
         body = body.replace(link, "")
     text = unicodedata.normalize("NFKC", unquote(unescape(body)))
     for pattern in (
@@ -445,13 +451,14 @@ def check():
     offline(check=True)
     require(read(f"{SVG}/gallery/index.html") == svg_gallery(), "Run scripts/build_svg_gallery.py")
     files = set(inventory(ROOT))
-    expected = CORE | sample_names() | {README_PREVIEW} | PREVIEWS
+    expected = CORE | sample_names() | {README_PREVIEW, AUTHOR_ART} | PREVIEWS
     require(files == expected, f"Review package file list: {expected ^ files}")
     inspect_svg(ROOT / SVG / "assets/primitives.svg")
     for name in SVG_DIAGRAMS:
         root, _, _ = inspect_svg(ROOT / name)
         require(root.find('.//*[@data-text-role="key"]') is not None, f"Mark a key reading in {name}")
     check_sample(ROOT / README_PREVIEW, 3262, 1436)
+    check_sample(ROOT / AUTHOR_ART, 1585, 992)
     for name in PREVIEWS:
         check_sample(ROOT / name, drawio_preview=True)
     for name in CORE:

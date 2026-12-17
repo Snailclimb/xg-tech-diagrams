@@ -1,3 +1,30 @@
+function mountAuthorLink(art) {
+ $('#github').insertAdjacentHTML('beforebegin', `
+  <a id="author-link" href="https://me.javaguide.cn/" target="_blank" rel="noopener noreferrer"
+     aria-label="作者小 G，探索我的宇宙（在新标签页打开）">
+    <span class="author-label">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 21h10a8 8 0 0 0 8-8V8a2 2 0 0 0-4 0v5M18 6l-1-3m3 3 2-3"/>
+        <circle cx="9.5" cy="12.5" r="7.5"/>
+        <path d="M2 12.5a5.6 5.6 0 0 0 11.2 0 3.7 3.7 0 0 0-7.4 0 1.9 1.9 0 0 0 3.8 0"/>
+      </svg>
+      <span>作者小 G</span><span aria-hidden="true">↗</span>
+    </span>
+    <span class="author-card" aria-hidden="true" style="--moon:url(${esc(art)})">
+      <strong>你好，我是小 G<b>。</b></strong>
+      <small>JavaGuide 作者 · 独立开发者</small>
+      <span>探索我的宇宙 ↗</span>
+    </span>
+  </a>`);
+ const author = $('#author-link');
+ const reset = () => author.classList.remove('dismissed');
+ author.addEventListener('mouseenter',reset);
+ author.addEventListener('focus',reset);
+ document.addEventListener('keydown',event=>{
+   if (event.key === 'Escape') author.classList.add('dismissed');
+ });
+}
+
 function setupLibraries(data) {
  const kinds = {all:'AI 插图', svg:'SVG 技术图', drawio:'draw.io 图表'};
  const files = ['svg','drawio'];
@@ -34,6 +61,7 @@ function setupLibraries(data) {
    ${Object.keys(kinds).map(k=>`<a href="#${k}" data-kind="${k}">${icon(glyphs[k])}${kinds[k]}<span hidden></span></a>`).join('')}
  </nav>`);
  const tabs = $$('#collections a');
+ mountAuthorLink(data.authorArt);
  query.placeholder = '搜索主题、样图编号或图中文字';
  query.setAttribute('aria-label','搜索三个图集');
  $('.skip').textContent = '跳到配图列表';
