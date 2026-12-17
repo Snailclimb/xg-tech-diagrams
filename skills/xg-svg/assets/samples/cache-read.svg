@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="548" viewBox="0 0 420 548" role="img" lang="zh-CN" aria-labelledby="cache-read-title cache-read-desc">
+  <title id="cache-read-title">两次读商品价格，哪次要查库？</title>
+  <desc id="cache-read-desc">应用连续两次查询商品 42 的价格。第一次缓存未命中，应用查数据库得到 89 元，回填缓存后返回。第二次缓存仍有效，应用直接从缓存取得 89 元并返回，不再查库。</desc>
+  <defs>
+    <marker id="cache-read-request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#335873"/>
+    </marker>
+    <marker id="cache-read-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#58645F"/>
+    </marker>
+  </defs>
+  <rect width="420" height="548" rx="8" fill="#F9F9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#242F2E">
+    <text x="19" y="34" font-size="24" font-weight="650" data-text-role="key">两次读商品价格，哪次要查库？</text>
+    <text x="20" y="60" fill="#596560">连续查询商品 42 的价格，第二次缓存仍有效。</text>
+
+    <g id="cache-read-actors" text-anchor="middle" font-weight="600">
+      <g stroke="#335873" fill="#E0EBF3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="39" y="79" width="36" height="27" rx="4"/>
+        <path d="M40 87H74M45 83h1m4 0h1M51 92l-4 4 4 4m12-8 4 4-4 4" fill="none"/>
+      </g>
+      <g stroke="#2C705A" fill="#DDEEE6" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M191 98l19-8 19 8-19 9Z"/>
+        <path d="M191 91l19-8 19 8-19 9Z"/>
+        <path d="M191 84l19-8 19 8-19 9Z" fill="#F4FCF6"/>
+      </g>
+      <g stroke="#765B37" fill="#F7E9D0" stroke-width="1.8">
+        <path d="M346 83v17c0 9 34 9 34 0V83Z"/>
+        <path d="M346 92c0 9 34 9 34 0" fill="none"/>
+        <ellipse cx="363" cy="83" rx="17" ry="6" fill="#FFFAF0"/>
+      </g>
+      <text x="57" y="129">应用</text>
+      <text x="210" y="129">缓存</text>
+      <text x="363" y="129">数据库</text>
+    </g>
+
+    <g id="cache-read-miss">
+      <rect x="14" y="142" width="392" height="244" rx="9" fill="#FFFEFA" stroke="#DEDFD6"/>
+      <path d="M57 184V370M210 184V370M363 184V370" stroke="#B5BDB8" stroke-dasharray="4 4" stroke-width="1.5"/>
+      <g font-size="18" data-text-role="key" font-weight="650">
+        <text x="30" y="170" fill="#91531D">第一次 · 未命中</text>
+        <text x="389" y="170" text-anchor="end" fill="#255F4D">回填后返回 89 元</text>
+      </g>
+      <g fill="none" stroke-width="2.1">
+        <path d="M57 209H208" stroke="#335873" marker-end="url(#cache-read-request)"/>
+        <path d="M210 247H59" stroke="#58645F" stroke-dasharray="5 4" marker-end="url(#cache-read-reply)"/>
+        <path d="M57 285H361" stroke="#335873" marker-end="url(#cache-read-request)"/>
+        <path d="M363 323H59" stroke="#58645F" stroke-dasharray="5 4" marker-end="url(#cache-read-reply)"/>
+        <path d="M57 361H208" stroke="#335873" marker-end="url(#cache-read-request)"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="133" y="201">查价格</text>
+        <text x="133" y="239" fill="#91531D">没有记录</text>
+        <text x="285" y="277" font-weight="600" fill="#335873">查数据库</text>
+        <text x="285" y="315">89 元</text>
+        <text x="133" y="353" font-weight="600" fill="#255F4D">回填 89 元</text>
+      </g>
+    </g>
+
+    <g id="cache-read-hit">
+      <rect x="14" y="398" width="392" height="136" rx="9" fill="#EAF3ED" stroke="#CEDFD3"/>
+      <g font-weight="650" font-size="18" data-text-role="key" fill="#255F4D">
+        <text x="30" y="426">第二次 · 命中</text>
+        <text x="389" y="426" text-anchor="end">直接返回 89 元</text>
+      </g>
+      <path d="M57 440V519M210 440V519" stroke="#9BB6A8" stroke-dasharray="4 4" stroke-width="1.5"/>
+      <path d="M57 470H208" stroke="#335873" stroke-width="2.1" marker-end="url(#cache-read-request)"/>
+      <path d="M210 509H59" stroke="#58645F" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#cache-read-reply)"/>
+      <g text-anchor="middle">
+        <text x="133" y="462">查价格</text>
+        <text x="133" y="501" font-weight="600" fill="#255F4D">89 元</text>
+        <circle cx="266" cy="481" r="10" fill="#2B6A54"/>
+        <path d="m261 481 3.5 3.5 6.5-7" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="323" y="488" font-size="19" font-weight="650" fill="#255F4D" data-text-role="key">无需查库</text>
+      </g>
+    </g>
+  </g>
+</svg>

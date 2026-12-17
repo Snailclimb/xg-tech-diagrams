@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG 构图图集 · xg-svg</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1e302b;--green:#116344;--line:#dce3dd;--paper:#f6f8f5;--width:480px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+body>header,main,footer{max-width:1140px;margin:auto;padding:0 24px}
+body>header{padding-top:30px}
+.top,.row,nav,.meta,.tools,.brand,small,.segment,.bar{display:flex;align-items:center;gap:10px}
+.top,.row,.meta,.bar{justify-content:space-between}
+.top,.row,nav,.tools{flex-wrap:wrap}
+.brand{color:#124c3c;font-weight:650;gap:8px}
+.brand span{font-size:14px;font-weight:500;color:#586961;border-left:1px solid #c8d4cc;padding-left:11px;margin-left:3px}
+h1{font-size:clamp(26px,3vw,34px);margin:9px 0 0;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.45;margin:8px 0 17px}
+input,button{font:inherit;color:inherit;border:1px solid transparent;background:none;border-radius:8px}
+button{cursor:pointer;font-size:14px;padding:7px 12px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled){background:#e7efe9}
+:focus-visible{outline:3px solid #43876a;outline-offset:2px}
+.search{width:min(365px,100%);position:relative}
+.search svg{position:absolute;top:13px;left:14px;color:#66776e;pointer-events:none}
+input{padding:9px 10px 9px 42px;width:100%;border-color:#cad7cf;background:white;border-radius:11px}
+input::placeholder{color:#65756e;font-size:15px}
+nav{gap:5px;margin:17px 0 16px}
+.filter{font-size:15px;color:#44564e;border-radius:22px;padding:7px 11px}
+.filter[aria-pressed=true],.filter[aria-pressed=true]:hover{color:white;background:#184d3c;font-weight:600}
+.row{border-top:1px solid var(--line);padding:13px 0;color:#51645e;font-size:14px}
+.segment{gap:2px;background:#e7ece7;padding:3px;border-radius:9px}
+.segment button{padding:3px 12px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:6px}
+.segment [aria-pressed=true],.segment [aria-pressed=true]:hover{background:#fff;color:var(--green);font-weight:650;box-shadow:0 1px 3px #182e2014}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{background:#fff;border:1px solid var(--line);padding:20px 24px;border-radius:15px;min-width:0}
+small,a{color:var(--green);font-weight:550;font-size:14px}
+small span{font:13px/1.5 ui-monospace,monospace;color:#62766c;border-right:1px solid #d5ded8;padding-right:10px}
+a{text-underline-offset:4px}
+.meta a{font-size:13px;text-decoration:none;padding:4px 0}
+.meta a:hover{text-decoration:underline}
+.zoom{border:0;padding:0;cursor:zoom-in;display:block;width:100%;border-radius:6px}
+.zoom:hover:not(:disabled){background:none}
+.zoom img{display:block;width:100%;max-width:var(--width);margin:auto;border-radius:6px}
+.zoom:hover img{outline:2px solid #a2c6b3}
+p{color:#4c5d56;font-size:15px;line-height:1.75;margin:16px 0 0;overflow-wrap:anywhere}
+code{font-size:14px}
+footer{padding-block:25px 50px}
+#empty{text-align:center;padding:72px 12px;background:white;grid-column:1/-1;border-radius:15px}
+#empty button{background:#e5f0ea;color:var(--green);font-weight:600;margin-top:12px}
+
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;border-radius:16px;background:#fff;width:min(960px,95vw);height:92vh;height:92dvh;max-width:none;max-height:none;color:inherit;padding:0}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0f211dd1}
+.bar{padding:11px 17px;border-bottom:1px solid var(--line)}
+.bar button{flex:none}
+#detail{flex:1;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;background:#eef1ec}
+#detail img{flex:none;display:block;margin:auto;user-select:none;-webkit-user-drag:none}
+#detail p{margin:auto;padding:1em}
+.tools[hidden]{display:none}
+.tools{justify-content:center;border-top:1px solid var(--line);padding:10px 6px calc(10px + env(safe-area-inset-bottom));gap:7px}
+.tools button,.bar button{border:1px solid var(--line);font-weight:550;min-height:40px;min-width:40px}
+.tools [aria-pressed=true]{color:var(--green);background:#e5f0ea}
+.tools output{font:14px ui-monospace,monospace;min-width:70px;text-align:center}
+@media(max-width:850px){
+  main{grid-template-columns:minmax(0,1fr);gap:14px}
+  main,body>header,footer{padding-inline:12px}
+  article{padding:14px}body>header{padding-top:18px}
+  .search{width:100%}h2{font-size:18px;margin:6px 0 14px}
+  nav{gap:3px;margin:12px 0}
+  .filter{font-size:14px;padding:6px 9px}
+  .row{padding:10px 0}.segment button{padding:4px 9px}
+  .hint{display:none}
+  dialog{width:100%;height:100vh;height:100dvh;border-radius:0}
+  .bar{padding:10px 12px}
+  .tools{gap:4px}.tools button{padding:6px 9px}
+}
+@media(max-width:370px){.tools button{padding:5px 6px}.tools output{font-size:13px;min-width:54px}.row,.row>div{gap:4px}.row{font-size:13px}}
+/* Collapsed by default. Each figure comes from a group in primitives.svg. */
+#svg-styles{margin:0 0 18px;background:white;border:1px solid #dce5de;border-radius:12px}
+#svg-styles summary{display:flex;align-items:center;gap:14px;padding:11px 16px;cursor:pointer;font-size:15px;font-weight:650;color:var(--green);list-style:none}
+#svg-styles summary::-webkit-details-marker{display:none}
+#svg-styles summary span{font-size:13px;font-weight:400;color:#5b6c62}
+#svg-styles summary::after{content:"";width:7px;height:7px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#svg-styles[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.svg-choices{display:flex;flex-wrap:wrap;gap:12px;padding:0 12px 12px}
+.svg-choices figure{flex:1 1 max(352px,50% - 6px);min-width:0;margin:0;border:1px solid #e1e8e3;border-radius:9px;overflow:hidden}
+.svg-choices svg{display:block;width:100%;height:auto}
+.svg-choices figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;border-top:1px solid #e9ede9;padding:7px 12px;font-size:14px}
+.svg-choices figcaption span{font-size:13px;color:#5b6c62}
+.svg-choices button{margin-left:auto;font-size:13px;min-height:36px;padding:0 12px;background:#eaf4ee;color:var(--green);font-weight:600}
+.svg-choices label{flex-basis:100%;color:#5b6c62}
+.svg-choices textarea{width:100%;font:inherit;display:block;padding:7px 10px;resize:vertical;color:var(--ink);border:1px solid #bdcdc3;border-radius:8px}
+@media(max-width:520px){
+ .svg-choices{padding:0 8px 8px}
+ #svg-styles summary span,.svg-choices figcaption span{display:none}
+ #svg-styles{margin-bottom:12px}
+}
+</style>
+<header>
+  <div class="top">
+    <div>
+      <div class="brand"><svg viewBox="0 0 128 128" width="26" height="26" aria-hidden="true">
+<title>xg-tech-diagrams</title>
+<rect x="9" y="9" width="36" height="36" rx="10" fill="#0C493B" />
+<circle cx="101" cy="101" r="19" fill="#138462" />
+<g transform="translate(64 64) rotate(-45)">
+<path fill="#0C493B" d="M-8-52H8V-21H-8Z" />
+<path fill="#138462" d="M-8 21H8V52H-8Z" />
+<path fill="#FFC33E" d="M-46-14H53Q64-14 64-3V3Q64 14 53 14H-46Z" />
+<path fill="#F59A18" d="M-46 0H64V3Q64 14 53 14H-46Z" />
+<path fill="#0C493B" d="M-52-14L-70-3Q-75 0-70 3L-52 14Z" />
+</g>
+</svg>xg-svg<span>SVG 构图图集</span></div>
+      <h1>按技术关系选构图</h1>
+    </div>
+    <label class="search">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" placeholder="搜索图中文字，如缓存、布隆过滤器" aria-label="搜索图例">
+    </label>
+  </div>
+  <nav aria-label="技术关系"><button class="filter" aria-pressed="true">全部</button>
+<button class="filter" aria-pressed="false">位置与范围</button>
+<button class="filter" aria-pressed="false">编号与归属</button>
+<button class="filter" aria-pressed="false">并发与时序</button>
+<button class="filter" aria-pressed="false">分工与数据来源</button>
+<button class="filter" aria-pressed="false">重复操作与结果</button>
+<button class="filter" aria-pressed="false">金额与统计口径</button>
+<button class="filter" aria-pressed="false">同一案例的连续配图</button>
+<button class="filter" aria-pressed="false">代码与运行结果</button>
+  </nav>
+  <div class="row">
+    <div><span role="status"></span><span class="hint">　·　点击图片放大查看</span></div>
+    <div class="segment" role="group" aria-label="最大预览宽度" title="窄屏自动缩放，点图可放大">
+      <button data-width="480" aria-pressed="true">480 px</button>
+      <button data-width="320" aria-pressed="false">320 px</button>
+    </div>
+  </div>
+  <details id="svg-styles">
+<summary>四种画法<span>书架浅色、极简工程、数据结构图解、时间轴图解</span></summary>
+<div class="svg-choices"><figure>
+<svg viewBox="20 82 620 300" role="img" aria-label="书架浅色示例"><g id="xg-bookshelf" transform="translate(20 82)" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B">
+    <rect width="620" height="300" rx="10" fill="#FAF9F6" />
+    <text x="24" y="38" font-size="20" font-weight="650">书架浅色</text>
+    <text x="596" y="37" text-anchor="end" fill="#535957">同一笔付款通知送达两次，库存扣几次？</text>
+    <path d="M24 56H596" stroke="#D8D9D1" />
+    <g id="xg-order" transform="translate(45 81)">
+      <g stroke="#315570" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="6" y="9" width="54" height="59" rx="5" fill="#EDF1F3" />
+        <rect x="12" y="3" width="54" height="59" rx="4" fill="#FFFEFA" />
+        <path d="M24 17H53M24 26H43" fill="none" />
+      </g>
+      <text x="39" y="51" font-size="20" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#315570" font-weight="600">O7</text>
+    </g>
+    <g id="xg-wallet" transform="translate(159 81)">
+      <g fill="#DDEBE4" stroke="#366857" stroke-width="2" stroke-linejoin="round">
+        <path d="M3 23Q3 18 9 18H61V59H3Z" />
+        <path d="M9 24L52 3L61 24Z" fill="#FFFEFA" />
+        <rect x="3" y="24" width="66" height="39" rx="5" />
+        <path d="M72 35H55A8 8 0 0 0 55 51H72Z" fill="#FFFEFA" />
+      </g>
+      <circle cx="56" cy="43" r="2.5" fill="#366857" />
+      <text x="24" y="50" text-anchor="middle" font-size="20" fill="#275745" font-weight="600">¥</text>
+    </g>
+    <g id="xg-receipt" transform="translate(274 81)">
+      <g stroke="#946321" stroke-width="2" stroke-linejoin="round">
+        <path d="M9 4H63V67L54 61L45 67L36 61L27 67L18 61L9 67Z" fill="#FFF5DD" />
+        <path d="M18 37H54" stroke-dasharray="3 3" />
+        <path d="M28 49L34 54L45 43" fill="none" stroke-linecap="round" />
+      </g>
+      <text x="36" y="28" font-size="20" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#805111" font-weight="600">P3</text>
+    </g>
+    <g id="xg-event" transform="translate(388 81)">
+      <g stroke="#705B87" stroke-width="2" stroke-linejoin="round">
+        <rect x="8" y="6" width="63" height="49" rx="4" fill="#FFFEFA" />
+        <rect x="1" y="14" width="63" height="49" rx="4" fill="#F0EBF4" />
+        <path d="M2 16L32 36L63 16" fill="#E4DAEC" />
+      </g>
+      <text x="33" y="56" font-size="18" font-family="Menlo, Consolas, monospace" font-weight="600" text-anchor="middle" fill="#594570" data-text-role="key">E9</text>
+    </g>
+    <g id="xg-stock" transform="translate(502 81)" stroke="#875630" stroke-width="2" stroke-linejoin="round">
+      <path d="M5 18L36 4L67 18V53L36 68L5 53Z" fill="#F2DFC8" />
+      <path d="M36 32L67 18V53L36 68Z" fill="#E5C8A6" />
+      <path d="M5 18L36 32L67 18L36 4Z" fill="#FFF3E1" />
+      <path d="M19 12L50 26V39L57 36V23L26 9" fill="#FFFEFA" stroke-width="1.5" />
+    </g>
+    <g text-anchor="middle" font-weight="600">
+      <text x="81" y="181">订单</text>
+      <text x="195" y="181">钱包</text>
+      <text x="310" y="181">付款凭据</text>
+      <text x="424" y="181">通知事件</text>
+      <text x="538" y="181">库存</text>
+    </g>
+    <g text-anchor="middle" font-size="15" fill="#535957">
+      <text x="81" y="205">购买 1 件</text>
+      <text x="195" y="205">支付 40 元</text>
+      <text x="310" y="205">付款成功</text>
+      <text x="424" y="205">重投仍用 E9</text>
+      <text x="538" y="205" fill="#23644F" font-weight="650" data-text-role="key">3 件 → 2 件</text>
+    </g>
+    <rect x="24" y="230" width="572" height="48" rx="5" fill="#E1EDE6" />
+    <text x="310" y="260" text-anchor="middle" fill="#225641" font-size="17" font-weight="600" data-text-role="key">库存服务按事件号去重，第二次收到 E9 时跳过扣减。</text>
+  </g>
+
+  </svg>
+<figcaption><strong>书架浅色</strong><span>用物件讲清业务</span>
+<button data-lib="style-copy" data-call="$xg-svg 用书架浅色为这段内容配图。" aria-label="复制书架浅色调用语句">复制调用</button></figcaption>
+</figure><figure>
+<svg viewBox="660 82 620 300" role="img" aria-label="极简工程示例"><g id="xg-engineering" transform="translate(660 82)" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#172D46">
+    <rect width="620" height="300" rx="10" fill="#FFFFFF" />
+    <text x="24" y="38" font-size="20" font-weight="650">极简工程</text>
+    <text x="596" y="37" text-anchor="end" fill="#485D70">画调用关系，先选对象，再选线型</text>
+    <path d="M24 56H596M24 186H596" stroke="#DDE4EC" />
+    <g id="xg-service" transform="translate(74 79)" fill="#EEF4FA" stroke="#245780" stroke-width="2" stroke-linecap="round">
+      <rect width="48" height="19" rx="3" />
+      <rect y="27" width="48" height="19" rx="3" />
+      <path d="M10 10H12M10 37H12M24 10H39M24 37H39" />
+    </g>
+    <g id="xg-cache" transform="translate(215 79)" stroke="#245780" stroke-linejoin="round" stroke-width="2">
+      <rect width="48" height="46" rx="5" fill="#EEF4FA" />
+      <path d="M26 6L11 26H22L20 40L37 18H25Z" fill="#245780" />
+    </g>
+    <g id="xg-database" transform="translate(356 79)" stroke="#245780" stroke-width="2">
+      <path d="M2 8V38A22 8 0 0 0 46 38V8" fill="#EEF4FA" />
+      <ellipse cx="24" cy="8" rx="22" ry="8" fill="#FFFFFF" />
+      <path d="M2 23A22 8 0 0 0 46 23" fill="none" />
+    </g>
+    <g id="xg-queue" transform="translate(488 79)" fill="#F0ECF6" stroke="#65527D" stroke-width="2" stroke-linecap="round">
+      <path d="M1 4H65M1 42H65" />
+      <rect x="4" y="11" width="14" height="24" rx="2" />
+      <rect x="26" y="11" width="14" height="24" rx="2" />
+      <rect x="48" y="11" width="14" height="24" rx="2" />
+    </g>
+    <g text-anchor="middle" font-weight="600">
+      <text x="98" y="157">服务</text>
+      <text x="239" y="157">缓存</text>
+      <text x="380" y="157">数据库</text>
+      <text x="521" y="157">消息队列</text>
+    </g>
+    <g id="xg-request" transform="translate(45 227)" fill="#245780">
+      <path d="M0 0H64" stroke="#245780" stroke-width="2" />
+      <path d="M61 -5L72 0L61 5Z" />
+    </g>
+    <g id="xg-response" transform="translate(159 227)" fill="#526373">
+      <path d="M72 0H8" stroke="#526373" stroke-width="2" stroke-dasharray="6 4" />
+      <path d="M11 -5L0 0L11 5Z" />
+    </g>
+    <g id="xg-retry" transform="translate(274 227)" fill="#925814">
+      <path d="M16 5H56A10 10 0 0 0 56 -15H16A10 10 0 0 0 6 -5" fill="none" stroke="#925814" stroke-width="2" />
+      <path d="M1 -7L6 4L11 -7Z" />
+    </g>
+    <g id="xg-callback" transform="translate(388 227)" fill="#245780">
+      <path d="M72 -14V-5Q72 0 67 0H8" fill="none" stroke="#245780" stroke-width="2" />
+      <path d="M11 -5L0 0L11 5Z" />
+    </g>
+    <g id="xg-async" transform="translate(502 227)" fill="none" stroke="#65527D" stroke-width="2" stroke-linejoin="round">
+      <path d="M0 0H72" stroke-dasharray="4 4" />
+      <path d="M61 -6L72 0L61 6" />
+    </g>
+    <g text-anchor="middle" font-weight="550">
+      <text x="81" y="265">请求</text>
+      <text x="195" y="265">响应</text>
+      <text x="310" y="265" fill="#83511A">重试</text>
+      <text x="424" y="265">回调</text>
+      <text x="538" y="265" fill="#65527D">异步消息</text>
+    </g>
+  </g>
+
+  </svg>
+<figcaption><strong>极简工程</strong><span>区分请求与返回</span>
+<button data-lib="style-copy" data-call="$xg-svg 用极简工程为这段内容配图。" aria-label="复制极简工程调用语句">复制调用</button></figcaption>
+</figure><figure>
+<svg viewBox="20 402 620 300" role="img" aria-label="数据结构图解示例"><g id="xg-structure" transform="translate(20 402)" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B">
+    <rect width="620" height="300" rx="10" fill="#FAFCFD" />
+    <text x="24" y="38" font-size="20" font-weight="650">数据结构图解</text>
+    <text x="596" y="37" text-anchor="end" fill="#535957">数组按下标取值，切片看起止位置</text>
+    <path d="M24 56H596M24 169H596" stroke="#D2DBE1" />
+    <text x="52" y="105" font-weight="550">数组 a</text>
+    <text x="52" y="144" font-weight="550">切片 a[1:3]</text>
+    <g id="xg-array" transform="translate(177 80)">
+      <rect width="256" height="36" rx="3" fill="#EFF4F9" stroke="#66839A" stroke-width="1.5" />
+      <path d="M64 0V36M128 0V36M192 0V36" stroke="#66839A" stroke-width="1.5" />
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="17" font-weight="600" fill="#244865">
+        <text x="32" y="24">3</text><text x="96" y="24">7</text><text x="160" y="24">5</text><text x="224" y="24">9</text>
+        <g data-text-role="aux" font-size="13" font-weight="400" fill="#526577">
+          <text x="32" y="-7">0</text><text x="96" y="-7">1</text><text x="160" y="-7">2</text><text x="224" y="-7">3</text>
+        </g>
+      </g>
+    </g>
+    <g id="xg-slice" transform="translate(241 122)" fill="#225F4A">
+      <path d="M0 0V10H128V0" stroke="#226D55" stroke-width="2" stroke-linejoin="round" fill="none" />
+      <text x="64" y="32" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="600" data-text-role="key">[7, 5]</text>
+    </g>
+    <text x="465" y="105" fill="#526577" font-size="15">下标从 0 起</text>
+    <text x="465" y="144" fill="#225F4A" font-size="15">取下标 1、2</text>
+    <g id="xg-list" transform="translate(45 204)">
+      <g fill="#EFF4F9" stroke="#527694" stroke-width="1.5">
+        <rect width="40" height="32" rx="4" /><rect x="58" width="40" height="32" rx="4" /><rect x="116" width="40" height="32" rx="4" />
+        <path d="M40 16H55M98 16H113" />
+      </g>
+      <path d="M50 12L57 16L50 20ZM108 12L115 16L108 20Z" fill="#527694" />
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="16" fill="#244865">
+        <text x="20" y="22">3</text><text x="78" y="22">7</text><text x="136" y="22">5</text>
+      </g>
+    </g>
+    <g id="xg-stack" transform="translate(261 190)">
+      <path d="M2 0V62H65V0" stroke="#527694" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      <rect x="7" y="2" width="53" height="26" rx="2" fill="#DDEEE6" />
+      <rect x="7" y="31" width="53" height="26" rx="2" fill="#E1EBF2" />
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="16" fill="#244865">
+        <text x="34" y="21" fill="#225F4A">5</text><text x="34" y="50">3</text>
+      </g>
+      <text x="74" y="20" font-size="14" fill="#225F4A">栈顶</text>
+    </g>
+    <g id="xg-heap" transform="translate(458 182)">
+      <path d="M46 14L14 59M46 14L78 59" stroke="#66839A" stroke-width="1.5" />
+      <g fill="#EFF4F9" stroke="#66839A" stroke-width="1.5">
+        <circle cx="46" cy="14" r="14" fill="#DDEEE6" stroke="#51836C" />
+        <circle cx="14" cy="59" r="14" /><circle cx="78" cy="59" r="14" />
+      </g>
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="16" fill="#244865">
+        <text x="46" y="20" fill="#225F4A">7</text><text x="14" y="65">3</text><text x="78" y="65">5</text>
+      </g>
+    </g>
+    <g text-anchor="middle" font-weight="550">
+      <text x="123" y="282">单链表</text>
+      <text x="295" y="282">栈</text>
+      <text x="504" y="282">大顶堆</text>
+    </g>
+  </g>
+
+  </svg>
+<figcaption><strong>数据结构图解</strong><span>看清下标和指针</span>
+<button data-lib="style-copy" data-call="$xg-svg 用数据结构图解为这段内容配图。" aria-label="复制数据结构图解调用语句">复制调用</button></figcaption>
+</figure><figure>
+<svg viewBox="660 402 620 300" role="img" aria-label="时间轴图解示例"><g id="xg-timeline" transform="translate(660 402)" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B">
+    <rect width="620" height="300" rx="10" fill="#FAF9F6" />
+    <text x="24" y="38" font-size="20" font-weight="650">时间轴图解</text>
+    <text x="596" y="37" text-anchor="end" fill="#535957">同一线程上的两个协程，B 等锁时谁在执行？</text>
+    <path d="M24 56H596" stroke="#D8D9D1" />
+    <g id="xg-window" transform="translate(314 94)">
+      <rect width="156" height="151" fill="#F9EACB" />
+      <path d="M0 0V151M156 0V151" stroke="#A46B25" stroke-width="1.5" stroke-dasharray="4 4" />
+      <g text-anchor="middle" font-size="15" font-weight="600" fill="#86551A">
+        <text x="0" y="-9">t1　B 请求锁</text>
+        <text x="156" y="-9">t2　A 释放锁</text>
+      </g>
+    </g>
+    <g id="xg-thread" transform="translate(24 104)" fill="#315570">
+      <path d="M2 17H31" stroke="#315570" stroke-width="2" />
+      <circle cx="5" cy="17" r="4" /><circle cx="16" cy="17" r="4" /><circle cx="27" cy="17" r="4" />
+      <text x="41" y="23" font-size="16" font-weight="550">线程 T</text>
+      <rect x="116" width="105" height="34" rx="3" fill="#E3ECF4" />
+      <rect x="221" width="69" height="34" rx="3" fill="#EDE6F4" />
+      <rect x="290" width="156" height="34" rx="3" fill="#E3ECF4" />
+      <rect x="446" width="110" height="34" rx="3" fill="#EDE6F4" />
+      <g text-anchor="middle" font-size="15" font-weight="550">
+        <text x="168" y="23">运行 A</text>
+        <text x="256" y="23" fill="#624B7D">运行 B</text>
+        <text x="368" y="23" data-text-role="key">继续运行 A</text>
+        <text x="501" y="23" fill="#624B7D">运行 B</text>
+      </g>
+    </g>
+    <g id="xg-lock" transform="translate(24 153)" fill="#315570">
+      <path d="M9 15V11A7 7 0 0 1 23 11V15" fill="none" stroke="#315570" stroke-width="2" />
+      <rect x="5" y="14" width="22" height="16" rx="3" stroke="#315570" stroke-width="2" fill="#E3ECF4" />
+      <path d="M16 20V24" stroke="#315570" stroke-width="3" stroke-linecap="round" />
+      <text x="41" y="23" font-size="16" font-weight="550">互斥锁</text>
+      <rect x="116" width="330" height="34" rx="3" fill="#E3ECF4" />
+      <rect x="446" width="110" height="34" rx="3" fill="#EDE6F4" />
+      <g text-anchor="middle" font-size="15">
+        <text x="281" y="23">A 持有</text>
+        <text x="501" y="23" fill="#624B7D">B 持有</text>
+      </g>
+    </g>
+    <g id="xg-coroutine" transform="translate(24 202)" fill="#624B7D">
+      <path d="M5 24V17A6 6 0 0 1 11 11H23M27 11V18A6 6 0 0 1 21 24H9" fill="none" stroke="#624B7D" stroke-width="2" />
+      <path d="M20 7L27 11L20 15ZM12 20L5 24L12 28Z" />
+      <text x="41" y="23" font-size="16" font-weight="550">协程 B</text>
+      <rect x="116" width="105" height="34" rx="3" fill="#EEEDE9" />
+      <rect x="221" width="69" height="34" rx="3" fill="#EDE6F4" />
+      <rect x="290" width="156" height="34" rx="3" fill="#F6D79B" />
+      <rect x="446" width="110" height="34" rx="3" fill="#DDEEE6" />
+      <g text-anchor="middle" font-size="15">
+        <text x="168" y="23" fill="#535957">未运行</text>
+        <text x="256" y="23">运行</text>
+        <text x="368" y="23" fill="#78480F" font-weight="650" data-text-role="key">挂起等锁</text>
+        <text x="501" y="23" fill="#225F4A" font-weight="600">持锁运行</text>
+      </g>
+    </g>
+    <text x="310" y="277" text-anchor="middle" font-size="16" font-weight="550" fill="#554327">B 等待的是可挂起协程的锁。它让出线程后，A 才能继续运行。</text>
+  </g>
+</svg>
+<figcaption><strong>时间轴图解</strong><span>对齐状态变化的时刻</span>
+<button data-lib="style-copy" data-call="$xg-svg 用时间轴图解为这段内容配图。" aria-label="复制时间轴图解调用语句">复制调用</button></figcaption>
+</figure></div>
+</details>
+</header>
+<main>
+<article id="uploaded-parts-gap" data-group="位置与范围" data-search="断网重连后，哪一片需要补传？ 浏览器用原来的 uploadId 查进度，服务端返回已传清单。 浏览器 上传服务 查询已传片号 返回清单 chunkList 对照清单找缺片 仅展示第 36 至 40 片 36 37 38 缺 39 40 … 第 37 片已落盘 即使没收到确认也跳过 39 只补这一片 全部分片收齐后按片号合并，整文件校验通过才发布。">
+<div class="meta">
+<small><span>01</span>位置与范围</small>
+<a href="../assets/samples/uploaded-parts-gap.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 断网后只补哪一片">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>断网后只补哪一片</h2>
+<button class="zoom" aria-label="放大预览 · 断网后只补哪一片"><img src="../assets/samples/uploaded-parts-gap.svg" alt="以同一上传会话的第 36 至 40 片为例。浏览器查询上传进度，响应里的 chunkList 列出已传片号。第 37 片已持久化，确认消息丢失也不用重传。第 39 片未登记，补传后按编号归位。全部分片收齐再按片号合并，校验整文件后发布。"></button>
+<p>保留第 36 到 40 片的相对位置。第 37 片确认丢失，但服务端已登记。第 39 片留出缺口，补传箭头正好插回原位。画断点续传时，先让读者找到服务端已保存的范围。</p>
+</article>
+<article id="horizontal-and-vertical-sharding" data-group="位置与范围" data-search="同一张用户表，按行拆还是按列拆？ ID 999999 1000000 姓名 林宁 周宇 昵称 阿宁 小宇 水平拆分 不同用户分到不同表 ID &lt; 1000000 ID ≥ 1000000 垂直拆分 按字段拆，两张表都留 ID 基础信息 扩展信息">
+<div class="meta">
+<small><span>02</span>位置与范围</small>
+<a href="../assets/samples/horizontal-and-vertical-sharding.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 一张表按行拆还是按列拆">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>一张表按行拆还是按列拆</h2>
+<button class="zoom" aria-label="放大预览 · 一张表按行拆还是按列拆"><img src="../assets/samples/horizontal-and-vertical-sharding.svg" alt="以 999999 和 1000000 两位用户为例。水平拆分时，按 ID 范围把整行分到不同表，两张表的字段相同。垂直拆分时，把姓名和昵称放进不同表，两边都保留用户 ID，仍能查出每位用户的完整信息。"></button>
+<p>两条裁切线共用一张原表。沿横线看，两个用户分到不同表。沿竖线看，姓名和昵称分开存，两边都留下 ID。这里保留表格能让读者直接核对拆分前后的数据。</p>
+</article>
+<article id="bloom-filter-false-positive" data-group="位置与范围" data-search="为什么没写入的 X 也会命中？ 文件 A 的布隆过滤器 只标出本次读取的三位 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 查询文件 B 的地址 X 三个 1 都是旧地址留下的。 全为 1 可能存在，还要核对完整地址。 若有 0 一定不存在，可以排除。">
+<div class="meta">
+<small><span>03</span>位置与范围</small>
+<a href="../assets/samples/bloom-filter-false-positive.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 没写入的 X 为什么也会命中">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>没写入的 X 为什么也会命中</h2>
+<button class="zoom" aria-label="放大预览 · 没写入的 X 为什么也会命中"><img src="../assets/samples/bloom-filter-false-positive.svg" alt="文件 A 没有地址 X。来自 B 的 X 在第 2、9、12 位读到此前留下的三个 1，所以只能判为可能存在。其他位未展示读数。"></button>
+<p>只标 X 访问的第 2、9、12 位。三个 1 只能说明可能存在。其余位置不显示读数，防止读者误当成 0。</p>
+</article>
+<article id="rpc-architecture-detail" data-group="编号与归属" data-search="一次 Netty 调用，响应交给哪个 Future？ 客户端代理 封装方法和参数 服务端 解码请求 编码后直发选中的实例 7be2 hello(hello) 发送前登记 requestId Future 93af 等待中 查找服务实现 反射调用 hello 返回值 编码响应 解码，按编号查找 取出 7be2 的记录，完成对应的 Future 7be2 是请求正文中业务 requestId 的简写。">
+<div class="meta">
+<small><span>04</span>编号与归属</small>
+<a href="../assets/samples/rpc-architecture-detail.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 响应交给哪个 Future">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>响应交给哪个 Future</h2>
+<button class="zoom" aria-label="放大预览 · 响应交给哪个 Future"><img src="../assets/samples/rpc-architecture-detail.svg" alt="客户端代理把 hello(hello) 封装成请求。Netty 客户端选好实例，发送前按业务 requestId 登记 Future。服务端解码并反射执行方法，把同一编号带回。客户端解码后按 7be2 取走等待记录，完成对应的 Future。93af 仍在等待。图中业务编号为 UUID 的简写。"></button>
+<p>请求、等待记录和响应都带着 <code>7be2</code>。把另一个编号 <code>93af</code> 留在旁边，读者就能看出为什么响应返回后只有一个 Future 完成。画异步匹配时，保留一个容易混淆的候选项。</p>
+</article>
+<article id="late-stock-release" data-group="编号与归属" data-search="同一笔订单，两次预占 恢复发货时换了预占号，旧的释放消息仍带着 R1。 ORD_1 关单时已释放 R1 恢复时重新预占 R2 按预占号查 旧消息重投 继续留货 R1 已释放，直接跳过。小 G 的货仍由 R2 预占。">
+<div class="meta">
+<small><span>05</span>编号与归属</small>
+<a href="../assets/samples/late-stock-release.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 旧消息能释放新库存吗">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>旧消息能释放新库存吗</h2>
+<button class="zoom" aria-label="放大预览 · 旧消息能释放新库存吗"><img src="../assets/samples/late-stock-release.svg" alt="订单 ORD_1 关单时已释放 R1，恢复发货时重新预占得到 R2，旧消息重投时只核对 R1 并跳过重复释放，R2 仍保留给小 G。"></button>
+<p>从同一订单分出两张预占凭据。旧信封上的 <code>R1</code> 指回已释放的旧凭据，新凭据 <code>R2</code> 仍连着包裹。画多次尝试时，把业务编号和每次操作的编号放在各自的对象上。</p>
+</article>
+<article id="attempt-ownership-check" data-group="编号与归属" data-search="A 先收到回复，为什么保存的是 B 的评分？ A 领取 a1 超时重置 A 先收到回复 待领取 B 接手 b1 B 后收到回复 简历 5 库中执行编号 b1 PROCESSING A 的执行编号 a1 心跳更新 0 行 停止写回 B 的执行编号 心跳更新成功 B 锁行复核，状态和编号仍匹配 保存 B 的报告">
+<div class="meta">
+<small><span>06</span>编号与归属</small>
+<a href="../assets/samples/attempt-ownership-check.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 迟到的评分能写回吗">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>迟到的评分能写回吗</h2>
+<button class="zoom" aria-label="放大预览 · 迟到的评分能写回吗"><img src="../assets/samples/attempt-ownership-check.svg" alt="简历 5 超时后，调度器清空执行编号 a1。B 重新领取，写入 b1。A 先拿到模型回复，用 a1 更新心跳时，库里已经是 b1，更新 0 行。B 后收到回复，用 b1 成功续心跳。B 在短事务中锁住简历行，复核状态仍为 PROCESSING 且编号仍为 b1，才保存报告。"></button>
+<p>把简历行的当前编号 b1 放在两次尝试之间，A 的 a1 已过时。先看影响行数，再核对 B 保存前复查了什么。</p>
+</article>
+<article id="merge-idempotency" data-group="并发与时序" data-search="同一份文件，两次 complete 谁来合并？ 分片已收齐。A 和 B 用同一个 uploadId 更新同一条会话。 请求 A 请求 B uploading merging 更新 1 行，A 合并 先生成私有对象 再校验整文件 校验通过，登记文件 标记 completed，开放读取 更新 0 行，B 查状态 请客户端稍后再查 completed 返回已有文件地址">
+<div class="meta">
+<small><span>07</span>并发与时序</small>
+<a href="../assets/samples/merge-idempotency.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 两次请求谁能合并文件">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>两次请求谁能合并文件</h2>
+<button class="zoom" aria-label="放大预览 · 两次请求谁能合并文件"><img src="../assets/samples/merge-idempotency.svg" alt="分片已经收齐，两个 complete 请求带的是同一个 uploadId。A 把 uploading 改为 merging，更新 1 行，独自合并为私有对象。整文件校验通过后，登记业务文件并把会话改为 completed，文件才可读。B 更新 0 行，回查会话。若仍在合并则稍后再查，若已完成则返回原文件地址。"></button>
+<p>两个请求从两侧指向同一条上传会话记录。把更新 1 行和 0 行写在各自路径上，再画出合并和回查两种动作。图中央那一次状态变更解释了两边为什么走向不同结果。</p>
+</article>
+<article id="order-lock-callback" data-group="并发与时序" data-search="拿到订单锁，为什么还要向微信查单？ 30:00 关单任务拿到锁时，成功回调还要等 2 秒。 29:59 30:00 30:02 微信支付 已扣款 SUCCESS 商户订单 持锁读到 WAIT_PAY 成功回调 商户收到 先保留库存，向微信查单确认是否已付款。">
+<div class="meta">
+<small><span>08</span>并发与时序</small>
+<a href="../assets/samples/order-lock-callback.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 拿到订单锁还要查什么">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>拿到订单锁还要查什么</h2>
+<button class="zoom" aria-label="放大预览 · 拿到订单锁还要查什么"><img src="../assets/samples/order-lock-callback.svg" alt="29:59 微信扣款成功，30:00 商户拿到订单锁仍读到 WAIT_PAY，30:02 才收到成功回调，关单任务应保留库存并向微信查单。"></button>
+<p>把扣款、持锁读取、收到回调放在同一条时间轴上。沿 30:00 往下看，微信已扣款，商户仍读到 <code>WAIT_PAY</code>。画跨系统延迟时，分别标出事件发生和对方得知事件的时刻。</p>
+</article>
+<article id="redis-pub-sub-delivery" data-group="并发与时序" data-search="断线后重新订阅，会补发旧消息吗？ 示例中，A 和 B 原本都订阅了 Redis 的 orders 频道。 发布第一条 发布第二条 PUBLISH A 收到第一条 收到第二条 B 断线 重新订阅 错过第一条 B 只能收到重新订阅后发布的消息。">
+<div class="meta">
+<small><span>09</span>并发与时序</small>
+<a href="../assets/samples/redis-pub-sub-delivery.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 重新订阅能收到哪条消息">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>重新订阅能收到哪条消息</h2>
+<button class="zoom" aria-label="放大预览 · 重新订阅能收到哪条消息"><img src="../assets/samples/redis-pub-sub-delivery.svg" alt="示例中 A 和 B 都订阅了 orders。B 断线时 Redis 发布第一条消息，只有 A 收到。B 重新订阅后两个客户端都收到第二条，第一条不会补发。"></button>
+<p>让两次发布分别对齐 A、B 的接收结果。B 的断线段覆盖第一封信，重订阅在第二封信之前。保留第二次发布，读者才能同时看到恢复接收和旧消息未补发。</p>
+</article>
+<article id="attempt-ownership" data-group="并发与时序" data-search="A 先拿到模型回复，为什么写不进库？ 简历 5 的执行编号 时间 A 领取 a1 超时重置 待领取 B 接手 b1 A 等待模型回复 A 先收到 a1 ≠ b1 心跳更新 0 行 B B 接手时，A 还在等 B 后收到 B 用 b1 更新心跳成功 锁行复核状态仍为 PROCESSING，编号仍为 b1 保存报告">
+<div class="meta">
+<small><span>10</span>并发与时序</small>
+<a href="../assets/samples/attempt-ownership.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 评分请求在哪一段时间重叠">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>评分请求在哪一段时间重叠</h2>
+<button class="zoom" aria-label="放大预览 · 评分请求在哪一段时间重叠"><img src="../assets/samples/attempt-ownership.svg" alt="简历 5 的执行编号先是 a1。超时重置清空了编号，B 领到任务后写入 b1。两次调用曾同时等待模型回复。A 先拿到回复，但用 a1 更新心跳只影响 0 行。B 随后用 b1 更新心跳成功，锁行复核任务仍在分析中且编号仍为 b1 后，保存了报告。"></button>
+<p>对齐接手时间与等待区间。A 还在等模型回复时，B 已经接手，超时重置没有取消原调用。</p>
+</article>
+<article id="cache-read" data-group="分工与数据来源" data-search="两次读商品价格，哪次要查库？ 连续查询商品 42 的价格，第二次缓存仍有效。 应用 缓存 数据库 第一次 · 未命中 回填后返回 89 元 查价格 没有记录 查数据库 89 元 回填 89 元 第二次 · 命中 直接返回 89 元 无需查库">
+<div class="meta">
+<small><span>11</span>分工与数据来源</small>
+<a href="../assets/samples/cache-read.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 缓存读取时，哪次需要查数据库">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>缓存读取时，哪次需要查数据库</h2>
+<button class="zoom" aria-label="放大预览 · 缓存读取时，哪次需要查数据库"><img src="../assets/samples/cache-read.svg" alt="应用连续两次查询商品 42 的价格。第一次缓存未命中，应用查数据库得到 89 元，回填缓存后返回。第二次缓存仍有效，应用直接从缓存取得 89 元并返回，不再查库。"></button>
+<p>应用、缓存和数据库各占一列。第一次缓存未命中，应用查库取回 89 元，回填后再返回。第二次缓存命中，箭头只在前两列之间往返。比较两条路径时，把省掉的那一步留空。</p>
+</article>
+<article id="pipeline-and-agent-decisions" data-group="分工与数据来源" data-search="研究员的下一步，谁来定？ Java 策略安排执行顺序 研究员 技术分析师 舆情分析师 并行 投资经理汇总 研究员的模型选择下一步查什么 读到收盘价 周五 15:00 可以 继续查新闻 核对发布时间 若现有资料已足够，模型也可以直接给出判断。">
+<div class="meta">
+<small><span>12</span>分工与数据来源</small>
+<a href="../assets/samples/pipeline-and-agent-decisions.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 谁决定研究员的下一步">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>谁决定研究员的下一步</h2>
+<button class="zoom" aria-label="放大预览 · 谁决定研究员的下一步"><img src="../assets/samples/pipeline-and-agent-decisions.svg" alt="标准流水线的 Java 策略安排研究员先分析，随后技术分析师和舆情分析师并行，投资经理汇总。研究员内部的模型根据用户问题和工具结果决定下一步。比如拿到周五收盘报价后，可以继续查新闻，也可以在资料足够时完成分析。"></button>
+<p>上半幅画 Java 策略安排的角色顺序，下半幅从研究员引出局部决策。把“下一个角色”和“这个角色接下来查什么”放在两个层次，避免把查新闻读成每次都要执行的步骤。</p>
+</article>
+<article id="voice-subtitle-submit" data-group="分工与数据来源" data-search="点提交的那一刻，临时字幕会漏掉吗？ 前半句已定稿 停顿 2 秒 后半句仍在识别 页面字幕 先算文件哈希， 只改文件名也能识别 点击“提交回答” isFinal=false data.text 后端用提交的整段文字覆盖识别缓冲区。">
+<div class="meta">
+<small><span>13</span>分工与数据来源</small>
+<a href="../assets/samples/voice-subtitle-submit.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 提交时临时字幕会漏掉吗">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>提交时临时字幕会漏掉吗</h2>
+<button class="zoom" aria-label="放大预览 · 提交时临时字幕会漏掉吗"><img src="../assets/samples/voice-subtitle-submit.svg" alt="识别服务已经确认“先算文件哈希”，最新的临时结果是“只改文件名也能识别”。页面把两段合成预览字幕。点击提交回答时，两段一起进入提交帧的 data.text。后端用这份非空文本覆盖识别缓冲区，再把整段回答交给模型。"></button>
+<p>从波形到页面字幕，再到提交帧，已定稿和临时片段始终保持左右顺序。最后两行保留相同原文，读者能逐字核对 <code>data.text</code> 里有没有后半句。</p>
+</article>
+<article id="like-events" data-group="重复操作与结果" data-search="同一个赞送达两次，会多算一人吗？ 人数已经更新，队列却没收到确认，于是重投 E93。 首次送达 E93 同一事件重投 新的取消事件 取消 92 人 93 人 原人数 人数不变 +1 登记 E93 +0 已有记录，跳过 −1 取消事件版本更高">
+<div class="meta">
+<small><span>14</span>重复操作与结果</small>
+<a href="../assets/samples/like-events.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 同一个赞送达两次会多算吗">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>同一个赞送达两次会多算吗</h2>
+<button class="zoom" aria-label="放大预览 · 同一个赞送达两次会多算吗"><img src="../assets/samples/like-events.svg" alt="同一个视频原有 92 人点赞。首次收到 E93，消费者登记事件、更新人数并提交，变为 93 人。队列没有收到确认，重投同一条 E93。消费者已登记过它，确认消息，人数不变。之后收到版本更高的取消事件，才移除这位点赞人，人数回到 92。"></button>
+<p>两封 <code>E93</code> 和一封取消通知分别对准折线上的三个点。折线先升、持平、再下降，第二次投递的效果可以直接从水平线段读出。画重复事件时，给没有变化的结果也留一个位置。</p>
+</article>
+<article id="cart-merge" data-group="重复操作与结果" data-search="登录时重试合并，跑鞋会变成 4 双吗？ 同一款黑色 42 码跑鞋，这次登录的合并标识记作 M1。 1 双 游客车 2 双 账号车 合并 合并记录 标识 M1 3 双 首次合并时，登记 M1 和更新数量在同一笔事务里提交。 响应丢失 用原标识重试 查到 M1 已合并 直接返回 3 双 浏览器收到成功响应后，再清理已合并的游客条目。">
+<div class="meta">
+<small><span>15</span>重复操作与结果</small>
+<a href="../assets/samples/cart-merge.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 购物车合并重试后有几双鞋">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>购物车合并重试后有几双鞋</h2>
+<button class="zoom" aria-label="放大预览 · 购物车合并重试后有几双鞋"><img src="../assets/samples/cart-merge.svg" alt="同一款黑色 42 码跑鞋，游客车 1 双，账号车 2 双。首次登录合并时，服务端在同一事务里记录合并标识 M1 并把数量更新为 3 双。成功响应丢失后，带原标识 M1 重试，直接返回 3 双。浏览器收到成功响应后再清理已合并的游客条目。"></button>
+<p>上半幅用两辆购物车算出 1 双加 2 双，下半幅让重试带回原标识 <code>M1</code>，读者能把它和右上角已提交的合并记录对上。重试路径直接返回原数量。</p>
+</article>
+<article id="payment-outbox" data-group="重复操作与结果" data-search="同一封支付通知，为什么寄了两次？ EVT_1 收款流水 TX_1001 与待发事件 EVT_1 在支付库一起提交。 支付发件箱 消息队列 待发送 ① 首次投递 队列确认丢失 仍是待发送 ② 重发原事件 订单服务按信上的事件号去重 第一封 · 首次登记成功 同一事务内记下事件号、更新订单、建发货任务。 第二封 · 同号已登记 跳过，订单和发货任务都不再改动。">
+<div class="meta">
+<small><span>16</span>重复操作与结果</small>
+<a href="../assets/samples/payment-outbox.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 同一封支付通知为什么寄了两次">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>同一封支付通知为什么寄了两次</h2>
+<button class="zoom" aria-label="放大预览 · 同一封支付通知为什么寄了两次"><img src="../assets/samples/payment-outbox.svg" alt="收款 TX_1001 和待发事件 EVT_1 在支付库同一事务提交。队列收到第一封信，但确认丢失，发件箱仍显示待发送，投递器重发相同的 EVT_1。订单服务按事件号登记，首次在同一事务中更新可支付的订单并创建发货任务。第二封信的事件号已经登记，跳过处理。"></button>
+<p>收款与待发事件一同提交。让首次发送和重投的信封都保留 EVT_1，在确认丢失处断开返回箭头，沿事件号读到订单侧跳过第二次处理。</p>
+</article>
+<article id="promotion-order" data-group="金额与统计口径" data-search="同一双鞋，换个优惠顺序少付 27 元 跑鞋 269 元，打九折和满 250 元减 30 元可以叠加。 九折券 满 250 减 30 269 × 0.9 242.10 &lt; 250 242.10 元 未达到满减门槛 269 ≥ 250 239 × 0.9 215.10 元 少付 27 元 第一步 第二步 应付 判断满减时，看这一步的商品金额。">
+<div class="meta">
+<small><span>17</span>金额与统计口径</small>
+<a href="../assets/samples/promotion-order.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 优惠顺序为什么能差 27 元">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>优惠顺序为什么能差 27 元</h2>
+<button class="zoom" aria-label="放大预览 · 优惠顺序为什么能差 27 元"><img src="../assets/samples/promotion-order.svg" alt="同一双 269 元的鞋，先打九折只剩 242.10 元，达不到满 250 元减 30 元的门槛。先减 30 元得到 239 元，再打九折，应付 215.10 元，少付 27 元。"></button>
+<p>固定原价和两张券，只交换用券顺序。把门槛判断贴在满减券下，读者能找到第一次分歧发生在 242.10 元低于 250 元的那一步。比较计算顺序时，保留改变后续资格的中间值。</p>
+</article>
+<article id="receipt-coverage" data-group="金额与统计口径" data-search="1,000 条明细里，哪 900 条算进分母？ 每个圆点代表厂商已受理的 10 条设备明细。 900 条支持回执 810 条已确认到达 按设备明细去重 90 条暂无回执 仍计入分母 100 条不支持回执 不计入分母 已确认到达比例 810 ÷ 900 = 90%">
+<div class="meta">
+<small><span>18</span>金额与统计口径</small>
+<a href="../assets/samples/receipt-coverage.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 哪些回执计入分母">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>哪些回执计入分母</h2>
+<button class="zoom" aria-label="放大预览 · 哪些回执计入分母"><img src="../assets/samples/receipt-coverage.svg" alt="厂商已受理 1,000 条设备明细。每个圆点代表 10 条。左侧九列共 900 条走支持到达回执的通道，其中 810 条已确认到达，90 条截至统计时仍无回执。右侧一列 100 条走不提供回执的通道，排除在分母之外。已确认到达比例为 810 除以 900，即 90%。"></button>
+<p>每点代表 10 条明细。括号圈住支持回执的九列，其中 90 条暂时没有回执，仍要计入分母。最右一列的 100 条不支持回执，排除后可复算 810 ÷ 900。</p>
+</article>
+<article id="record-snapshot" data-group="同一案例的连续配图" data-search="小 G 领走第八份，钱到账了吗？ 红包 H1 共 10 份，钱包已从发送人账户扣了 100 元。 8 9 10 前 7 份已到账，共 70 元 剩 20 元 第 8 份 领取单 C8 小 G 已领 10 元 待入账 核对转账 转账单 T8 按原单查钱包流水 是否到账待核实">
+<div class="meta">
+<small><span>19</span>同一案例的连续配图</small>
+<a href="../assets/samples/record-snapshot.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 从第八份红包找到两张单据">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>从第八份红包找到两张单据</h2>
+<button class="zoom" aria-label="放大预览 · 从第八份红包找到两张单据"><img src="../assets/samples/record-snapshot.svg" alt="发送人已扣 100 元。红包主单 H1 有 10 份，前七份已到账 70 元。第八份 C8 分给小 G 10 元，转账单 T8 待核实。还剩两份共 20 元。"></button>
+<p>十个红包让读者数清份数。第八份单独引出领取单 <code>C8</code>，再指向用来核实到账的转账单 <code>T8</code>。后两份归在一起，留下 20 元未领。</p>
+</article>
+<article id="transfer-timeout" data-group="同一案例的连续配图" data-search="钱包已经加款，领取单还在等什么？ 同一笔转账 T8，成功响应没能送回红包服务。 领取单 C8 小 G 领到 10 元 待入账 转账单 T8 余额 +10 元 已成功 响应丢失 查 T8 返回原流水 核对收款人、金额和流水号，C8 改为已到账。">
+<div class="meta">
+<small><span>20</span>同一案例的连续配图</small>
+<a href="../assets/samples/transfer-timeout.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 钱包已加款，领取单还在等什么">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>钱包已加款，领取单还在等什么</h2>
+<button class="zoom" aria-label="放大预览 · 钱包已加款，领取单还在等什么"><img src="../assets/samples/transfer-timeout.svg" alt="小 G 的领取单 C8 显示待入账，钱包已按 T8 加了 10 元，成功响应却丢失。红包服务用原转账单 T8 查到成功流水，核对收款人和金额后把 C8 标为已到账。"></button>
+<p>把 <code>C8</code> 和 <code>T8</code> 放大为两张凭据。成功响应在中途丢失，查询箭头仍指向原单 <code>T8</code>，返回的流水用于核实并更新 <code>C8</code>。两张凭据之间只画解释状态差异所需的往返。</p>
+</article>
+<article id="refund-eligibility" data-group="同一案例的连续配图" data-search="100 元红包到期，退 20 元还是 30 元？ 到期时，只有尚未分给群友的钱可以直接退回。 70 元 10 元 20 元 前 7 人已到账 未领 20 元 退给发送人 小 G 已领 10 元 查原转账单，确认是否到账。 查到成功流水 确认小 G 已到账。 结果仍未知 继续查原单，留着这 10 元。 已停止补发 所有尝试都已终止且未付款， 才按约定另建补偿退款单。">
+<div class="meta">
+<small><span>21</span>同一案例的连续配图</small>
+<a href="../assets/samples/refund-eligibility.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 到期时能直接退多少">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>到期时能直接退多少</h2>
+<button class="zoom" aria-label="放大预览 · 到期时能直接退多少"><img src="../assets/samples/refund-eligibility.svg" alt="未领取的 20 元关闭领取后建余款退款单。小 G 的 10 元仍属已领取资金。结果未明只查原单，查到成功则确认到账；只有停止补发且确认所有转账均未付款后，才可按约定另建补偿退款单。"></button>
+<p>把十个红包换成按金额分段的长条。70、10、20 三段合计 100 元。小 G 已领的 10 元单独引出查单条件，只有未领的 20 元直接连到余款退款。</p>
+</article>
+<article id="array-slice-assignment" data-group="代码与运行结果" data-search="为什么改 b[0] 不影响 a，改 c[0] 却会改变 a[0]？ 初始数组 a := [3]int{1, 2, 3} 1 b := a 数组 b 复制了全部元素 a 2 3 b 10 a[0] 仍是 1 b[0] = 10 c := a[:] 切片 c 与 a 共享数据 20 c[0] = 20 b[0] 仍是 10">
+<div class="meta">
+<small><span>22</span>代码与运行结果</small>
+<a href="../assets/samples/array-slice-assignment.svg" target="_blank" rel="noopener" aria-label="打开 SVG · Go 数组和切片，哪次写入会改动原数组">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>Go 数组和切片，哪次写入会改动原数组</h2>
+<button class="zoom" aria-label="放大预览 · Go 数组和切片，哪次写入会改动原数组"><img src="../assets/samples/array-slice-assignment.svg" alt="数组 a 初始为 [1 2 3]。b := a 复制整个数组，给 b[0] 写入 10 后，a 仍是 [1 2 3]，b 是 [10 2 3]。随后 c := a[:] 得到共享 a 的切片，给 c[0] 写入 20 就是修改 a 的第一个元素。此时 a 和 c 都是 [20 2 3]，b 仍是 [10 2 3]。"></button>
+<p>横版对照只写一次初始数组。先改 <code>b[0]</code>，再改 <code>c[0]</code>，左右两栏都按 <code>a</code>、<code>b</code> 的顺序摆放数组。右栏标出 <code>b[0]</code> 仍为 10，读者能看出第二次写入只改了 <code>a</code> 和 <code>c</code> 共享的数据。</p>
+</article>
+<article id="slice-growth" data-group="代码与运行结果" data-search="候选容量同为 832，为什么 []byte 和 []int 的实际容量不同？ 原容量 512，追加第 513 个元素 → 候选容量 832 Go 1.26.4 · darwin/arm64 元素大小 候选容量 × 元素大小 按分配规格取整 实际容量 []byte 1 字节 832 × 1 = 832 B 896 B 896 ÷ 1 896 个 []int 8 字节 832 × 8 = 6656 B 6784 B 6784 ÷ 8 848 个">
+<div class="meta">
+<small><span>23</span>代码与运行结果</small>
+<a href="../assets/samples/slice-growth.svg" target="_blank" rel="noopener" aria-label="打开 SVG · Go 切片扩容，为什么 832 变成了 896 和 848">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>Go 切片扩容，为什么 832 变成了 896 和 848</h2>
+<button class="zoom" aria-label="放大预览 · Go 切片扩容，为什么 832 变成了 896 和 848"><img src="../assets/samples/slice-growth.svg" alt="在 Go 1.26.4 的 darwin/arm64 环境中，容量为 512 的切片放满后追加一个元素，候选容量为 832。每格表示一个字节。832 个 byte 需要 832 字节，向上取整到 896 字节，可容纳 896 个元素。832 个 int 需要 6656 字节，向上取整到 6784 字节，每个 int 占 8 字节，能放 848 个元素。"></button>
+<p>横版换算图把 <code>[]byte</code> 和 <code>[]int</code> 分成两行，从同一个候选容量 832 出发，逐列对齐所需字节数、取整后的字节数和实际容量。表头注明实测的 Go 版本和平台，避免把结果当成固定规则。</p>
+</article>
+<article id="rwmutex-writer" data-group="代码与运行结果" data-search="A 持有读锁，B 已经在等写锁，C 能和 A 一起读吗？ sync.RWMutex 时间 A 释放读锁 B 释放写锁 A 读 持有读锁 B 写 等 A 释放 持有写锁 C 读 等 B 写完并释放 B 已在等写锁，后来的 C 调用 RLock 会阻塞">
+<div class="meta">
+<small><span>24</span>代码与运行结果</small>
+<a href="../assets/samples/rwmutex-writer.svg" target="_blank" rel="noopener" aria-label="打开 SVG · Go 读写锁，为什么 A 读完了 C 还不能读">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>Go 读写锁，为什么 A 读完了 C 还不能读</h2>
+<button class="zoom" aria-label="放大预览 · Go 读写锁，为什么 A 读完了 C 还不能读"><img src="../assets/samples/rwmutex-writer.svg" alt="同一把 sync.RWMutex 上，A 先持有读锁。B 调用 Lock，正在等待 A 释放读锁，此时 C 调用 RLock。A 释放读锁，B 才能拿到写锁。C 从申请读锁起一直等到 B 释放写锁，才能开始读。"></button>
+<p>在横版时间轴上，每个 goroutine 占一行。两条竖虚线分别对齐 A 释放读锁和 B 释放写锁的时刻。C 的等待区间跨过第一条线，直到第二条线才结束，因为 B 比 C 更早开始等写锁。</p>
+</article>
+  <div hidden id="empty"><strong>没找到对应的图例</strong><br><button>清空筛选</button></div>
+</main>
+<footer><a href="../references/sample-index.md">样图索引</a>　<a href="../ASSETS-LICENSE.md">样图说明</a></footer>
+<dialog aria-labelledby="detail-title">
+  <div class="bar"><strong id="detail-title" data-view-title></strong><button autofocus id="close" data-view-close>关闭</button></div>
+  <div id="detail" data-view-stage tabindex="0" aria-label="图片预览"></div>
+  <div class="tools" data-view-tools role="group" aria-label="缩放预览">
+    <button id="fit" data-view-fit>适应</button>
+    <button id="original" data-view-original>原始尺寸</button>
+    <button id="smaller" data-view-smaller aria-label="缩小">−</button>
+    <output data-view-output aria-label="图片宽度"></output>
+    <button id="larger" data-view-larger aria-label="放大">＋</button>
+  </div>
+</dialog>
+<script>
+const one = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)]
+const search = one('input')
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
+const cards = all('article').map(card => ({
+  card,
+  terms: [card.dataset.group, card.id, card.dataset.search, card.querySelector('img').alt,
+          card.querySelector('h2').textContent, card.querySelector('p').textContent].map(normalize)
+}))
+function select(group, button) {
+  for (const item of all(group)) item.setAttribute('aria-pressed', item === button)
+}
+function filter() {
+  const group = one('.filter[aria-pressed=true]').textContent
+  const words = search.value.trim().split(/\s+/).map(normalize).filter(Boolean)
+  let count = 0
+  for (const {card, terms} of cards) {
+    card.hidden = (group !== '全部' && card.dataset.group !== group) ||
+      words.some(word => !terms.some(term => term.includes(word)))
+    if (!card.hidden) count++
+  }
+  one('[role=status]').textContent = count + ' 张图'
+  one('#empty').hidden = count > 0
+  one('.hint').hidden = !count
+}
+search.oninput = filter
+for (const b of all('.filter')) b.onclick = () => { select('.filter', b); filter() }
+one('#empty button').onclick = () => {
+  search.value = ''
+  select('.filter', one('.filter'))
+  filter()
+  search.focus()
+}
+for (const b of all('[data-width]')) b.onclick = () => {
+  select('[data-width]', b)
+  document.documentElement.style.setProperty('--width', b.dataset.width + 'px')
+}
+filter()
+
+for (const button of all('#svg-styles [data-call]')) button.onclick = async () => {
+  const text = button.dataset.call
+  const caption = button.closest('figcaption')
+  caption.querySelector('label')?.remove()
+  try {
+    await navigator.clipboard.writeText(text)
+    button.textContent = '已复制'
+    setTimeout(() => { button.textContent = '复制调用' }, 1800)
+  } catch {
+    const label = document.createElement('label')
+    label.textContent = '请手动复制'
+    const field = document.createElement('textarea')
+    field.readOnly = true
+    field.value = text
+    label.append(field)
+    caption.append(label)
+    field.focus()
+    field.select()
+  }
+}
+
+// Shared by the standalone SVG gallery and the website. Each dialog owns its zoom state.
+function setupImageViewer(modal) {
+  const part = name => modal.querySelector('[data-view-' + name + ']')
+  const stage = part('stage'), tools = part('tools'), output = part('output')
+  const presets = [...tools.querySelectorAll('[data-view-width]')]
+  const widths = presets.map(button => Number(button.dataset.viewWidth))
+  let photo, card, mode, pinch
+
+  function resize(value, x = stage.clientWidth / 2, y = stage.clientHeight / 2) {
+    if (!modal.open || !photo?.naturalWidth) return
+    const original = photo.naturalWidth
+    const byHeight = stage.clientHeight * original / photo.naturalHeight
+    // Keep the enlarged image wider than its card, including in landscape.
+    const fit = Math.floor(Math.min(stage.clientWidth, Math.max(card.getBoundingClientRect().width + 24, byHeight)))
+    const min = Math.min(fit, original, ...widths), max = Math.max(fit, original, ...widths) * 3
+    const target = value === 'fit' ? fit : value === 'original' ? original : value
+    const width = Math.round(Math.max(min, Math.min(max, target)))
+
+    // Anchor the zoom to the pinch midpoint, or to the visible center for buttons.
+    const r = photo.getBoundingClientRect(), area = stage.getBoundingClientRect()
+    const fx = r.width ? (area.left + x - r.left) / r.width : 0
+    const fy = r.height ? (area.top + y - r.top) / r.height : 0
+    mode = typeof value === 'string' ? value : width
+    photo.style.width = width + 'px'
+    stage.scrollLeft = fx * photo.width - x
+    stage.scrollTop = fy * photo.height - y
+    output.textContent = width + ' px'
+    part('smaller').disabled = width <= min
+    part('larger').disabled = width >= max
+    part('fit').setAttribute('aria-pressed', mode === 'fit')
+    part('original').setAttribute('aria-pressed', mode === 'original')
+    presets.forEach((button,i) => button.setAttribute('aria-pressed', mode === widths[i]))
+  }
+
+  part('close').onclick = () => modal.close()
+  part('fit').onclick = () => resize('fit')
+  part('original').onclick = () => resize('original')
+  part('larger').onclick = () => resize(photo.width * 1.35)
+  part('smaller').onclick = () => resize(photo.width / 1.35)
+  presets.forEach((button,i) => button.onclick = () => resize(widths[i]))
+  window.addEventListener('resize', () => resize(mode))
+
+  function distance([a,b]) {
+    return Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY)
+  }
+  stage.addEventListener('touchstart', e => {
+    pinch = photo?.naturalWidth && e.touches.length === 2
+      ? {width:photo.width, distance:distance(e.touches)} : null
+  }, {passive:true})
+  stage.addEventListener('touchmove', e => {
+    if (!pinch?.distance || e.touches.length !== 2) return
+    e.preventDefault()
+    const [a,b] = e.touches, r = stage.getBoundingClientRect()
+    resize(pinch.width * distance(e.touches) / pinch.distance,
+           (a.clientX+b.clientX)/2-r.left, (a.clientY+b.clientY)/2-r.top)
+  }, {passive:false})
+  modal.addEventListener('close', () => {
+    if (modal.open) return
+    card = photo = pinch = null
+    stage.replaceChildren()
+  })
+
+  return (source, title) => {
+    part('title').textContent = title
+    card = source
+    mode = 'fit'
+    pinch = null
+    output.textContent = ''
+    tools.hidden = false
+    // Avoid copying the thumbnail's lazy loading, fixed dimensions or CSS classes.
+    const image = new Image()
+    photo = image
+    image.alt = source.alt
+    image.onload = () => {
+      if (photo !== image || !modal.open) return
+      resize('fit')
+      stage.scrollTo(0, 0)
+    }
+    image.onerror = () => {
+      if (photo !== image || !modal.open) return
+      const error = document.createElement('p')
+      error.textContent = '图片加载失败，请检查样图文件。'
+      stage.replaceChildren(error)
+      tools.hidden = true
+      photo = null
+    }
+    stage.replaceChildren(image)
+    if (!modal.open) modal.showModal()
+    image.src = source.dataset.viewSrc || source.src
+  }
+}
+let openImage
+for (const button of all('.zoom')) button.onclick = () => {
+  if (!openImage) openImage = setupImageViewer(one('dialog'))
+  openImage(button.querySelector('img'), button.closest('article').querySelector('h2').textContent)
+}
+</script>
+</html>

@@ -1,6 +1,6 @@
 # 风格目录
 
-[打开风格图鉴](../gallery/index.html)查看 19 种风格、38 张样图和 3 组同题对比。已知 ID 可直接读对应文件。按中文名、编号或下面的关系选一种。样图的画幅和内容不限制新图。标题、署名和人物按当前设置开关。
+[打开风格图鉴](../gallery/index.html)查看 19 种风格、41 张样图和 3 组同题对比。已知 ID 可直接读对应文件。按中文名、编号或下面的关系选一种。样图的画幅和内容不限制新图。标题、署名和人物按当前设置开关。
 
 | 编号 | 风格 | 适合展示 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 | P | <a id="chalkboard"></a>[黑板粉笔 `chalkboard`](styles/chalkboard.md) | 算法推演、数据结构操作、状态变化 |
 | Q | <a id="engineering-sketch"></a>[工程手稿 `engineering-sketch`](styles/engineering-sketch.md) | 接口构造、部件配合、操作位置 |
 | R | <a id="illustrated-encyclopedia"></a>[图解百科插画 `illustrated-encyclopedia`](styles/illustrated-encyclopedia.md) | 用物件解释状态、归属、时序、分工和执行流程 |
-| 独立 | <a id="bookshelf-handdrawn"></a>[书架手绘 `bookshelf-handdrawn`](styles/bookshelf-handdrawn.md) | 技术插画、项目概览、对象分工、短链路 |
+| 独立 | <a id="bookshelf-handdrawn"></a>[书架手绘 `bookshelf-handdrawn`](styles/bookshelf-handdrawn.md) | 组件协作、机制对比、计数与交接、条件分支、资源等待 |
 
 ## 用同一个问题比较画法
 
@@ -32,7 +32,7 @@
 | [缓存读取](../gallery/index.html#topic-cache)何时查库？ | L01 和 M01 看查询条件。对照 I02 的包裹、R04 的档案卡、H02 的药水和 G02 的便签，找出回填动作。 | 命中直接返回。这里假定未命中后查库有结果，先回填再返回。L 和 M 的左右分支不能读成同时查询。 |
 | [工具编排](../gallery/index.html#topic-tools)中谁控制分支？ | K01 左右对照，R02 上下比较。F02 和 I03 看谁在操纵拨杆，G03 看工具箱，B02 看分支起点。 | K 窄屏小注偏小。应用负责编排不能推出工具在本地执行。R 的分工示例不替换默认信架母版。 |
 
-固定 320 或 512 CSS px 图宽，在「同位切换」中逐张检查关键字与箭头。图宽为模拟值，信息密度为建议。仅搜到相近风格时明确区分题材。例如比较 [R 的 LRU 信架](../gallery/index.html#illustrated-encyclopedia)与 [P 的 FIFO 队列](../gallery/index.html#chalkboard)，只能比较连续状态的画法。[D 的客户端超时](../gallery/index.html#duotone-swimlane)看双方的时间先后，[N 的消息去重](../gallery/index.html#data-tickets)看同一标识下的记录变化。[E 的消息入队](../gallery/index.html#highlighter-notes)用荧光笔和旁注区分「已入队」和「已执行」。
+固定 320 或 512 CSS px 图宽，在「同位切换」中逐张检查关键字与箭头。这两个宽度只用于比较样图，交付时按目标页面的实际图宽验收。信息密度为建议。仅搜到相近风格时明确区分题材。例如比较 [R 的 LRU 信架](../gallery/index.html#illustrated-encyclopedia)与 [P 的 FIFO 队列](../gallery/index.html#chalkboard)，只能比较连续状态的画法。[D 的客户端超时](../gallery/index.html#duotone-swimlane)看双方的时间先后，[N 的消息去重](../gallery/index.html#data-tickets)看同一标识下的记录变化。[E 的消息入队](../gallery/index.html#highlighter-notes)用荧光笔和旁注区分「已入队」和「已执行」。
 
 ## 容易混淆的选项
 

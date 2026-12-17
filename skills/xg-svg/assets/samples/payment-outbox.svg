@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="533" viewBox="0 0 500 533" role="img" lang="zh-CN" aria-labelledby="mail-title mail-desc" id="d-09-root">
+  <title id="mail-title">同一封支付通知，为什么寄了两次？</title>
+  <desc id="mail-desc">收款 TX_1001 和待发事件 EVT_1 在支付库同一事务提交。队列收到第一封信，但确认丢失，发件箱仍显示待发送，投递器重发相同的 EVT_1。订单服务按事件号登记，首次在同一事务中更新可支付的订单并创建发货任务。第二封信的事件号已经登记，跳过处理。</desc>
+  <defs>
+      <style>#d-09-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #d-09-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-09-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-09-root .diagram-container { overflow-x: visible; }
+}</style>
+    <g id="d-09-event-envelope">
+      <rect width="82" height="43" rx="3" fill="#F0EBF4" stroke="#806A92" stroke-width="1.5"/>
+      <path d="m2 2 36 17q3 2 6 0L80 2" fill="#E6DFED" stroke="#806A92" stroke-width="1.4"/>
+      <text x="41" y="36" text-anchor="middle" fill="#55416A" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650" data-text-role="key">EVT_1</text>
+    </g>
+    <marker id="d-09-mail-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#5B6968"/></marker>
+  </defs>
+  <rect width="500" height="533" fill="#FAF9F6"/>
+  <g font-family="system-ui,PingFang SC,Microsoft YaHei,sans-serif" fill="#292E2C">
+    <text x="20" y="34" font-size="23" font-weight="650">同一封支付通知，为什么寄了两次？</text>
+    <text x="20" y="62" font-size="16" fill="#505B55">收款流水 TX_1001 与待发事件 EVT_1 在支付库一起提交。</text>
+    <g id="deliveries">
+      <text x="64" y="102" text-anchor="middle" font-size="18" font-weight="600">支付发件箱</text>
+      <text x="426" y="102" text-anchor="middle" font-size="18" font-weight="600">消息队列</text>
+      <use href="#d-09-event-envelope" x="24" y="117"/>
+      <path d="M15 162h23l7 8h39l7-8h24v31H15Z" fill="#E5EBED" stroke="#85969B" stroke-width="1.5"/>
+      <text x="65" y="187" text-anchor="middle" font-size="14" fill="#415863">待发送</text>
+      <path d="M120 148H365" fill="none" stroke="#5B6968" stroke-width="1.8" marker-end="url(#d-09-mail-arrow)"/>
+      <text x="194" y="137" font-size="16" font-weight="600">① 首次投递</text>
+      <use href="#d-09-event-envelope" x="385" y="122"/>
+      <path d="M423 172v30H279 M167 202H134" fill="none" stroke="#A16137" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="173" y="208" font-size="16" fill="#8B4D27" font-weight="600" data-text-role="key">队列确认丢失</text>
+      <path d="m120 195 12 14m0-14-12 14" fill="none" stroke="#A16137" stroke-width="2.6"/>
+      <path d="M65 196v62q0 8 8 8h292" fill="none" stroke="#5B6968" stroke-width="1.8" marker-end="url(#d-09-mail-arrow)"/>
+      <text x="82" y="244" fill="#505B55" font-size="15" data-text-role="key">仍是待发送</text>
+      <text x="194" y="255" font-size="16" font-weight="600">② 重发原事件</text>
+      <use href="#d-09-event-envelope" x="385" y="242"/>
+    </g>
+    <g id="order-consumer">
+      <path d="M426 287v27" fill="none" stroke="#5B6968" stroke-width="1.8" marker-end="url(#d-09-mail-arrow)"/>
+      <rect x="15" y="320" width="470" height="198" rx="8" fill="#FFFEFB" stroke="#BCC8BF" stroke-width="1.3"/>
+      <text x="32" y="352" font-size="19" font-weight="650">订单服务按信上的事件号去重</text>
+      <use href="#d-09-event-envelope" x="32" y="370"/>
+      <text x="133" y="387" font-size="17" font-weight="600" fill="#335C48">第一封 · 首次登记成功</text>
+      <text x="133" y="412" font-size="15">同一事务内记下事件号、更新订单、建发货任务。</text>
+      <use href="#d-09-event-envelope" x="32" y="446"/>
+      <text x="133" y="463" font-size="17" font-weight="600" data-text-role="key">第二封 · 同号已登记</text>
+      <text x="133" y="488" font-size="15">跳过，订单和发货任务都不再改动。</text>
+    </g>
+  </g>
+</svg>

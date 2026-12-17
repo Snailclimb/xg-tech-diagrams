@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" role="img" lang="zh-CN" aria-labelledby="ring-title ring-desc">
+  <title id="ring-title">下标绕回 0，为什么 C 还排在 B 后面？</title>
+  <desc id="ring-desc">5 格环形队列，编号 0 到 4，预留 1 格容量，预留的不是固定某一格，下标 1 和 2 都是可用的空格。初始 head=3、tail=0，下标 3 和 4 放 A、B。入队 C 时写到 tail 指向的下标 0，随后 tail 变为 1，head 仍为 3。从队首 head 出发沿环读取到 tail 之前为止，依次经过下标 3、4、0，不包含 tail 指向的下标 1，所以从队首到队尾的逻辑顺序是 A、B、C，不含 tail 指向的下标 1。</desc>
+  <defs>
+    <marker id="ring-head-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#335873"/>
+    </marker>
+    <marker id="ring-tail-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#226D55"/>
+    </marker>
+    <marker id="ring-wrap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#83511A"/>
+    </marker>
+  </defs>
+  <rect width="680" height="400" rx="8" fill="#FAFCFD"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#232A2B">
+    <text x="24" y="35" font-size="26" font-weight="650" data-text-role="key">下标绕回 0，为什么 C 还排在 B 后面？</text>
+    <text x="24" y="60" fill="#535957">5 格，预留 1 格（最多存 4 个）。入队 C：写到 tail=0，再 tail=(0+1)%5=1，head 仍为 3。</text>
+
+    <path d="M346 82V345" stroke="#D2DBE1"/>
+
+    <g id="ring-view" data-text-role="body">
+      <text x="30" y="92" font-weight="600">底层 5 格排成环</text>
+      <g stroke="#66839A" stroke-width="1.5">
+        <path d="M215.8 141.9A78 78 0 0 1 244.2 229.1L211.8 218.6A44 44 0 0 0 195.9 169.4Z" fill="#F3F6F9"/>
+        <path d="M244.2 229.1A78 78 0 0 1 170.0 283.0L170.0 249.0A44 44 0 0 0 211.8 218.6Z" fill="#F3F6F9"/>
+        <path d="M170.0 283.0A78 78 0 0 1 95.8 229.1L128.2 218.6A44 44 0 0 0 170.0 249.0Z" fill="#DDE7F0"/>
+        <path d="M95.8 229.1A78 78 0 0 1 124.2 141.9L144.1 169.4A44 44 0 0 0 128.2 218.6Z" fill="#DDE7F0"/>
+        <path d="M124.2 141.9A78 78 0 0 1 215.8 141.9L195.9 169.4A44 44 0 0 0 144.1 169.4Z" fill="#DDEEE6" stroke="#226D55" stroke-width="2"/>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" fill="#244865">
+        <text x="170" y="151">C</text>
+        <text x="134" y="261">A</text>
+        <text x="112" y="193">B</text>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#526577" data-text-role="aux">
+        <text x="170" y="116">0</text>
+        <text x="259" y="181">1</text>
+        <text x="225" y="291">2</text>
+        <text x="115" y="291">3</text>
+        <text x="82" y="181">4</text>
+      </g>
+      <path d="M90.9 166.4A88 88 0 0 1 151.7 119.1" fill="none" stroke="#83511A" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ring-wrap-arrow)"/>
+      <text x="106" y="108" text-anchor="middle" font-size="13" fill="#83511A">绕回</text>
+      <text x="170" y="333" text-anchor="middle" fill="#535957">下标 4 之后回到 0</text>
+    </g>
+
+    <g id="ring-linear">
+      <text x="372" y="92" font-weight="600">展开成一行（入队 C 后）</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#526577" data-text-role="aux">
+        <text x="390" y="150">0</text>
+        <text x="450" y="150">1</text>
+        <text x="510" y="150">2</text>
+        <text x="570" y="150">3</text>
+        <text x="630" y="150">4</text>
+      </g>
+      <g stroke="#66839A" stroke-width="1.5">
+        <rect id="ring-slot-0" x="363" y="158" width="54" height="44" rx="3" fill="#DDEEE6" stroke="#226D55" stroke-width="2" data-node="true"/>
+        <rect id="ring-slot-1" x="423" y="158" width="54" height="44" rx="3" fill="#F3F6F9" data-node="true"/>
+        <rect id="ring-slot-2" x="483" y="158" width="54" height="44" rx="3" fill="#F3F6F9" data-node="true"/>
+        <rect id="ring-slot-3" x="543" y="158" width="54" height="44" rx="3" fill="#DDE7F0" data-node="true"/>
+        <rect id="ring-slot-4" x="603" y="158" width="54" height="44" rx="3" fill="#DDE7F0" data-node="true"/>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" fill="#244865">
+        <text x="390" y="187">C</text>
+        <text x="570" y="187">A</text>
+        <text x="630" y="187">B</text>
+      </g>
+
+      <path d="M450 228V208" fill="none" stroke="#226D55" stroke-width="2" marker-end="url(#ring-tail-arrow)" data-connector="true"/>
+      <path d="M570 228V208" fill="none" stroke="#335873" stroke-width="2" marker-end="url(#ring-head-arrow)" data-connector="true"/>
+      <g text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="26" font-weight="600">
+        <text x="450" y="262" fill="#226D55" data-text-role="key">tail=1</text>
+        <text x="570" y="262" fill="#335873" data-text-role="key">head=3</text>
+      </g>
+      <g text-anchor="middle" font-size="13" fill="#535957" data-text-role="body">
+        <text x="450" y="286">下次写入的位置</text>
+        <text x="570" y="286">队首元素</text>
+      </g>
+
+      <path d="M372 300H657" stroke="#D2DBE1"/>
+
+      <g id="ring-order">
+        <text x="424" y="337" text-anchor="end" font-size="15" fill="#535957">队首</text>
+        <text x="434" y="340" font-size="30" font-weight="650" fill="#225F4A" data-text-role="key">A → B → C</text>
+        <text x="596" y="337" font-size="15" fill="#535957">队尾</text>
+        <text x="514" y="360" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="13" fill="#526577" data-text-role="aux">下标 3 → 4 → 0</text>
+        <text x="514" y="382" text-anchor="middle" font-size="16" font-weight="600" fill="#225F4A" data-text-role="body">不含 tail 指向的 1</text>
+      </g>
+    </g>
+  </g>
+</svg>

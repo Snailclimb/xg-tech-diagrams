@@ -1,4 +1,5 @@
-"""在独立临时目录验证离线图鉴构建，不依赖样图、网站工具或第三方库。"""
+"""验证独立的离线构建与网站图集集成，不依赖 ImageMagick 或其他第三方库。"""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,6 +105,108 @@ class OfflineGalleryTests(unittest.TestCase):
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         self.cli("--offline", ok=False)
         self.assertEqual(self.page.read_text(encoding="utf-8"), html)
+
+
+class WebGalleryTests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.addCleanup(sys.path.pop, 0)
+        import build_gallery
+        self.builder = build_gallery
+
+    def test_web_assets_preserve_original_files_and_search_labels(self):
+        emitted = {}
+        libraries = self.builder.web_libraries(emitted.__setitem__)
+        svg = {item["id"]: item for item in libraries["svg"]}
+        drawio = {item["id"]: item for item in libraries["drawio"]}
+        self.assertEqual((len(svg), len(drawio)), (24, 5))
+        self.assertIn("布隆过滤器", svg["bloom-filter-false-positive"]["search"])
+        self.assertIn("PUBLISH", svg["redis-pub-sub-delivery"]["search"])
+        self.assertIn("event_id", drawio["outbox-event-flow"]["search"])
+        self.assertEqual(drawio["order-lifecycle"]["pages"], ["订单状态", "支付确认时序"])
+        self.assertEqual(len(drawio["order-diagrams"]["pages"]), 7)
+        self.assertIn("ER 图", drawio["order-diagrams"]["groups"])
+        for name, item in svg.items():
+            self.assertEqual(item["src"], item["download"])
+            self.assertEqual(emitted[item["src"]], (ROOT / f"skills/xg-svg/assets/samples/{name}.svg").read_bytes())
+        for name, item in drawio.items():
+            self.assertEqual(emitted[item["src"]], (ROOT / f"docs/{name}.png").read_bytes())
+            self.assertEqual(emitted[item["download"]], (ROOT / f"skills/xg-drawio/examples/{name}.drawio").read_bytes())
+        for item in (*svg.values(), *drawio.values()):
+            self.assertGreater(min(item["width"], item["height"]), 0)
+            for key in ("src", "download"):
+                path = item[key]
+                digest = hashlib.sha256(emitted[path]).hexdigest()[:16]
+                if key == "download" and "pages" in item:
+                    self.assertEqual(path, f"examples/{item['id']}-{digest}.drawio.txt")
+                else:
+                    extension = "png" if "pages" in item else "svg"
+                    self.assertEqual(path, f"images/{item['id']}-{digest}.{extension}")
+        for key, name in (("svgLicense", "ASSETS-LICENSE.md"), ("upstreamLicense", "DIAGRAM-DESIGN-LICENSE.txt")):
+            self.assertEqual(emitted[libraries[key]], (ROOT / "skills/xg-svg" / name).read_bytes())
+
+    def test_svg_style_choices_match_offline_gallery(self):
+        markup = self.builder.web_libraries(lambda *_: None)["stylePicker"]
+        skill = ROOT / "skills/xg-svg"
+        offline = (skill / "gallery/index.html").read_text(encoding="utf-8")
+        self.assertEqual(offline.count(markup), 1)
+        self.assertIn(self.builder.read_source("svg-styles.css").rstrip(), offline)
+        source = ET.parse(skill / "assets/primitives.svg")
+        picker = ET.fromstring(markup)
+        self.assertEqual((picker.tag, picker.get("id")), ("details", "svg-styles"))
+        self.assertNotIn("open", picker.attrib)
+        self.assertEqual(picker.findtext("summary"), "四种画法")
+        choices = [("bookshelf", "书架浅色"), ("engineering", "极简工程"),
+                   ("structure", "数据结构图解"), ("timeline", "时间轴图解")]
+        figures = picker.findall(".//figure")
+        self.assertEqual(len(figures), len(choices))
+        for figure, (part, name) in zip(figures, choices):
+            group = source.find(f'{{*}}g[@id="xg-{part}"]')
+            self.assertEqual(figure.find("svg").get("viewBox"), group.get("data-view-box"))
+            self.assertEqual(figure.find("svg/g").get("id"), group.get("id"))
+            self.assertEqual(figure.findtext("figcaption/strong"), name)
+            button = figure.find('figcaption/button[@data-lib="style-copy"]')
+            self.assertEqual(button.get("data-call"), f"$xg-svg 用{name}为这段内容配图。")
+
+    def test_drawio_catalog_rejects_unlisted_or_duplicate_ids(self):
+        data = json.loads(self.builder.read_source("drawio.json"))
+        for bad in (data[:-1], data + [data[0]], [dict(data[0], id="../other"), *data[1:]],
+                    [dict(data[0], groups=[]), *data[1:]], [dict(data[0], src="internal"), *data[1:]]):
+            with patch.object(self.builder, "read_source", return_value=json.dumps(bad)):
+                with self.assertRaises(ValueError):
+                    self.builder.web_libraries(lambda name, content: None)
+
+    def test_web_only_libraries_are_verified_without_modifying_output(self):
+        # Leave out the raster styles here so this exercises the site builder without a codec.
+        builder = self.builder
+        data = {"styles": [], "topics": []}
+
+        def catalog(html):
+            return json.loads(re.search(r'<script[^>]*id="catalog"[^>]*>(.*?)</script>', html, re.S)[1])
+
+        offline = builder.render(data)
+        self.assertNotIn("libraries", catalog(offline))
+        with tempfile.TemporaryDirectory() as temp, patch("builtins.print"), patch.object(builder, "check_project"), \
+                patch.object(builder.shutil, "which", return_value="unused"), \
+                patch.object(builder, "load_catalog", side_effect=data.copy):
+            site = Path(temp) / "site"
+            builder.build(site)
+            builder.build(site, verify=True)
+            web = (site / "index.html").read_text(encoding="utf-8")
+            for name in ("library.css", "svg-styles.css", "image-viewer.js", "library.js"):
+                source = builder.read_source(name).rstrip()
+                self.assertIn(source, web)
+                self.assertNotIn(source, offline)
+            payload = catalog(web)
+            for section in ("svg", "drawio"):
+                item = payload["libraries"][section][0]
+                path = site / item["download"]
+                original = path.read_bytes()
+                path.write_bytes(b"changed")
+                with self.assertRaises(SystemExit):
+                    builder.build(site, verify=True)
+                self.assertEqual(path.read_bytes(), b"changed")
+                path.write_bytes(original)
 
 
 if __name__ == "__main__":

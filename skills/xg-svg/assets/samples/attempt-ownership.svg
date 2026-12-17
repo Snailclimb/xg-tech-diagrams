@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="356" viewBox="0 0 520 356" role="img" lang="zh-CN" aria-labelledby="ownership-timeline-title ownership-timeline-desc" id="timeline-root">
+  <title id="ownership-timeline-title">A 先拿到模型回复，为什么写不进库？</title>
+  <desc id="ownership-timeline-desc">简历 5 的执行编号先是 a1。超时重置清空了编号，B 领到任务后写入 b1。两次调用曾同时等待模型回复。A 先拿到回复，但用 a1 更新心跳只影响 0 行。B 随后用 b1 更新心跳成功，锁行复核任务仍在分析中且编号仍为 b1 后，保存了报告。</desc>
+  <rect width="520" height="356" fill="#FAFAF7" rx="6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#222A28">
+    <text x="20" y="34" font-size="22" font-weight="650">A 先拿到模型回复，为什么写不进库？</text>
+    <g id="resume-row">
+      <g transform="translate(21 53)" stroke="#4C605D" stroke-width="1.5" fill="#F2F3EF">
+        <path d="M0 4v12c0 5 20 5 20 0V4"/>
+        <ellipse cx="10" cy="4" rx="10" ry="3.5"/>
+        <path d="M0 10c0 5 20 5 20 0" fill="none"/>
+      </g>
+      <text x="51" y="69" font-size="16" font-weight="560">简历 5 的执行编号</text>
+      <text x="430" y="69" font-size="14" fill="#5D6663" text-anchor="end" data-text-role="aux">时间</text>
+      <path d="M440 64H498m-6-5 6 5-6 5" stroke="#717D79" stroke-linejoin="round" fill="none" stroke-width="1.6"/>
+      <path d="M48 92Q48 86 54 86H156V130H54Q48 130 48 124Z" fill="#DFE9F1"/>
+      <path d="M159 86H248V130H159Z" fill="#ECEBE6"/>
+      <path d="M251 86H494Q500 86 500 92V124Q500 130 494 130H251Z" fill="#DDEDE4"/>
+      <g text-anchor="middle" font-size="15" font-weight="550">
+        <text x="102" y="114" fill="#304E67">A 领取 <tspan font-family="Menlo,Consolas,monospace" font-size="18" font-weight="700">a1</tspan></text>
+        <text x="204" y="104" font-size="14" fill="#515B59">超时重置</text>
+        <text x="204" y="122" font-size="13" fill="#5C6561">待领取</text>
+        <text x="375" y="114" fill="#265341" data-text-role="key">B 接手 <tspan font-family="Menlo,Consolas,monospace" font-size="18" font-weight="700">b1</tspan></text>
+      </g>
+    </g>
+    <g id="waiting">
+      <path d="M250 131H342V269H250Z" fill="#EDEFE9"/>
+      <path d="M48 134V180M158 134V185M250 134V256M342 134V176" fill="none" stroke="#B5BDBB" stroke-dasharray="3 4" stroke-width="1.4"/>
+      <path d="M48 186H158" fill="none" stroke="#466D8C" stroke-width="4" stroke-linecap="round"/>
+      <path d="M158 186H342" fill="none" stroke="#466D8C" stroke-width="3.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+      <circle cx="48" cy="186" r="6" fill="#FAFAF7" stroke="#466D8C" stroke-width="3"/>
+      <text x="20" y="192" font-size="19" fill="#304E67" font-weight="650">A</text>
+      <text x="59" y="171" font-size="15" fill="#304E67" font-weight="500">等待模型回复</text>
+      <text x="331" y="168" text-anchor="end" font-size="15" font-weight="580">A 先收到</text>
+      <circle cx="342" cy="186" r="11" fill="#FBEBE2" stroke="#A24C29" stroke-width="1.6"/>
+      <path d="M338 182l8 8m0-8-8 8" stroke="#A24C29" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="365" y="184" font-family="Menlo,Consolas,monospace" fill="#94411F" font-size="18" font-weight="600" data-text-role="key">a1 ≠ b1</text>
+      <text x="365" y="206" font-size="15" font-weight="550" fill="#94411F" data-text-role="key">心跳更新 0 行</text>
+      <text x="222" y="264" font-size="19" font-weight="650" fill="#265341">B</text>
+
+      <text x="138" y="233" text-anchor="middle" font-size="14" fill="#67726D" data-text-role="key">B 接手时，A 还在等</text>
+      <path d="M250 258H423" stroke="#397B5C" stroke-width="4" fill="none"/>
+      <circle cx="250" cy="258" r="6" fill="#FAFAF7" stroke="#397B5C" stroke-width="3"/>
+      <text x="260" y="245" font-size="14" fill="#265341" font-weight="500">等待模型回复</text>
+      <text x="426" y="240" text-anchor="middle" font-size="15" font-weight="580">B 后收到</text>
+      <path d="M426 269V286m-4-5 4 5 4-5" fill="none" stroke="#397B5C" stroke-width="2" data-connector="true"/>
+      <circle cx="426" cy="258" r="11" fill="#DDEDE4" stroke="#397B5C" stroke-width="1.6"/>
+      <path d="m421 258 4 4 6-8" stroke="#286445" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g id="saved-report">
+      <path d="M20 294Q20 288 26 288H494Q500 288 500 294V334Q500 340 494 340H26Q20 340 20 334Z" fill="#E9F2EB"/>
+      <text x="34" y="309" font-size="16" fill="#23523D" font-weight="600" data-text-role="key">B 用 <tspan font-family="Menlo,Consolas,monospace" font-weight="650">b1</tspan> 更新心跳成功</text>
+      <text x="34" y="330" font-size="15" fill="#2D5943">锁行复核状态仍为 PROCESSING，编号仍为 b1</text>
+      <path d="M366 314H385m-6-5 6 5-6 5" stroke="#397B5C" fill="none" stroke-width="1.8" data-connector="true"/>
+      <g transform="translate(395 296)" stroke="#347556" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none">
+        <path d="M0 0H18L27 9V33H0Z" fill="#F7FCF8"/><path d="M18 0V9H27M6 11h6m-6 6h14m-14 6h9"/>
+        <circle cx="24" cy="28" r="9" fill="#347556"/><path d="m20 28 3 3 5-6" stroke="#FFF"/>
+      </g>
+      <text x="460" y="320" font-size="15" font-weight="600" text-anchor="middle" fill="#23523D">保存报告</text>
+    </g>
+  </g>
+</svg>

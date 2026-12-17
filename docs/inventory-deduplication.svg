@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="548" viewBox="0 0 1040 548" role="img" lang="zh-CN" aria-labelledby="stock-title stock-desc">
+  <title id="stock-title">同一条出库通知送达两次，库存会扣两遍吗？</title>
+  <desc id="stock-desc">一箱书原有 12 本，出库事件 E7 要扣 3 本。第一次消费时，登记 E7 处理记录和扣减库存在同一事务中提交，库存从 12 本变为 9 本，随后确认丢失。第二次收到同一个 E7，查到已有处理记录，直接跳过，库存仍是 9 本。两次之后只扣了一次。</desc>
+  <defs>
+    <marker id="stock-req" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#315570"/>
+    </marker>
+    <marker id="stock-skip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#535957"/>
+    </marker>
+    <g id="stock-book">
+      <rect x="0" y="0" width="16" height="52" rx="1.5" fill="#E3A873" stroke="#875630" stroke-width="1.6"/>
+      <path d="M4.5 6V46" stroke="#875630" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M8 10H12M8 42H12" stroke="#FFFEFA" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g id="stock-empty">
+      <rect x="0" y="0" width="16" height="52" rx="1.5" fill="#FFFEFA" stroke="#B9BBB2" stroke-width="1.4" stroke-dasharray="3 3"/>
+    </g>
+    <g id="stock-envelope" stroke="#705B87" stroke-width="2" stroke-linejoin="round">
+      <rect x="8" y="6" width="63" height="49" rx="4" fill="#FFFEFA"/>
+      <rect x="1" y="14" width="63" height="49" rx="4" fill="#F0EBF4"/>
+      <path d="M2 16L32 36L63 16" fill="#E4DAEC"/>
+      <text x="33" y="57" font-size="22" font-family="Menlo, Consolas, monospace" font-weight="600" text-anchor="middle" fill="#594570" stroke="none" data-text-role="key">E7</text>
+    </g>
+  </defs>
+  <rect width="1040" height="548" rx="8" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#232A2B">
+
+    <!-- 标题 -->
+    <g id="stock-heading">
+      <text x="44" y="42" font-size="26" font-weight="600" data-text-role="key">同一条出库通知送达两次，库存会扣两遍吗？</text>
+      <text x="44" y="70" fill="#535957">一箱书原有 12 本，事件 E7 要扣 3 本。</text>
+    </g>
+
+    <!-- 第一次消费 -->
+    <g id="stock-first">
+      <rect x="24" y="84" width="992" height="192" rx="9" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="44" y="114" font-size="22" font-weight="600" fill="#91531D">① 第一次消费</text>
+      <text x="996" y="114" text-anchor="end" fill="#535957">同一事务提交，随后确认丢失</text>
+
+      <use href="#stock-envelope" x="48" y="130"/>
+      <text x="80" y="222" text-anchor="middle" fill="#535957">出库通知</text>
+
+      <path d="M118 162H192" stroke="#315570" stroke-width="2.1" fill="none" marker-end="url(#stock-req)"/>
+      <text x="155" y="152" text-anchor="middle">消费</text>
+
+      <rect id="stock-tx1" data-node="true" x="200" y="126" width="290" height="112" rx="8" fill="#EDF1F3" stroke="#315570" stroke-width="1.6"/>
+      <text x="216" y="154" font-weight="600">登记与扣减同时提交</text>
+      <text x="216" y="182">登记 E7 处理记录</text>
+      <text x="216" y="212" font-size="24" font-weight="600" data-text-role="key">库存 12 本 → 9 本</text>
+
+      <path d="M345 238V250" stroke="#535957" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+      <path d="M339 246L351 258M351 246L339 258" stroke="#91531D" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <text x="362" y="258" font-size="18" fill="#91531D" font-weight="600">确认丢失</text>
+
+      <path d="M490 162H598" stroke="#315570" stroke-width="2.1" fill="none" marker-end="url(#stock-req)" data-connector="true" data-from="stock-tx1" data-to="stock-shelf1"/>
+      <text x="541" y="152" text-anchor="middle">扣 3 本</text>
+
+      <rect id="stock-shelf1" data-node="true" x="600" y="126" width="300" height="112" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="616" y="166" fill="#535957">库存</text>
+      <text x="668" y="170" font-size="39" font-weight="650" fill="#255F4D" data-text-role="key">9 本</text>
+      <text x="884" y="166" text-anchor="end" font-size="16" fill="#535957" data-text-role="aux">后 3 格已出库</text>
+      <use href="#stock-book" x="616" y="174"/><use href="#stock-book" x="638" y="174"/><use href="#stock-book" x="660" y="174"/>
+      <use href="#stock-book" x="682" y="174"/><use href="#stock-book" x="704" y="174"/><use href="#stock-book" x="726" y="174"/>
+      <use href="#stock-book" x="748" y="174"/><use href="#stock-book" x="770" y="174"/><use href="#stock-book" x="792" y="174"/>
+      <use href="#stock-empty" x="814" y="174"/><use href="#stock-empty" x="836" y="174"/><use href="#stock-empty" x="858" y="174"/>
+      <path d="M612 229H886" stroke="#875630" stroke-width="2.5" stroke-linecap="round" data-connector="false"/>
+    </g>
+
+    <!-- 第二次消费 -->
+    <g id="stock-second">
+      <rect x="24" y="288" width="992" height="192" rx="9" fill="#EAF3ED" stroke="#CEDFD3"/>
+      <text x="44" y="318" font-size="22" font-weight="600" fill="#255F4D" data-text-role="key">② 第二次消费 · 同一个 E7</text>
+      <text x="996" y="318" text-anchor="end" fill="#535957">已有处理记录，直接跳过</text>
+
+      <use href="#stock-envelope" x="48" y="334"/>
+      <text x="80" y="426" text-anchor="middle" fill="#535957">出库通知</text>
+
+      <path d="M118 366H192" stroke="#315570" stroke-width="2.1" fill="none" marker-end="url(#stock-req)"/>
+      <text x="155" y="356" text-anchor="middle">消费</text>
+
+      <rect id="stock-tx2" data-node="true" x="200" y="330" width="290" height="112" rx="8" fill="#FFFEFA" stroke="#705B87" stroke-width="1.6"/>
+      <text x="216" y="358" font-weight="600">查处理记录</text>
+      <text x="216" y="386">E7 已有处理记录</text>
+      <text x="216" y="416" font-size="22" font-weight="600" fill="#255F4D" data-text-role="key">不再扣减</text>
+
+      <path d="M490 366H598" stroke="#535957" stroke-width="2.1" stroke-dasharray="5 4" fill="none" marker-end="url(#stock-skip)" data-connector="true" data-from="stock-tx2" data-to="stock-shelf2"/>
+      <text x="541" y="356" text-anchor="middle" fill="#535957">跳过</text>
+
+      <rect id="stock-shelf2" data-node="true" x="600" y="330" width="300" height="112" rx="8" fill="#FFFEFA" stroke="#CEDFD3"/>
+      <text x="616" y="370" fill="#535957">库存</text>
+      <text x="668" y="374" font-size="39" font-weight="650" fill="#255F4D" data-text-role="key">9 本</text>
+      <text x="884" y="370" text-anchor="end" font-size="16" fill="#535957" data-text-role="aux">没有变化</text>
+      <use href="#stock-book" x="616" y="378"/><use href="#stock-book" x="638" y="378"/><use href="#stock-book" x="660" y="378"/>
+      <use href="#stock-book" x="682" y="378"/><use href="#stock-book" x="704" y="378"/><use href="#stock-book" x="726" y="378"/>
+      <use href="#stock-book" x="748" y="378"/><use href="#stock-book" x="770" y="378"/><use href="#stock-book" x="792" y="378"/>
+      <use href="#stock-empty" x="814" y="378"/><use href="#stock-empty" x="836" y="378"/><use href="#stock-empty" x="858" y="378"/>
+      <path d="M612 433H886" stroke="#875630" stroke-width="2.5" stroke-linecap="round" data-connector="false"/>
+    </g>
+
+    <!-- 结论 -->
+    <g id="stock-result">
+      <path d="M44 494H996" stroke="#D8D9D1"/>
+      <text x="44" y="532" font-size="39" font-weight="650" fill="#255F4D" data-text-role="key">实际库存 9 本，只扣了一次</text>
+      <text x="996" y="530" text-anchor="end" fill="#535957">去重依据：事件号 E7 的处理记录</text>
+    </g>
+  </g>
+</svg>

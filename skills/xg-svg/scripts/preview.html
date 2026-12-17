@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG 正文试读</title>
+<style>
+body{margin:clamp(10px,2vw,28px);background:#f4f7f4;font:15px/1.6 system-ui,sans-serif;color:#254238}
+h1{margin:0;font-size:24px}h2{margin:22px 0 0;font-size:18px}
+section{display:flex;gap:20px;overflow:auto;align-items:flex-start;padding:8px 0}
+article{flex:none;background:white;padding:12px;border:1px solid #dee5e0;border-radius:12px}
+iframe{border:0;display:block;background:white}
+h3{font:14px monospace;overflow-wrap:anywhere;margin:2px 0 12px}
+p{color:#216647;margin:10px 0 4px}p.warn{color:#a24223;white-space:pre-line}
+aside{color:#48554f;font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer;color:#765117}
+details div{margin-top:5px}summary:hover{text-decoration:underline}
+</style>
+<h1>SVG 正文试读</h1>
+左右对比相同宽度，向下查看窄屏。字号已计入缩放，展开提示查看具体读数。请结合原文复核箭头落点、遮挡和结论。
+<!--PROOFS-->
+<script>
+const guides = [['key','关键',12], ['body','正文',10], ['aux','辅助',8]]
+function measureType(label, sizes) {
+  // Count only the node's own text. A nested tspan can change size or role.
+  for (const el of [label, ...label.querySelectorAll('tspan,textPath')]) {
+    const text = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('').trim()
+    if (!text || !el.getBoundingClientRect().height) continue
+    const style = el.ownerDocument.defaultView.getComputedStyle(el), m = el.getScreenCTM()
+    if (!m || style.visibility !== 'visible') continue
+    const size = Math.round(parseFloat(style.fontSize) * Math.hypot(m.c, m.d) * 10) / 10
+    const role = el.closest('[data-text-role]')?.getAttribute('data-text-role')
+    if (size > 0) sizes.push({size, text, role: role === 'key' || role === 'aux' ? role : 'body'})
+  }
+}
+function showType(status, sizes) {
+  if (!sizes.length) return
+  sizes.sort((a,b) => a.size-b.size)
+  const mid = (sizes.length-1)/2, median = (sizes[Math.floor(mid)].size + sizes[Math.ceil(mid)].size)/2
+  const info = document.createElement('aside'), details = document.createElement('details')
+  info.textContent = '字号中位数 '+median.toFixed(1)+' px · 最小 '+sizes[0].size.toFixed(1)+' px'
+  const keys = sizes.filter(s => s.role === 'key')
+  if (keys.length) {
+    const range = document.createElement('div')
+    range.textContent = '关键文字 '+keys.length+' 处 · 最小 '+keys[0].size.toFixed(1)+' px'
+    info.append(range)
+  }
+  for (const [role, label, limit] of guides) {
+    const small = sizes.filter(s => s.role === role && s.size < limit)
+    if (!small.length) continue
+    const line = document.createElement('div')
+    const examples = [...new Set(small.map(s => s.text.slice(0,18)+' ('+s.size.toFixed(1)+' px)'))].slice(0,4)
+    line.textContent = label+'文字中有 '+small.length+' 处小于 '+limit+' px · '+examples.join('、')
+    details.append(line)
+  }
+  if (details.childElementCount) {
+    const summary = document.createElement('summary')
+    summary.textContent = '查看小字提示'
+    details.prepend(summary)
+    info.append(details)
+  }
+  status.after(info)
+}
+// A use instance has no queryable text children. Temporarily measure the same
+// local group at its instance position, then restore the original preview.
+function expandInstances(svg, issues, undo) {
+  const doc = svg.ownerDocument, originals = new Map([...svg.querySelectorAll('[id]')].map(e => [e.id,e]))
+  for (const use of svg.querySelectorAll('use')) {
+    if (use.closest('defs,marker,symbol,clipPath,mask,pattern')) continue
+    const ref = originals.get(use.href.baseVal.slice(1))
+    if (!ref || !(ref.matches('text') || ref.querySelector('text,use'))) continue
+    if (!ref.matches('g,text') || ref.querySelector('use,style') || ref.contains(use)) {
+      issues.push('需目测复杂复用 · '+ref.id)
+      continue
+    }
+    const g = doc.createElementNS(svg.namespaceURI,'g')
+    for (const attr of use.attributes) {
+      if (!['href','x','y','width','height'].includes(attr.localName)) g.setAttribute(attr.name,attr.value)
+    }
+    const offset = doc.createElementNS(svg.namespaceURI,'g')
+    offset.setAttribute('transform','translate('+use.x.baseVal.value+' '+use.y.baseVal.value+')')
+    offset.append(ref.cloneNode(true))
+    g.append(offset)
+    use.replaceWith(g)
+    undo.push(() => g.replaceWith(use))
+  }
+}
+function intersects(a,b,pad=0) {
+  return Math.min(a.right,b.right)-Math.max(a.left,b.left)>pad &&
+    Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>pad
+}
+function checkInk(svg, boxes, issues) {
+  const styleOf = e => e.ownerDocument.defaultView.getComputedStyle(e)
+  const visible = el => !el.closest('defs,marker,symbol,clipPath,mask,pattern') &&
+    el.getClientRects().length && styleOf(el).visibility==='visible' && Number(styleOf(el).opacity)>0
+  const precedes = (a,b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+  // A label may have a solid backing painted over a connector. Check the
+  // actual filled area (including round corners), not just its bounding box.
+  const backings = []
+  for (const el of svg.querySelectorAll('rect,path,polygon,circle,ellipse')) {
+    if (!visible(el) || !el.isPointInFill) continue
+    const style = styleOf(el), m = el.getScreenCTM()
+    if (!m || !style.fill.startsWith('rgb(') || Number(style.fillOpacity)<1) continue
+    let layer = el
+    while (layer && layer!==svg) {
+      const s = styleOf(layer)
+      if (Number(s.opacity)<1 || s.clipPath!=='none' || s.maskImage!=='none') break
+      layer = layer.parentElement
+    }
+    if (layer===svg) backings.push({el, inverse:m.inverse(), r:el.getBoundingClientRect()})
+  }
+  // Compare the rendered text against simple panels, including a later fill
+  // which can occlude a perfectly valid label without moving its text box.
+  for (const panel of svg.querySelectorAll('rect:not([data-node="false"])')) {
+    if (!visible(panel)) continue
+    const style = styleOf(panel), m = panel.getScreenCTM()
+    if (!m || Math.abs(m.b)+Math.abs(m.c)>0.001) continue
+    const r = panel.getBoundingClientRect()
+    const opaque = style.fill!=='none' && !style.fill.startsWith('rgba(') &&
+      Number(style.fillOpacity)*Number(style.opacity)>.9
+    for (const {el,r:b,name} of boxes) {
+      if (!intersects(b,r,1)) continue
+      const cx = (b.left+b.right)/2, cy = (b.top+b.bottom)/2
+      const after = precedes(el,panel)
+      if (after && opaque && cy>r.top && cy<r.bottom &&
+          Math.min(b.right,r.right)-Math.max(b.left,r.left)>b.width*.25) {
+        issues.push('后画矩形可能遮住「'+name+'」 · '+(panel.id||'检查图层顺序'))
+      }
+      if (!after && (panel.dataset.node==='true' || style.stroke!=='none') &&
+          cx>r.left && cx<r.right && b.top>=r.top-1 && b.bottom<=r.bottom+1 &&
+          r.height<4*b.height && r.width>b.width*.7) {
+        const gap = Math.min(b.left-r.left,r.right-b.right)
+        if (gap < b.height*.18)
+          issues.push('文字贴边「'+name+'」 · 最窄侧 '+gap.toFixed(1)+' px，检查框宽和内边距')
+      }
+    }
+  }
+  // Sample the browser's actual path in screen coordinates. Test the inner
+  // part of the label to avoid flagging an underline or a nearby arrow.
+  for (const line of svg.querySelectorAll('line,path,polyline')) {
+    if (!visible(line) || line.dataset.connector==='false') continue
+    const style = styleOf(line), m = line.getScreenCTM()
+    if (!m || style.stroke==='none' ||
+        (style.markerStart==='none' && style.markerEnd==='none' && line.dataset.connector!=='true')) continue
+    const bounds = line.getBoundingClientRect()
+    const candidates = boxes.filter(({r}) => intersects(bounds,r,-.01))
+    if (!candidates.length) continue
+    const covers = backings.filter(b => precedes(line,b.el) && intersects(bounds,b.r,-.01))
+    const length = line.getTotalLength()
+    if (!length) continue
+    const scale = Math.max(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d))
+    const steps = Math.min(4096,Math.ceil(length*scale))
+    for (let i=0; i<=steps && candidates.length; i++) {
+      const point = line.getPointAtLength(length*i/steps).matrixTransform(m)
+      const {x,y} = point
+      for (let k=candidates.length-1; k>=0; k--) {
+        const {r,name,el} = candidates[k]
+        if (x>r.left+1 && x<r.right-1 && Math.abs(y-(r.top+r.bottom)/2)<r.height*.3) {
+          if (covers.some(b => precedes(b.el,el) && b.el.isPointInFill(point.matrixTransform(b.inverse)))) continue
+          issues.push('连线可能穿字「'+name+'」 · '+(line.id||'请核对标签与线的位置'))
+          candidates.splice(k,1)
+        }
+      }
+    }
+  }
+}
+async function inspectFrame(frame) {
+  const doc = frame.contentDocument, status = frame.nextElementSibling
+  await doc.fonts.ready
+  const svg = doc.querySelector('svg'), area = svg.getBoundingClientRect(), undo = []
+  try {
+    const boxes = [], issues = [], sizes = []
+    expandInstances(svg,issues,undo)
+    if (Math.abs(area.width-Number(frame.width)) > 1 || Math.abs(area.height-frame.clientHeight) > 1 ||
+        Math.abs(area.left) > 1 || Math.abs(area.top) > 1)
+      issues.push('画布与预览区域不符 · 实测 '+area.width.toFixed(1)+' × '+area.height.toFixed(1)+' px，请检查尺寸和偏移')
+    for (const el of svg.querySelectorAll('text')) {
+      if (el.closest('defs,marker,symbol,clipPath,mask,pattern')) continue
+      const r = el.getBoundingClientRect(), name = el.textContent.trim().slice(0,32)
+      if (!r.width || !r.height || !name || doc.defaultView.getComputedStyle(el).visibility!=='visible') continue
+      measureType(el, sizes)
+      if (r.left < area.left-1 || r.top < area.top-1 || r.right > area.right+1 || r.bottom > area.bottom+1)
+        issues.push('可能越界 · '+name)
+      for (const b of boxes) {
+        if (intersects(r,b.r,1)) issues.push('可能重叠 · '+b.name+' / '+name)
+      }
+      boxes.push({name,r,el})
+    }
+    checkInk(svg,boxes,issues)
+    if (!boxes.length) issues.push('未测到可见标签，请查看实际画面')
+    status.classList.toggle('warn', !!issues.length)
+    status.textContent = '已测 '+boxes.length+' 处文字 · '+([...new Set(issues)].join('\n') || '未发现明显重叠或越界')
+    showType(status, sizes)
+  } finally {
+    for (const restore of undo) restore()
+  }
+}
+addEventListener('load', async () => {
+  for (const frame of document.querySelectorAll('iframe')) {
+    try { await inspectFrame(frame) }
+    catch (error) {
+      frame.nextElementSibling.className = 'warn'
+      frame.nextElementSibling.textContent = '未完成测量，请目测 · '+error.message
+    }
+  }
+})
+</script>
+</html>

@@ -1,6 +1,6 @@
 # 版本管理与更新日志
 
-`xg-tech-diagrams` 和 `xg-drawio` 可以单独安装，共用仓库的版本号、Git 标签和 GitHub Release。即使只改了一个 Skill，也按整个项目发版。
+`xg-tech-diagrams`、`xg-drawio` 和 `xg-svg` 可以单独安装，共用仓库的版本号、Git 标签和 GitHub Release。即使只改了一个 Skill，也按整个项目发版。
 
 ## 日常维护
 
@@ -11,9 +11,19 @@
 ## 维护配图风格库
 
 - 源文件在 `gallery-src/`。页面结构、样式、交互、样图数据分别改 `index.template.html`、`gallery.css`、`gallery.js`、`catalog.json`。样图原件仍放在 Skill 的 `assets/samples/`。
-- 样图沿用稳定的 `sampleId`。`tags` 表示风格适用场景，`scenes` 表示这张图真实展示的场景。`fit` 是选用建议。`topics[].samples` 按展示顺序填写样图 ID。同题的正文预览 `preview` 写在主题下，其他图写在图片下，每组依次为图前、图后两段文字。
+- 样图沿用稳定的 `sampleId`。下架后不复用编号，例如 BK05–BK07 已停用，避免历史链接、收藏和调用语句指向别的图。新增样图时同步维护 `tests/check.py` 的分发清单。
+- `tags` 表示风格适用场景，`scenes` 表示这张图真实展示的场景。`fit` 是选用建议。`topics[].samples` 按展示顺序填写样图 ID。同题的正文预览 `preview` 写在主题下，其他图写在图片下，每组依次为图前、图后两段文字。
 - 修改源码后在仓库根目录运行 `python3 scripts/build_gallery.py --offline`，把生成的 `skills/xg-tech-diagrams/gallery/index.html` 与源码一同提交。不要手改生成页。运行 `python3 tests/check.py` 会核对成品是否同步。
-- 保持两个 Skill 可单独安装。离线页不能依赖仓库中的源码、服务器或联网加载。便携 HTML 和网站构建目录输出到仓库外。详见 [README](README.md) 和[回归用例](tests/cases.md)。
+- 网站版额外加载 `gallery-src/library.js`、`library.css` 和网站图集数据。SVG 复用离线索引。新增 draw.io 示例时同步更新 `gallery-src/drawio.json`，使用 `skills/xg-drawio/examples/` 的源文件和 `docs/` 下同名 PNG。保留原文件名，图集类型和文件名共同决定分享链接与收藏标识。
+- `gallery-src/image-viewer.js` 供网站版和 SVG 离线页共用，修改后运行 `python3 scripts/build_svg_gallery.py`。仅修改网站专用文件时无需重建 Skill 内的 HTML。网站版改动按[回归用例](tests/cases.md)构建和复核。
+- 保持三个 Skill 可单独安装。离线页不能依赖仓库中的源码、服务器或联网加载。便携 HTML 和网站构建目录输出到仓库外。详见 [README](README.md) 和[回归用例](tests/cases.md)。
+
+## 维护 SVG 图集
+
+- 四种画法共用 `skills/xg-svg/assets/primitives.svg` 中的四个分组。调整图元时同步核对 `references/styles.md` 的 ID、`scripts/build_svg_gallery.py` 的画法入口和 `gallery-src/svg-styles.css`。重建离线页和临时网站版，检查两边复制的调用一致。样图中的关键读数标记为 `data-text-role="key"`，手画箭头可用 `data-connector="true"` 标记线身。
+
+- 在 `skills/xg-svg/assets/samples/` 维护独立 SVG，在 `skills/xg-svg/references/sample-index.md` 维护分组、标题和说明。页面模板为 `gallery-src/svg.template.html`。运行 `python3 scripts/build_svg_gallery.py` 重新生成离线页，检查样图分发清单、来源说明和链接。
+- 搜索数据由构建脚本从图内文字和索引生成。改图内文案也要重建离线页。三个 Skill 均须独立可用。SVG 预览和校验只依赖本目录文件、Python 标准库和本地浏览器。
 
 ## 怎么选版本号
 

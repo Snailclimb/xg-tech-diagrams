@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="392" viewBox="0 0 520 392" role="img" lang="zh-CN" aria-labelledby="record-snapshot-title record-snapshot-desc" id="record-snapshot-root">
+  <title id="record-snapshot-title">小 G 领走第八份，钱到账了吗？</title>
+  <desc id="record-snapshot-desc">发送人已扣 100 元。红包主单 H1 有 10 份，前七份已到账 70 元。第八份 C8 分给小 G 10 元，转账单 T8 待核实。还剩两份共 20 元。</desc>
+  <rect width="520" height="392" rx="6" fill="#FAFAF7"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232B2B">
+    <text x="20" y="35" fill="#232B2B" font-size="22" font-weight="650">小 G 领走第八份，钱到账了吗？</text>
+    <text x="20" y="63" fill="#53605C" font-size="16" font-weight="480">红包 H1 共 10 份，钱包已从发送人账户扣了 100 元。</text>
+    <g id="packet-balance" transform="translate(0 0)">
+    <g transform="translate(24 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M38 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(72 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M86 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(120 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M134 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(168 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M182 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(216 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M230 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(264 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M278 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(312 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#2B664E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <path d="M326 126l4 4 8-9" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <g transform="translate(360 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#F8E6D3" stroke="#95501E" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#95501E" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <text x="380" y="133" fill="#95501E" font-size="16" font-weight="630" text-anchor="middle">8</text>
+    <g transform="translate(408 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#FFFFFF" stroke="#345D79" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#345D79" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <text x="428" y="133" fill="#345D79" font-size="16" font-weight="630" text-anchor="middle" data-text-role="aux">9</text>
+    <g transform="translate(456 91) scale(1)">
+    <rect x="0" y="0" width="40" height="49" rx="4" fill="#FFFFFF" stroke="#345D79" stroke-width="1.4"/>
+    <path d="M1 6Q20 30 39 6" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="6" fill="#F9DE92" stroke="#345D79" stroke-width="1.5"/>
+    <path d="M20 16V20" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <text x="476" y="133" fill="#345D79" font-size="16" font-weight="630" text-anchor="middle" data-text-role="aux">10</text>
+    <path d="M24 151v7h328v-7" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M408 151v7h88v-7" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <text x="188" y="184" fill="#2B664E" font-size="17" font-weight="570" text-anchor="middle">前 7 份已到账，共 70 元</text>
+    <text x="452" y="184" fill="#345D79" font-size="17" font-weight="570" text-anchor="middle">剩 20 元</text>
+    <path d="M380 149V196Q380 206 370 206H125Q115 206 115 216V229" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M115 229l-4 -6m4 6 4-6" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <text x="393" y="211" fill="#95501E" font-size="16" font-weight="600">第 8 份</text>
+    </g>
+    <g id="claim" transform="translate(0 0)">
+    <g transform="translate(22 239) scale(1)">
+    <path d="M0 0H188V125l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6l-10.4444 -6 -10.4444 6Z" fill="#FFFFFF" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/>
+    </g>
+    <text x="116" y="269" fill="#95501E" font-size="19" font-weight="640" text-anchor="middle" data-text-role="key">领取单 C8</text>
+    <path d="M34 282H198" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="116" y="310" fill="#232B2B" font-size="18" font-weight="570" text-anchor="middle">小 G 已领 10 元</text>
+    <text x="116" y="339" fill="#95501E" font-size="17" font-weight="570" text-anchor="middle" data-text-role="key">待入账</text>
+    </g>
+    <g id="wallet-check" transform="translate(0 0)">
+    <path d="M220 301H313" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M313 301l-6 -4m6 4-6 4" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <text x="266" y="287" fill="#345D79" font-size="16" font-weight="570" text-anchor="middle">核对转账</text>
+    <g transform="translate(330 246) scale(0.8)">
+    <path d="M0 13L46 0V42H0Z" fill="#FFFFFF" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    <rect x="0" y="12" width="58" height="39" rx="5" fill="#E0EBF3" stroke="#345D79" stroke-width="1.4"/>
+    <path d="M60 24H43A8 8 0 0 0 43 40H60Z" fill="#FFFFFF" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="44" cy="32" r="2.6" fill="#345D79" stroke="none" stroke-width="1.5"/>
+    </g>
+    <text x="393" y="277" fill="#345D79" font-size="18" font-weight="640" data-text-role="key">转账单 T8</text>
+    <text x="330" y="312" fill="#232B2B" font-size="17" font-weight="570">按原单查钱包流水</text>
+    <text x="330" y="340" fill="#53605C" font-size="16" font-weight="480" data-text-role="key">是否到账待核实</text>
+    </g>
+  </g>
+</svg>

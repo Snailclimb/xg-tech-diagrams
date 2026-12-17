@@ -6,9 +6,11 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/xg-tech-diagrams"
@@ -27,8 +29,8 @@ def read_source(name):
 def load_catalog():
     """Resolve stable sample IDs once, so reordering images never changes a topic."""
     data = json.loads(read_source("catalog.json"))
-    if "embedded" in data:
-        raise ValueError("Only the portable export may supply embedded files")
+    if "embedded" in data or "libraries" in data:
+        raise ValueError("Only the builder may supply embedded files or web libraries")
     index = {}
     for style in data["styles"]:
         for i, image in enumerate(style["images"]):
@@ -48,6 +50,10 @@ def render(data, *, compact=False):
     template = read_source("index.template.html")
     css = read_source("gallery.css").rstrip()
     js = read_source("gallery.js").rstrip()
+    if "libraries" in data:
+        css += "\n" + read_source("library.css").rstrip()
+        css += "\n" + read_source("svg-styles.css").rstrip()
+        js += "\n" + read_source("image-viewer.js").rstrip() + "\n" + read_source("library.js").rstrip()
     if re.search(r"</style\b", css, re.I) or re.search(r"</script\b", js, re.I):
         raise ValueError("Unexpected closing tag in inline CSS or JavaScript")
     formatting = {"separators": (",", ":")} if compact else {"indent": 2}
@@ -112,6 +118,74 @@ def standalone(output):
     print(f"Wrote portable gallery: {output.name}")
 
 
+def hashed_asset(emit, stem, content, suffix, *, folder="images"):
+    digest = hashlib.sha256(content).hexdigest()[:16]
+    name = f"{folder}/{stem}-{digest}{suffix}"
+    emit(name, content)
+    return name
+
+
+def web_libraries(emit):
+    """Publish only indexed examples. The independently installed Skills need none of this."""
+    if __package__:
+        from .build_svg_gallery import samples, style_picker
+    else:
+        from build_svg_gallery import samples, style_picker
+
+    def read_file(path):
+        if path.resolve() != path or not path.is_file():
+            raise ValueError(f"Missing or linked web asset: {path.name}")
+        return path.read_bytes()
+
+    svg_skill = ROOT / "skills/xg-svg"
+    svg = list(samples())
+    for item in svg:
+        name = item["id"]
+        original = read_file(svg_skill / "assets/samples" / f"{name}.svg")
+        item["src"] = item["download"] = hashed_asset(emit, name, original, ".svg")
+        item["caption"] = item["caption"].replace("`", "")
+
+    examples = ROOT / "skills/xg-drawio/examples"
+    drawio = json.loads(read_source("drawio.json"))
+    expected = {path.stem for path in examples.glob("*.drawio")}
+    fields = {"id", "title", "caption", "alt", "prompt"}
+    if not isinstance(drawio, list):
+        raise ValueError("Expected a list of examples in drawio.json")
+    for item in drawio:
+        if not isinstance(item, dict) or set(item) != fields | {"groups"}:
+            raise ValueError("Check draw.io metadata fields")
+        groups = item["groups"]
+        if (not isinstance(groups, list) or not groups
+                or not all(isinstance(v, str) and v.strip() for v in groups + [item[k] for k in fields])
+                or len(set(groups)) != len(groups)):
+            raise ValueError(f"Check draw.io metadata: {item['id']}")
+        name = item["id"]
+        if not re.fullmatch("[a-z0-9-]+", name) or name not in expected:
+            raise ValueError(f"Unknown or duplicate draw.io file: {name}")
+        expected.remove(name)
+        source = read_file(examples / f"{name}.drawio")
+        preview = read_file(ROOT / "docs" / f"{name}.png")
+        root = ET.fromstring(source)
+        item["pages"] = [page.attrib["name"] for page in root.findall("diagram")]
+        labels = [cell.get("value") for cell in root.iter("mxCell") if cell.get("value")]
+        item["search"] = " ".join(dict.fromkeys(item["pages"] + labels))
+        # check_project has already checked the full PNG including its IHDR and dimensions.
+        item["width"], item["height"] = struct.unpack_from(">II", preview, 16)
+        item["src"] = hashed_asset(emit, name, preview, ".png")
+        # The static host allows text under examples/, but only images under images/.
+        # The download attribute restores the .drawio filename.
+        item["download"] = hashed_asset(emit, name, source, ".drawio.txt", folder="examples")
+    if expected:
+        raise ValueError(f"Missing draw.io files in drawio.json: {sorted(expected)}")
+
+    libraries = {"svg": svg, "drawio": drawio, "stylePicker": style_picker()}
+    for key, name in (("svgLicense", "ASSETS-LICENSE.md"), ("upstreamLicense", "DIAGRAM-DESIGN-LICENSE.txt")):
+        dest = "svg-" + name + ("" if name.endswith(".txt") else ".txt")
+        emit(dest, read_file(svg_skill / name))
+        libraries[key] = dest
+    return libraries
+
+
 def build(out, *, verify=False):
     out = out.resolve()
     if out == ROOT or ROOT in out.parents:
@@ -148,11 +222,7 @@ def build(out, *, verify=False):
                 "-quality", "85", "webp:-"])
         else:
             content = path.read_bytes()
-        digest = hashlib.sha256(content).hexdigest()[:16]
-        suffix = ".webp" if width else path.suffix
-        name = f"images/{path.stem}-{digest}{suffix}"
-        emit(name, content)
-        return name
+        return hashed_asset(emit, path.stem, content, ".webp" if width else path.suffix)
 
     for style in data["styles"]:
         for image in style["images"]:
@@ -160,6 +230,7 @@ def build(out, *, verify=False):
             image["thumb"] = asset(original, 640)
             image["src"] = asset(original, 1280)
             image["original"] = asset(original)
+    libraries = data["libraries"] = web_libraries(emit)
     html = render(data, compact=True).replace(LOGO, asset(LOGO))
 
     # Serve linked documents as plain UTF-8 text without a Markdown runtime or external requests.
@@ -179,7 +250,8 @@ def build(out, *, verify=False):
         if path.is_symlink() or (not path.is_dir() and name not in expected):
             raise SystemExit(f"Unexpected gallery file: {name}")
     count = sum(len(style["images"]) for style in data["styles"])
-    print(f"Gallery verified: {len(data['styles'])} styles, {count} samples, "
+    print(f"Gallery verified: {len(data['styles'])} styles, {count} art + {len(libraries['svg'])} SVG "
+          f"+ {len(libraries['drawio'])} draw.io samples, "
           f"{len(data['topics'])} topics, {len(expected)} files")
 
 

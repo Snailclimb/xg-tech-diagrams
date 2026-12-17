@@ -1872,10 +1872,10 @@ details[open] p{margin:9px 0}
       "looks": [
         "手绘插画"
       ],
-      "brief": "用手绘物件讲清组件分工，或对照同一条消息的不同去向。",
-      "limit": "用留白分组，箭头只连接有先后关系的动作。同一物件跨步骤保留标记。",
+      "brief": "跟着一次请求看组件如何协作，或对照同一输入下各方案为何得到不同结果。",
+      "limit": "把关键动作画在物件上，标清条件和去向。并列方案各自读完，别用箭头把它们串成步骤。",
       "keywords": "书架 透明 水彩 物件 项目概览 Redis 消息队列 消费 投递 检索 计数 RAG 数据变化 评分 Docker 存储 分工 交接 Agent 工作流",
-      "density": "适中",
+      "density": "较高",
       "colors": [
         "#27343C",
         "#B9D4DD",
@@ -1888,13 +1888,13 @@ details[open] p{margin:9px 0}
           "sampleId": "BK01",
           "src": "../assets/samples/BK01.png",
           "title": "本地评分架构",
-          "alt": "本地评分架构",
+          "alt": "本地应用接收简历 PDF，分别存放文件、记录和排队任务，领取任务后调用模型评分",
           "width": 1536,
           "height": 1024,
-          "brief": "用手绘物件区分应用、模型和存储各自的职责。",
-          "keywords": "Docker 评分 PostgreSQL RustFS Spring Boot Ollama 任务队列",
-          "focus": "沿本地应用的连线，区分模型调用、文件存储和任务排队。",
-          "caution": "右侧服务说明较小，窄屏先保留职责。深底检查箭头轮廓。",
+          "brief": "跟着一份简历看文件存在哪里、任务怎样排队、谁来评分。",
+          "keywords": "Docker 评分 PostgreSQL RustFS Spring Boot Ollama 任务队列 组件协作 请求流转 职责分工 产品图标 品牌图标 Logo 组件标志 PDF 文件图标",
+          "focus": "从 PDF 图标找到 Spring Boot，沿箭头看 RustFS、PostgreSQL 和 Redis 的标志旁各放了什么。",
+          "caution": "同一应用调用多个服务时分别连线。窄屏保留动作与去向，避免把并列职责画成顺序步骤。",
           "scenes": [
             "架构设计"
           ],
@@ -1902,6 +1902,7 @@ details[open] p{margin:9px 0}
             "一次评分任务涉及哪些服务？从提交的文件开始，沿着箭头看各个组件的分工。",
             "再看每条连接，区分模型调用、存储和排队。"
           ],
+          "fit": "用产品标志辨认组件，借文件、记录和队列说明各自的职责。",
           "original": "../assets/samples/BK01.png"
         },
         {
@@ -1928,13 +1929,13 @@ details[open] p{margin:9px 0}
           "sampleId": "BK03",
           "src": "../assets/samples/BK03.png",
           "title": "Redis 消息机制对比",
-          "alt": "Redis 消息机制对比",
+          "alt": "同一条消息，订阅者离线错过通知，列表中的消息取走后队列已空，流中待确认的消息闲置超时后可由 B 接手",
           "width": 1536,
           "height": 1024,
-          "brief": "同一消息标识下，分别看消费者离线、取走后宕机和待确认时的情况。",
-          "keywords": "消息队列 消费者 投递 Pub/Sub 订阅 List Stream PEL 待确认",
-          "focus": "逐栏读离线、取走后宕机和待确认三种情形。",
-          "caution": "三栏故障时点不同。空闲超时后可接手，别画成自动转交。",
+          "brief": "跟踪同一条消息，比较三种机制在不同故障时点留下了什么。",
+          "keywords": "消息队列 消费者 投递 Pub/Sub 订阅 List Stream PEL 待确认 机制对比 三栏对比 共同输入",
+          "focus": "先看共同的消息编号，再逐栏看离线、取走后宕机和待确认时，消息在哪里、谁能接手。",
+          "caution": "把各栏独有的条件画在动作旁。闲置超时后 B 可以接手，仍需主动领取。",
           "scenes": [
             "方案对比",
             "原理讲解"
@@ -1964,11 +1965,77 @@ details[open] p{margin:9px 0}
             "比较两条路径汇合的位置。"
           ],
           "original": "../assets/samples/BK04.png"
+        },
+        {
+          "sampleId": "BK10",
+          "src": "../assets/samples/BK10.png",
+          "title": "Go Channel 发送的三种情况",
+          "alt": "G1 向容量为 2 且未关闭的 channel 发送 10。若 G2 正在等待，10 直接交给 G2。无人等待时，有空位就写入缓冲区，两个槽位都满时 G1 阻塞。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "同样发送 10，什么时候直接交付，什么时候入队，什么时候阻塞？",
+          "keywords": "Go Golang Channel 发送 缓冲区 有缓冲通道 通道发送 发送阻塞 条件分流 条件分行 互斥分支 Gopher Go 标志 goroutine G1 G2 buf 缓冲槽 直接交付",
+          "focus": "沿着黄色的 10 看三行。第一行越过两个空槽，10 到了 G2 手里。第二行 10 落在左槽。第三行两个槽已被 1 和 2 占满，10 仍在 G1 手里。",
+          "caution": "三行表示三种独立情况。代码里的发送符号向左，图中数据从 G1 流向接收方或空槽。阻塞时不要画入槽箭头。",
+          "fit": "用一行代码和相同的数值，对照不同条件下数据的去向。",
+          "scenes": [
+            "原理讲解",
+            "执行流程"
+          ],
+          "preview": [
+            "假设 ch 是一个容量为 2 且尚未关闭的 channel。G1 执行 ch \u003c- 10 时，10 一定会先进入缓冲区吗？",
+            "G2 已在等着接收时，G1 可以直接把 10 交给它。没有接收方等待时才看缓冲区是否有空位。两个槽都满了，G1 就得等。"
+          ],
+          "original": "../assets/samples/BK10.png"
+        },
+        {
+          "sampleId": "BK09",
+          "src": "../assets/samples/BK09.png",
+          "title": "Go HTTP 服务优雅停机",
+          "alt": "收到 SIGTERM 后，Shutdown 关闭监听器并等待已有请求。请求完成后正常返回，等待 10 秒超时后请求仍可能在执行。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "关闭监听后，为什么还要等已有请求完成？",
+          "keywords": "Go Golang HTTP 优雅停机 优雅关闭 Shutdown srv.Shutdown(timeout) 超时 SIGTERM 退出信号 请求处理 等待 结果分支 关闭监听 监听器",
+          "focus": "左边的监听器已经关闭，中间的订单请求仍在写数据库。右边分别画出了请求完成和等待超时。",
+          "caution": "把计时器放在等待方。10 秒是本例的等待上限，超时一侧要保留请求仍在执行的迹象。",
+          "fit": "区分停止接收新请求、等待已有请求完成和等待超时。",
+          "scenes": [
+            "执行流程",
+            "原理讲解"
+          ],
+          "preview": [
+            "HTTP 服务收到 SIGTERM 时，还有一笔订单没有处理完。示例给 srv.Shutdown 留了 10 秒。",
+            "这 10 秒限制的是等待时间。Shutdown 超时返回时，已经接收的请求仍可能在执行。"
+          ],
+          "original": "../assets/samples/BK09.png"
+        },
+        {
+          "sampleId": "BK15",
+          "src": "../assets/samples/BK15.png",
+          "title": "Go 事务与数据库连接池",
+          "alt": "db.BeginTx 让 tx 占用唯一连接，db.ExecContext 等待空闲连接，当前函数无法继续执行到 tx.Commit()。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "连接池只有一条连接，程序为什么卡在 db.ExecContext？",
+          "keywords": "Go Golang Gopher database/sql 数据库连接池 事务 唯一连接 db.SetMaxOpenConns(1) db.BeginTx db.ExecContext tx.Commit() 循环等待 阻塞 资源占用",
+          "focus": "先看 tx 接通的蓝色连线，再看编辑器里高亮的 db.ExecContext。它在等连接，下面灰色的提交语句还没机会执行。",
+          "caution": "只画一条已接通的连接。要区分 db.ExecContext 和 tx.ExecContext，等待中的调用不能连到已被占用的连接上。",
+          "fit": "用当前代码行和资源占用关系解释循环等待。",
+          "scenes": [
+            "执行流程",
+            "原理讲解"
+          ],
+          "preview": [
+            "调用 db.SetMaxOpenConns(1) 后，在事务中误用了 db.ExecContext，会发生什么？",
+            "tx 持有唯一的连接，db.ExecContext 还要另取一条。当前函数得等它返回才能提交或回滚。没有超时或取消时，可能一直等下去。"
+          ],
+          "original": "../assets/samples/BK15.png"
         }
       ],
-      "visual": "圆润墨线勾轮廓，物件内铺淡彩。正文优先横幅和透明留白，也可用纯白或暖白底。",
-      "note": "按内容选择物件和构图。检索计数图只参考排布，不带入底部提醒。",
-      "fit": "用熟悉的物件讲清组件分工",
+      "visual": "用圆润墨线和淡彩画出浏览器、文件、代码和数据。启用品牌图标时，将准确的 Logo 放在组件名旁。正文优先横幅和透明留白，也可用纯白或暖白底。",
+      "note": "共用前提只写一次。遮住文章标题，能否认出技术对象？遮住结论，能否从动作推出结果？检索计数图不沿用底部提醒。",
+      "fit": "看清谁处理了什么，哪一步改变了结果",
       "paper": "#f7f5ed"
     }
   ],
@@ -2160,7 +2227,7 @@ function readCatalog(){
  source.textContent='';
  return data
 }
-const {styles,topics,recommended,common}=readCatalog();
+const {styles,topics,recommended,common,libraries}=readCatalog();
 const byID = new Map(styles.map(s=>[s.id,s]));
 const scenes = ['架构设计','执行流程','方案对比','原理讲解','算法推演','数据变化','并发时序','文章封面'];
 const looks = ['全部','简洁专业','手绘插画','卡通趣味','立体空间'];
@@ -2248,14 +2315,18 @@ const sceneAliases=new Map([
  ['架构图','架构设计'],['系统架构','架构设计'],['系统架构图','架构设计'],
  ['流程图','执行流程'],['时序图','并发时序'],['对比图','方案对比'],['封面图','文章封面']
 ]);
+// Keep sample IDs and field names together when Chinese and Latin words touch.
+function splitSearchTerms(q){
+ return q.replace(/([a-z0-9])(\p{Script=Han})/gu,'$1 $2').replace(/(\p{Script=Han})([a-z0-9])/gu,'$1 $2')
+   .replace(/\bmq\b/g,'消息队列').replace(/\ber\b(?:\s*图)?/g,'er图')
+   .split(/\s+/).filter(Boolean)
+}
 function searchQuery(text){
  const q=normalize(text),compact=q.replace(/\s+/g,'');
  if(scenes.includes(compact))return compact;
  if(sceneAliases.has(compact))return sceneAliases.get(compact);
  if(['mq','消息队列','messagequeue'].includes(compact))return '消息队列';
- // Match mixed-language queries such as Redis消息 and LRU缓存 without splitting sample IDs.
- return q.replace(/([a-z0-9])(\p{Script=Han})/gu,'$1 $2').replace(/(\p{Script=Han})([a-z0-9])/gu,'$1 $2')
-   .replace(/\bmq\b/g,'消息队列').split(/\s+/).map(word=>sceneAliases.get(word)||word).join(' ')
+ return splitSearchTerms(q).map(word=>sceneAliases.get(word)||word).join(' ')
 }
 function searchScene(q){return q.split(' ').find(term=>scenes.includes(term))||scene}
 const views={all:'全部风格',common:'常用风格',fav:'我的收藏',topics:'同题对比'};
@@ -2403,6 +2474,7 @@ function card(s){
   </article>`
 }
 function render(resetSlides=false){
+ if(library?.renderFiles())return;
  sidebar();filters();
  const isTopic=view==='topics',q=$('#query').value.trim();
  $('.controlbar').hidden=isTopic;
@@ -2420,6 +2492,7 @@ function render(resetSlides=false){
  $('#applied').innerHTML=`${q?'搜索「'+esc(q)+'」 ':''}${look==='全部'?'':look} <button ${action('resetFilters')}>清除筛选 ${icon('close')}</button>`;
  const emptyFav=view==='fav'&&!favorites.size;
  $('#list').innerHTML=visible.map(card).join('')||emptyResults(emptyFav,q);
+ library?.updateTabs(visible.length);
 }
 function tray(){
  const target=$('#tray');
@@ -2882,7 +2955,7 @@ document.addEventListener('click',event=>{
   case 'menu':setMenu(true);break;
   case 'hideMenu':if(!navigation)setMenu(false);break;
   case 'nav':chooseSection(id);if(!navigation)$('#rail [aria-pressed=true]')?.focus({preventScroll:true});break;
-  case 'reset':chooseSection('all');break;
+  case 'reset':library?.home();chooseSection('all');break;
   case 'resetFilters':resetFilters();render(true);break;
   case 'topic':topic=topics.find(t=>t.id===id);resetFilters();render(true);break;
   case 'look':look=id;render(true);$('#looks [aria-pressed=true]').focus({preventScroll:true});break;
@@ -2968,11 +3041,14 @@ detail.addEventListener('close',()=>{
   if(target&&!target.contains(document.activeElement))target.querySelector('.view')?.focus({preventScroll:true})
  }
 });
-$$('dialog').forEach(d=>d.addEventListener('click',event=>{
- if(event.target!==d)return;
- const b=d.getBoundingClientRect();
- if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)d.close()
-}));
+function closeOnBackdrop(d){
+ d.addEventListener('click',event=>{
+   if(event.target!==d)return;
+   const b=d.getBoundingClientRect();
+   if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)d.close()
+ })
+}
+$$('dialog').forEach(closeOnBackdrop);
 matchMedia('(max-width:840px)').addEventListener('change',()=>{if(document.body.classList.contains('nav-open'))setMenu(false)});
 function replaceHash(hash){
  try{history.replaceState(null,'',hash)}catch{/* File URLs may restrict history changes. */}
@@ -2981,6 +3057,7 @@ function route(){
  const key=location.hash.slice(1);
  if(detail.open)detail.close();
  if(comparison.open)comparison.close();
+ if(library?.route(key))return;
  if(key.startsWith('sample-')){
   const sample=samplesById.get(key.slice(7).toUpperCase());
   chooseSection('all');
@@ -3004,6 +3081,8 @@ window.addEventListener('storage',event=>{
  if(markDialog.open)markDialog.close();
  refreshMark()
 });
+// Only the web build includes the other collections and their interface.
+const library=libraries?setupLibraries(libraries):null;
 window.addEventListener('hashchange',route);
 refreshMark();
 route();

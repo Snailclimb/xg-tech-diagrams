@@ -85,6 +85,18 @@ for (const category of Object.keys(catalogData.recommended)) {
   assert.deepEqual(searchSamples(category), searchSamples('', category), category);
 }
 assert.equal(searchSamples('方案对比')[0], 'BK03');
+assert.equal(searchSamples('组件协作')[0], 'BK01');
+for (const query of ['品牌图标', 'Logo', '文件图标']) assert.equal(searchSamples(query)[0], 'BK01', query);
+assert.equal(searchSamples('Go')[0], 'BK10');
+assert.equal(searchSamples('Gopher')[0], 'BK10');
+assert.equal(searchSamples('机制对比')[0], 'BK03');
+for (const [query, id] of [
+  ['优雅停机', 'BK09'], ['SIGTERM', 'BK09'], ['Channel 发送', 'BK10'],
+  ['连接池', 'BK15'], ['db.ExecContext', 'BK15']
+]) {
+  assert.equal(searchSamples(query)[0], id, query);
+  assert.deepEqual(searchSamples(id), [id]);
+}
 for (const [alias, full] of [['微服务 架构图','微服务 架构设计'], ['缓存 流程图','缓存 执行流程']]) {
   assert.ok(searchSamples(alias).length);
   assert.deepEqual(searchSamples(alias), searchSamples(full));
@@ -186,13 +198,27 @@ console.log('Signature modes, four corners, drafts, preferences and clearing OK'
 
 const favoriteKey = 'xg-tech-diagrams-gallery-v1';
 field('#detail').close();
+const retiredSamples = ['BK05', 'BK06', 'BK07', 'BK08', 'BK11', 'BK12', 'BK13', 'BK14', 'BK16'];
+for (const retired of retiredSamples) {
+  assert.deepEqual(searchSamples(retired), []);
+  context.location.hash = '#sample-' + retired;
+  field('#notice').textContent = '';
+  context.route();
+  assert.equal(field('#detail').open, false);
+  assert.match(field('#notice').textContent, /已下架/);
+}
+context.location.hash = '';
 assert.equal(context.toggleFavorite(bookshelf, 2), true);
 assert.equal(searchSamples('', 'fav')[0], 'BK03');
 const stored = JSON.parse(prefs.get(favoriteKey));
 assert.equal(stored.samples[bookshelf.id], 'BK03');
 assert.equal(context.toggleFavorite(bookshelf, 2), false);
 assert.deepEqual(JSON.parse(prefs.get(favoriteKey)).samples, {});
-for (const [samples, expected] of [[undefined, 0], [{[bookshelf.id]:'R01'}, 0], [stored.samples, 2]]) {
+for (const [samples, expected] of [
+  [undefined, 0], [{[bookshelf.id]:'R01'}, 0], [stored.samples, 2],
+  ...retiredSamples.map(id => [{[bookshelf.id]:id}, 0]),
+  ...['BK09', 'BK10', 'BK15'].map(id => [{[bookshelf.id]:id}, bookshelf.images.findIndex(im => im.sampleId === id)])
+]) {
   prefs.set(favoriteKey, JSON.stringify({...stored, samples}));
   const restored = {...context};
   runInNewContext(source, restored);
@@ -215,3 +241,171 @@ for (const {items} of catalogData.topics) {
   }
 }
 console.log('Favorite sample restoration, share links and pinned comparison paging OK');
+
+// Exercise the offline SVG page's own filter against its built search data.
+const svgPage = readFileSync(new URL('../skills/xg-svg/gallery/index.html', import.meta.url), 'utf8');
+const svgCards = Array.from(svgPage.matchAll(/<article id="([^"]+)" data-group="([^"]+)" data-search="([^"]*)">([\s\S]*?)<\/article>/g),
+  ([, id, group, search, markup]) => ({
+    id, dataset: {group, search},
+    querySelector(selector) {
+      if (selector === 'img') return {alt: markup.match(/alt="([^"]*)"/)[1]};
+      return {textContent: markup.match(new RegExp('<' + selector + '>(.*?)</' + selector + '>'))[1]};
+    }
+  }));
+assert.equal(svgCards.length, 24);
+const stylePicker = svgPage.match(/<details id="svg-styles">[\s\S]*?<\/details>/)[0];
+const svgChoices = Array.from(stylePicker.matchAll(/<button data-lib="([^"]+)" data-call="([^"]+)"/g),
+  ([, lib, call]) => ({
+    dataset: {lib, call},
+    closest(selector) { return selector === 'figcaption' || selector === '[data-lib]' ? this : null; },
+    querySelector() {}, append(label) { this.label = label; }
+  }));
+assert.equal(svgChoices.length, 4);
+const copied = [], clipboard = {writeText: async text => { copied.push(text); }};
+const denied = {writeText: async () => { throw Error('clipboard denied'); }};
+const manualField = {focus() {}, select() { this.selected = this.value; }};
+const svgSearch = {value: ''}, activeGroup = {textContent: '全部'};
+const svgDocument = {
+  querySelector: s => s === 'input' ? svgSearch : s === '.filter[aria-pressed=true]' ? activeGroup : {addEventListener() {}},
+  querySelectorAll: s => s === 'article' ? svgCards : s === '#svg-styles [data-call]' ? svgChoices : [],
+  createElement: tag => tag === 'textarea' ? {...manualField} : {append(input) { this.input = input; }}
+};
+const svgContext = {document: svgDocument, window: {addEventListener() {}}, navigator:{clipboard}, setTimeout() {}};
+runInNewContext(svgPage.match(/<script>([\s\S]*?)<\/script>/)[1], svgContext);
+for (const choice of svgChoices) {
+  await choice.onclick();
+  assert.equal(copied.pop(), choice.dataset.call);
+  assert.equal(choice.textContent, '已复制');
+}
+svgContext.navigator.clipboard = denied;
+await svgChoices[0].onclick();
+assert.equal(svgChoices[0].label.input.selected, svgChoices[0].dataset.call);
+const goExamples = ['array-slice-assignment', 'slice-growth', 'rwmutex-writer'];
+svgSearch.value = 'Go 横版';
+svgSearch.oninput();
+assert.deepEqual(svgCards.filter(c => !c.hidden).map(c => c.id), goExamples);
+for (const [q, id] of [['布隆过滤器','bloom-filter-false-positive'], ['消息队列','payment-outbox'],
+  ['微信支付','order-lock-callback'], ['pUbLiSh','redis-pub-sub-delivery'], ['缓存读取 89元','cache-read']]) {
+  svgSearch.value = q;
+  svgSearch.oninput();
+  assert.deepEqual(svgCards.filter(c => !c.hidden).map(c => c.id), [id], q);
+}
+activeGroup.textContent = '并发与时序';
+svgSearch.oninput();
+assert.ok(svgCards.every(c => c.hidden));
+console.log('SVG gallery labels, multi-word search and category filters OK');
+
+// Feed the same viewer a narrow viewport and the website's optional width presets.
+const viewPart = key => field('[data-view-' + key + ']');
+const preset = ['320','480'].map(viewWidth => ({...field(viewWidth), dataset: {viewWidth}}));
+viewPart('tools').querySelectorAll = () => preset;
+const stage = Object.assign(viewPart('stage'), {
+  clientWidth: 390, clientHeight: 680, scrollTo() {},
+  getBoundingClientRect: () => ({left: 0, top: 0}),
+  replaceChildren(img) { this.img = img; },
+  addEventListener(name, handler) { this[name] = handler; }
+});
+svgContext.Image = class {
+  constructor() { this.naturalWidth = 520; this.naturalHeight = 396; this.style = {}; }
+  get width() { return parseInt(this.style.width) || this.naturalWidth; }
+  get height() { return this.width * this.naturalHeight / this.naturalWidth; }
+  getBoundingClientRect() { return {left: 0, top: 0, width: this.width, height: this.height}; }
+};
+const viewer = svgContext.setupImageViewer({...field('viewer'), querySelector: field});
+const thumb = {src: 'example.svg', dataset: {}, getBoundingClientRect: () => ({width: 336})};
+viewer(thumb, '缓存读取');
+const first = stage.img;
+first.onload();
+assert.equal(first.width, 390);
+viewPart('original').onclick();
+assert.equal(first.width, 520);
+for (const button of preset) {
+  button.onclick();
+  assert.equal(first.width, Number(button.dataset.viewWidth));
+}
+const touches = x => [{clientX: 190-x, clientY: 300}, {clientX: 190+x, clientY: 300}];
+stage.touchstart({touches: touches(40)});
+stage.touchmove({touches: touches(80), preventDefault() {}});
+assert.equal(first.width, 960);
+viewer({...thumb, dataset:{viewSrc:'original.png'}}, '订单状态');
+stage.img.onload();
+first.onerror();
+assert.equal(stage.img.src, 'original.png');
+assert.equal(stage.img.width, 390);
+console.log('Shared gallery viewer fit, original, widths, pinch and image replacement OK');
+
+// Exercise the website's shared search and routes without spinning up a browser.
+const gallerySource = name => readFileSync(new URL('../gallery-src/' + name, import.meta.url), 'utf8');
+const libraries = {
+  stylePicker,
+  svg: svgCards.map(card => ({id:card.id, groups:[card.dataset.group], title:card.querySelector('h2').textContent,
+    alt:card.querySelector('img').alt, caption:card.querySelector('p').textContent, search:card.dataset.search})),
+  drawio: JSON.parse(gallerySource('drawio.json')).map(item => ({...item, search:item.caption}))
+};
+const tabs = ['all','svg','drawio'].map(kind => ({
+  dataset:{kind}, setAttribute() {}, removeAttribute() {}, querySelector: () => field('count-'+kind)
+}));
+let pickerMounted = false;
+const webDocument = {
+  ...context.document, body:{dataset:{}, append() {}, insertAdjacentHTML() {}},
+  createElement: () => ({append() {}, addEventListener() {}, setAttribute() {},
+    insertAdjacentHTML(where, markup) { if (markup === stylePicker) pickerMounted = true; }}),
+  querySelectorAll: selector => selector === '#collections a' ? tabs : []
+};
+field('.topbar').after = field('.topbar').insertAdjacentHTML = field('#rail').insertAdjacentHTML = () => {};
+field('#list').classList.remove = () => {};
+field('#catalog').textContent = JSON.stringify({...catalogData, libraries});
+const web = {...context, document:webDocument, location:{hash:'#svg'}, navigator:{clipboard}, setupImageViewer:() => {}};
+const starsKey = 'xg-tech-diagrams-file-favorites-v1';
+prefs.set(starsKey, JSON.stringify(['svg-cache-read','retired-file']));
+field('#query').value = '';
+runInNewContext(source + '\n' + gallerySource('library.js'), web);
+const cards = () => Array.from(field('#list').innerHTML.matchAll(/id="file-([^"]+)"/g), m => m[1]);
+const counts = () => tabs.map(tab => tab.querySelector().textContent);
+const searchSite = text => { field('#query').value = text; web.render(true); };
+function openTab(name) {
+  web.location.hash = '#' + name;
+  web.route();
+  assert.equal(webDocument.body.dataset.collection, name);
+  assert.equal(field('#svg-styles').hidden, name !== 'svg');
+}
+assert.ok(pickerMounted);
+assert.equal(field('#svg-styles').hidden, false);
+for (const target of svgChoices) {
+  events.click({target});
+  assert.equal(copied.pop(), target.dataset.call);
+}
+Object.assign(field('#manual textarea'), manualField);
+web.navigator.clipboard = denied;
+events.click({target:svgChoices[1]});
+await new Promise(setImmediate); // The delegated click handler does not return the clipboard promise.
+assert.equal(field('#manual').open, true);
+assert.equal(field('#manual textarea').selected, svgChoices[1].dataset.call);
+field('#manual').close();
+console.log('Four SVG style calls and manual clipboard fallback OK in both galleries');
+assert.equal(cards().length, svgCards.length);
+searchSite('Go 横版');
+assert.deepEqual(cards(), goExamples);
+searchSite('Redis消息');
+assert.deepEqual(cards(), ['redis-pub-sub-delivery']);
+searchSite('缓存读取');
+assert.deepEqual(cards(), ['cache-read']);
+assert.deepEqual(counts(), [6,1,2]);
+assert.match(field('#list').innerHTML, /download="cache-read.svg"/);
+assert.match(field('#list').innerHTML, /取消收藏缓存读取/);
+openTab('drawio');
+assert.equal(field('#query').value, '缓存读取');
+assert.deepEqual(cards(), ['cache-read','order-diagrams']);
+assert.match(field('#list').innerHTML, /download="cache-read.drawio"/);
+assert.doesNotMatch(field('#list').innerHTML, /取消收藏缓存读取/);
+for (const query of ['ER 图', 'ER图', 'er']) {
+  searchSite(query);
+  assert.deepEqual(cards(), ['order-diagrams']);
+  assert.deepEqual(counts(), [0,0,1]);
+}
+openTab('all');
+assert.match(field('#list').innerHTML, /href="#drawio"/);
+searchSite('BK03');
+assert.deepEqual(counts(), [1,0,0]);
+openTab('svg');
+console.log('Website tabs, shared search, distinct favorites and download names OK');

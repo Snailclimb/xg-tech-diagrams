@@ -18,6 +18,9 @@ from test_examples import check_sources
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_gallery import offline
+from build_svg_gallery import render as svg_gallery
+sys.path.insert(0, str(ROOT / "skills/xg-svg/scripts"))
+from check_svg import inspect as inspect_svg
 REPO = "xg-tech-diagrams"
 REPO_URL = urlunsplit(("https", "github.com", f"/Snailclimb/{REPO}", "", ""))
 LATEST_RELEASE = REPO_URL + "/releases/latest"
@@ -25,7 +28,21 @@ RELEASE_BADGE = urlunsplit(("https", "img.shields.io", f"/github/v/release/Snail
 AUTHOR_URL = urlunsplit(("https", "javaguide.cn", "/", "", ""))
 ONLINE = urlunsplit(("https", "draw.javaguide.cn", "/", "", ""))
 ART = "skills/xg-tech-diagrams"
+GOPHER_CREDITS = {
+    "Go Gopher": urlunsplit(("https", "go.dev", "/blog/gopher", "", "")),
+    "CC BY 4.0": urlunsplit(("https", "creativecommons.org", "/licenses/by/4.0/", "", "")),
+}
 DRAW = "skills/xg-drawio"
+SVG = "skills/xg-svg"
+SVG_NAMES = """uploaded-parts-gap horizontal-and-vertical-sharding rpc-architecture-detail
+late-stock-release merge-idempotency order-lock-callback redis-pub-sub-delivery
+pipeline-and-agent-decisions voice-subtitle-submit like-events cart-merge promotion-order
+receipt-coverage record-snapshot transfer-timeout refund-eligibility bloom-filter-false-positive
+attempt-ownership attempt-ownership-check payment-outbox cache-read
+array-slice-assignment slice-growth rwmutex-writer""".split()
+SVG_SAMPLES = {f"{SVG}/assets/samples/{name}.svg" for name in SVG_NAMES}
+README_SVGS = {"docs/replication-lag.svg", "docs/circular-queue.svg", "docs/inventory-deduplication.svg"}
+SVG_DIAGRAMS = SVG_SAMPLES | README_SVGS
 DRAW_EDITOR = urlunsplit(("https", "app.diagrams.net", "/", "", ""))
 DRAW_EDITOR_DOCS = {"README.md", f"{DRAW}/references/export-and-files.md"}
 GALLERY = f"{ART}/gallery/index.html"
@@ -48,7 +65,7 @@ CORE = {"scripts/build_gallery.py", "AGENTS.md", "README.md", "CHANGELOG.md", ".
         "tests/sample_files.py", "tests/check.py",
         "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
         "tests/test_examples.py", "tests/test_edit_page.py", "tests/test_build_drawio.py"}
-for skill in (ART, DRAW):
+for skill in (ART, DRAW, SVG):
     CORE.update(f"{skill}/{file}" for file in ("LICENSE", "SKILL.md", "agents/openai.yaml"))
 CORE.update(f"{ART}/{file}" for file in (
     "ASSETS-LICENSE.md", "gallery/index.html", "references/style-catalog.md",
@@ -63,9 +80,20 @@ CORE.update(f"{DRAW}/{file}" for file in (
 CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
 CORE.update(f"{DRAW}/examples/{name}.spec.json" for name in SPEC_DIAGRAMS)
 CORE.update(LOGOS)
+CORE.update(SVG_DIAGRAMS)
+CORE.update(("tests/test_svg.py", "tests/test_svg_geometry.py", "scripts/build_svg_gallery.py",
+             "gallery-src/svg.template.html", "gallery-src/svg-styles.css"))
+CORE.update(f"gallery-src/{name}" for name in ("image-viewer.js", "drawio.json", "library.css", "library.js"))
+CORE.update(f"{SVG}/{path}" for path in (
+    "ASSETS-LICENSE.md", "DIAGRAM-DESIGN-LICENSE.txt", "gallery/index.html", "references/sample-index.md",
+    "references/drawing.md", "references/composition.md", "references/review.md",
+    "scripts/check_svg.py", "scripts/geometry.py", "scripts/preview.html",
+    "assets/primitives.svg", "references/styles.md"))
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
-IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": 4, "illustrated-encyclopedia": 4,
+# Retired sample IDs must never resolve to different pictures.
+BOOKSHELF_NUMBERS = (1, 2, 3, 4, 9, 10, 15)
+IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": len(BOOKSHELF_NUMBERS), "illustrated-encyclopedia": 4,
                 "isometric": 3, "flat-cartoon": 2, "engineering": 2,
                 "warm-paper-knowledge": 3, "pixel-art": 2}
 
@@ -75,7 +103,8 @@ def sample_names():
     for number, key in enumerate(IDS):
         prefix = "BK" if key == "bookshelf-handdrawn" else chr(65 + number)
         ext = "png" if prefix == "BK" else "webp"
-        for i in range(1, IMAGE_COUNTS.get(key, 1) + 1):
+        numbers = BOOKSHELF_NUMBERS if prefix == "BK" else range(1, IMAGE_COUNTS.get(key, 1) + 1)
+        for i in numbers:
             names.add(f"{ART}/assets/samples/{prefix}{i:02}.{ext}")
     return names
 
@@ -91,10 +120,21 @@ def read(name):
 
 def check_content(name):
     body = read(name)
+    if name == f"{ART}/ASSETS-LICENSE.md":
+        require("Renee French" in body, "Check Go Gopher attribution")
+        for title, url in GOPHER_CREDITS.items():
+            link = f"[{title}]({url})"
+            require(body.count(link) == 1 and "!" + link not in body, f"Check {title} credit link")
+            body = body.replace(link, "")
     if name in DRAW_EDITOR_DOCS:
         link = f"[draw.io 在线编辑器]({DRAW_EDITOR})"
         require(body.count(link) == 1 and "!" + link not in body, f"Check editor link in {name}")
         body = body.replace(link, "")
+    if name in SVG_DIAGRAMS or name in (f"{SVG}/assets/primitives.svg", f"{SVG}/scripts/check_svg.py"):
+        namespace = urlunsplit(("http", "www" + ".w3.org", "/2000/svg", "", ""))
+        field = f'xmlns="{namespace}"' if name.endswith(".svg") else f'NS = "{namespace}"'
+        require(body.count(field) == 1, f"Check SVG namespace in {name}")
+        body = body.replace(field, "")
     if name in LOGOS:
         # The SVG namespace identifies the format. Keep external resources disallowed.
         namespace = urlunsplit(("http", "www" + ".w3.org", "/2000/svg", "", ""))
@@ -155,7 +195,7 @@ def check_licenses():
     require(license_text.startswith("MIT License\n") and notice
             and "Permission is hereby granted" in license_text
             and "THE SOFTWARE IS PROVIDED" in license_text, "Check MIT license and copyright")
-    for skill in (ART, DRAW):
+    for skill in (ART, DRAW, SVG):
         require(read(f"{skill}/LICENSE") == license_text, f"Inconsistent license in {skill}")
     terms = read(f"{ART}/ASSETS-LICENSE.md")
     require(notice[0] in terms.splitlines() and "assets/samples/" in terms
@@ -164,6 +204,9 @@ def check_licenses():
     require("(LICENSE)" in read("README.md") and f"({ART}/ASSETS-LICENSE.md)" in read("README.md")
             and 'href="../ASSETS-LICENSE.md"' in read(GALLERY),
             "Missing license links")
+    svg_terms = read(f"{SVG}/ASSETS-LICENSE.md")
+    require(f"{len(SVG_SAMPLES)} 张" in svg_terms and "(DIAGRAM-DESIGN-LICENSE.txt)" in svg_terms
+            and f"({SVG}/ASSETS-LICENSE.md)" in read("README.md"), "Check SVG sample credits")
 
 
 class Links(HTMLParser):
@@ -312,7 +355,7 @@ def check_links(files, rows):
     anchors, refs = {}, []
     for name in sorted(files):
         # Template links are relative to the rendered Skill page, checked below.
-        if name == TEMPLATE or not name.endswith((".md", ".html")):
+        if name in (TEMPLATE, "gallery-src/svg.template.html") or not name.endswith((".md", ".html")):
             continue
         body = read(name)
         if name.endswith(".md"):
@@ -330,6 +373,8 @@ def check_links(files, rows):
             anchors[name].update("topic-" + t["id"] for t in parser.catalog["topics"])
         refs.extend((name, url) for url in urls)
     for name, url in refs:
+        if name == f"{ART}/ASSETS-LICENSE.md" and url in GOPHER_CREDITS.values():
+            continue
         if name in DRAW_EDITOR_DOCS and url == DRAW_EDITOR:
             continue
         if name == GALLERY and url == REPO_URL:
@@ -362,7 +407,7 @@ def inventory(folder):
             continue
         require(not path.is_symlink(), f"Symlink in package: {path.name}")
         if path.is_dir():
-            if path.name == ".local" and folder in (ROOT, ROOT / ART, ROOT / DRAW):
+            if path.name == ".local" and folder in (ROOT, ROOT / ART, ROOT / DRAW, ROOT / SVG):
                 continue
             if path.name != "__pycache__":
                 yield from inventory(path)
@@ -373,7 +418,7 @@ def inventory(folder):
 
 def check_skills():
     calls = {}
-    for skill in (ART, DRAW):
+    for skill in (ART, DRAW, SVG):
         header = read(f"{skill}/SKILL.md").split("---\n", 2)
         require(len(header) == 3 and not header[0] and header[2].strip(),
                 f"Check entry point in {skill}")
@@ -398,9 +443,14 @@ def check_skills():
 
 def check():
     offline(check=True)
+    require(read(f"{SVG}/gallery/index.html") == svg_gallery(), "Run scripts/build_svg_gallery.py")
     files = set(inventory(ROOT))
     expected = CORE | sample_names() | {README_PREVIEW} | PREVIEWS
     require(files == expected, f"Review package file list: {expected ^ files}")
+    inspect_svg(ROOT / SVG / "assets/primitives.svg")
+    for name in SVG_DIAGRAMS:
+        root, _, _ = inspect_svg(ROOT / name)
+        require(root.find('.//*[@data-text-role="key"]') is not None, f"Mark a key reading in {name}")
     check_sample(ROOT / README_PREVIEW, 3262, 1436)
     for name in PREVIEWS:
         check_sample(ROOT / name, drawio_preview=True)
@@ -408,6 +458,9 @@ def check():
         check_content(name)
     latest = re.search(r"^## (v\d+\.\d+\.\d+ · \d{4}-\d{2}-\d{2})$", read("CHANGELOG.md"), re.M)
     readme = read("README.md")
+    for name in README_SVGS:
+        require(f'src="{name}"' in readme and f'href="{name}"' in readme,
+                f"Check README preview and link: {name}")
     require(latest and f"### {latest[1]}" in readme.splitlines()
             and "](CHANGELOG.md)" in readme, "Check latest version and changelog link")
     defaults = read(f"{ART}/references/defaults.md")
@@ -445,7 +498,7 @@ def check():
         page = read(f"{ART}/references/styles/{dest}").splitlines()
         require(page[0] == "# " + title.replace(" `", " · ").rstrip("`")
                 and any(line.strip() for line in page[1:]), f"Check style page {dest}")
-    print(f"{len(files)} files, 2 skills, {len(IDS)} styles, {len(sample_names())} samples, "
+    print(f"{len(files)} files, 3 skills, {len(IDS)} styles, {len(sample_names())} art + {len(SVG_SAMPLES)} SVG samples, "
           f"{check_links(files, rows)} links OK")
     return expected
 

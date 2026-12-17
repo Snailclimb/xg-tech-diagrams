@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="407" viewBox="0 0 520 407" role="img" lang="zh-CN" aria-labelledby="refund-eligibility-title refund-eligibility-desc" id="refund-eligibility-root">
+  <title id="refund-eligibility-title">100 元红包到期，退 20 元还是 30 元？</title>
+  <desc id="refund-eligibility-desc">未领取的 20 元关闭领取后建余款退款单。小 G 的 10 元仍属已领取资金。结果未明只查原单，查到成功则确认到账；只有停止补发且确认所有转账均未付款后，才可按约定另建补偿退款单。</desc>
+  <rect width="520" height="407" rx="6" fill="#FAFAF7"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232B2B">
+    <text x="20" y="35" fill="#232B2B" font-size="22" font-weight="650">100 元红包到期，退 20 元还是 30 元？</text>
+    <text x="20" y="63" fill="#53605C" font-size="16" font-weight="480">到期时，只有尚未分给群友的钱可以直接退回。</text>
+    <g id="breakdown" transform="translate(0 0)">
+    <rect x="25" y="87" width="329" height="46" rx="2" fill="#DFEDE5" stroke="#2B664E" stroke-width="1.4"/>
+    <text x="189.5" y="117" fill="#2B664E" font-size="19" font-weight="650" text-anchor="middle">70 元</text>
+    <rect x="354" y="87" width="47" height="46" rx="2" fill="#F8E6D3" stroke="#95501E" stroke-width="1.4"/>
+    <text x="377.5" y="117" fill="#95501E" font-size="16" font-weight="650" text-anchor="middle" data-text-role="key">10 元</text>
+    <rect x="401" y="87" width="94" height="46" rx="2" fill="#E0EBF3" stroke="#345D79" stroke-width="1.4"/>
+    <text x="448.0" y="117" fill="#345D79" font-size="19" font-weight="650" text-anchor="middle" data-text-role="key">20 元</text>
+    <text x="161" y="162" fill="#2B664E" font-size="17" font-weight="570" text-anchor="middle">前 7 人已到账</text>
+    <path d="M448 137V175" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M448 175l-4 -6m4 6 4-6" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <text x="450" y="200" fill="#345D79" font-size="17" font-weight="570" text-anchor="middle" data-text-role="key">未领 20 元</text>
+    <text x="449" y="225" fill="#345D79" font-size="17" font-weight="570" text-anchor="middle">退给发送人</text>
+    <path d="M377 137V176Q377 189 364 189H183" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M183 189l6 -4m-6 4 6 4" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <text x="22" y="195" fill="#95501E" font-size="18" font-weight="640">小 G 已领 10 元</text>
+    <text x="22" y="224" fill="#232B2B" font-size="16" font-weight="510">查原转账单，确认是否到账。</text>
+    </g>
+    <path d="M20 246H500" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"/>
+    <g id="check-transfers" transform="translate(0 0)">
+    <circle cx="30" cy="275" r="5" fill="#2B664E" stroke="none" stroke-width="1.5"/>
+    <text x="47" y="281" fill="#2B664E" font-size="16.5" font-weight="620">查到成功流水</text>
+    <text x="183" y="281" fill="#232B2B" font-size="16" font-weight="500">确认小 G 已到账。</text>
+    <circle cx="30" cy="316" r="5" fill="#95501E" stroke="none" stroke-width="1.5"/>
+    <text x="47" y="322" fill="#95501E" font-size="16.5" font-weight="620">结果仍未知</text>
+    <text x="183" y="322" fill="#232B2B" font-size="16" font-weight="500" data-text-role="key">继续查原单，留着这 10 元。</text>
+    <circle cx="30" cy="357" r="5" fill="#93402B" stroke="none" stroke-width="1.5"/>
+    <text x="47" y="363" fill="#93402B" font-size="16.5" font-weight="620">已停止补发</text>
+    <text x="183" y="363" fill="#232B2B" font-size="16" font-weight="500">所有尝试都已终止且未付款，</text>
+    <text x="183" y="388" fill="#93402B" font-size="16" font-weight="560">才按约定另建补偿退款单。</text>
+    </g>
+  </g>
+</svg>

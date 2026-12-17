@@ -1,0 +1,20 @@
+/* Collapsed by default. Each figure comes from a group in primitives.svg. */
+#svg-styles{margin:0 0 18px;background:white;border:1px solid #dce5de;border-radius:12px}
+#svg-styles summary{display:flex;align-items:center;gap:14px;padding:11px 16px;cursor:pointer;font-size:15px;font-weight:650;color:var(--green);list-style:none}
+#svg-styles summary::-webkit-details-marker{display:none}
+#svg-styles summary span{font-size:13px;font-weight:400;color:#5b6c62}
+#svg-styles summary::after{content:"";width:7px;height:7px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#svg-styles[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.svg-choices{display:flex;flex-wrap:wrap;gap:12px;padding:0 12px 12px}
+.svg-choices figure{flex:1 1 max(352px,50% - 6px);min-width:0;margin:0;border:1px solid #e1e8e3;border-radius:9px;overflow:hidden}
+.svg-choices svg{display:block;width:100%;height:auto}
+.svg-choices figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;border-top:1px solid #e9ede9;padding:7px 12px;font-size:14px}
+.svg-choices figcaption span{font-size:13px;color:#5b6c62}
+.svg-choices button{margin-left:auto;font-size:13px;min-height:36px;padding:0 12px;background:#eaf4ee;color:var(--green);font-weight:600}
+.svg-choices label{flex-basis:100%;color:#5b6c62}
+.svg-choices textarea{width:100%;font:inherit;display:block;padding:7px 10px;resize:vertical;color:var(--ink);border:1px solid #bdcdc3;border-radius:8px}
+@media(max-width:520px){
+ .svg-choices{padding:0 8px 8px}
+ #svg-styles summary span,.svg-choices figcaption span{display:none}
+ #svg-styles{margin-bottom:12px}
+}

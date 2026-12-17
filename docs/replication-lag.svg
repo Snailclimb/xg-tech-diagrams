@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="486" viewBox="0 0 1020 486" role="img" lang="zh-CN" aria-labelledby="replica-title replica-desc">
+  <title id="replica-title">写入成功，为什么马上读还是旧值？</title>
+  <desc id="replica-desc">同一商品，主库和从库的价格原先都是 80 元，采用异步复制，没有缓存。t1 主库提交新价格 90 元并向客户端返回写成功，不等从库。t2 客户端读从库，得到旧值 80 元。t3 从库才应用这次更新。t4 客户端再读从库，得到 90 元。从 t1 到 t3 之间，主库是 90 元而从库仍是 80 元，这段时间读从库会读到旧值。</desc>
+  <defs>
+    <marker id="replica-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#7A6A8F"/>
+    </marker>
+  </defs>
+  <rect id="replica-paper" width="1020" height="486" rx="8" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#232A2B">
+
+    <g id="replica-heading">
+      <text x="28" y="46" font-size="30" font-weight="600" data-text-role="key">写入成功，为什么马上读还是旧值？</text>
+      <text x="28" y="76" font-size="20" fill="#535957">同一商品的价格 · 异步复制，无缓存 · 原先主从都是 80 元</text>
+    </g>
+
+    <g id="replica-stale-window">
+      <rect x="400" y="96" width="300" height="284" fill="#F0DDB6" opacity="0.6"/>
+      <text x="550" y="369" text-anchor="middle" font-size="39" font-weight="600" fill="#8A4B12" data-text-role="key">读从库是旧值</text>
+    </g>
+
+    <g id="replica-ticks" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 4" data-connector="false">
+      <path d="M400 96V312M520 96V312M700 96V312M840 96V312"/>
+    </g>
+
+    <g id="replica-primary-row">
+      <text x="28" y="138" font-weight="600">主库</text>
+      <rect x="260" y="112" width="140" height="38" fill="#EDF1F3" stroke="#D8D9D1"/>
+      <rect x="400" y="112" width="590" height="38" fill="#DDEEE6" stroke="#D8D9D1"/>
+      <text x="330" y="138" text-anchor="middle" font-size="24">80 元</text>
+      <text x="695" y="138" text-anchor="middle" font-size="24" font-weight="600">90 元</text>
+      <text x="982" y="138" text-anchor="end" font-size="18" fill="#535957">价格</text>
+    </g>
+
+    <g id="replica-replication">
+      <text x="550" y="172" text-anchor="middle" font-size="20" fill="#5E5073">异步复制，主库不等从库</text>
+      <path d="M404 186H694" fill="none" stroke="#7A6A8F" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#replica-async)"/>
+    </g>
+
+    <g id="replica-replica-row">
+      <text x="28" y="240" font-weight="600">从库</text>
+      <rect x="260" y="214" width="440" height="38" fill="#EDF1F3" stroke="#D8D9D1"/>
+      <rect x="700" y="214" width="290" height="38" fill="#DDEEE6" stroke="#D8D9D1"/>
+      <text x="480" y="240" text-anchor="middle" font-size="24">80 元</text>
+      <text x="845" y="240" text-anchor="middle" font-size="24" font-weight="600">90 元</text>
+      <text x="982" y="240" text-anchor="end" font-size="18" fill="#535957">价格</text>
+    </g>
+
+    <g id="replica-client-row">
+      <text x="28" y="297" font-weight="600">客户端读从库</text>
+      <path d="M260 290H404M534 290H846" stroke="#BDBEB7" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="520" cy="290" r="6" fill="#C2551F"/>
+      <text x="508" y="304" text-anchor="end" font-size="39" font-weight="600" fill="#B04A17" data-text-role="key">80 元</text>
+      <circle cx="840" cy="290" r="6" fill="#2B6A54"/>
+      <text x="854" y="304" font-size="39" font-weight="600" fill="#255F4D" data-text-role="key">90 元</text>
+    </g>
+
+    <g id="replica-time-labels" text-anchor="middle" font-size="20" transform="translate(0 24)">
+      <g font-family="Menlo, Consolas, monospace" font-weight="600">
+        <text x="400" y="382">t1</text>
+        <text x="520" y="382">t2</text>
+        <text x="700" y="382">t3</text>
+        <text x="840" y="382">t4</text>
+      </g>
+      <text x="400" y="410">提交新价格</text>
+      <text x="400" y="438">返回写成功</text>
+      <text x="520" y="410">读从库</text>
+      <text x="700" y="410">从库应用更新</text>
+      <text x="840" y="410">再读从库</text>
+    </g>
+  </g>
+</svg>

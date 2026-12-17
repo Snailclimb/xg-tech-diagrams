@@ -44,5 +44,8 @@
 | BK02 | [书架手绘](styles/bookshelf-handdrawn.md) | [检索计数](../assets/samples/BK02.png) |
 | BK03 | [书架手绘](styles/bookshelf-handdrawn.md) | [Redis 消息机制对比](../assets/samples/BK03.png) |
 | BK04 | [书架手绘](styles/bookshelf-handdrawn.md) | [标准与辩论流程](../assets/samples/BK04.png) |
+| BK10 | [书架手绘](styles/bookshelf-handdrawn.md) | [Go Channel 发送的三种情况](../assets/samples/BK10.png) |
+| BK09 | [书架手绘](styles/bookshelf-handdrawn.md) | [Go HTTP 服务优雅停机](../assets/samples/BK09.png) |
+| BK15 | [书架手绘](styles/bookshelf-handdrawn.md) | [Go 事务与数据库连接池](../assets/samples/BK15.png) |
 
-换题时按当前正文重建关系。为新样图分配新 ID，调整顺序时保持现有 ID 和图片的对应关系。
+换题时按当前正文重建关系。新样图使用新 ID，调整顺序时保持原编号。BK05–BK08、BK11–BK14、BK16 已下架，保留原编号，不再分配给其他图片。

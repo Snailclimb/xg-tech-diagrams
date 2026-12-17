@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="396" viewBox="0 0 520 396" role="img" lang="zh-CN" aria-labelledby="rpc-roundtrip-title rpc-roundtrip-desc" id="rpc-architecture-detail-root">
+  <title id="rpc-roundtrip-title">一次 Netty 调用，响应交给哪个 Future？</title>
+  <desc id="rpc-roundtrip-desc">客户端代理把 hello(hello) 封装成请求。Netty 客户端选好实例，发送前按业务 requestId 登记 Future。服务端解码并反射执行方法，把同一编号带回。客户端解码后按 7be2 取走等待记录，完成对应的 Future。93af 仍在等待。图中业务编号为 UUID 的简写。</desc>
+  <rect x="0" y="0" width="520" height="396" rx="6" fill="#FAFAF7" stroke="none" stroke-width="1.4"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#272D2B">
+    <text x="20" y="36" fill="#272D2B" font-size="21.5" font-weight="650" text-anchor="start">一次 Netty 调用，响应交给哪个 Future？</text>
+    <g id="endpoints">
+      <g transform="translate(22 61)">
+        <rect x="0" y="0" width="42" height="30" rx="4" fill="#E0EBF3" stroke="#345D79" stroke-width="1.6"/>
+        <path d="M0 8H42M5 35H37M18 31V35M24 31V35" fill="none" stroke="#345D79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="5" cy="4" r="1.2" fill="#345D79" stroke="none" stroke-width="1.5"/>
+        <circle cx="10" cy="4" r="1.2" fill="#345D79" stroke="none" stroke-width="1.5"/>
+        <path d="M10 14L15 19L10 24M21 24H30" fill="none" stroke="#345D79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="76" y="75" fill="#345D79" font-size="17" font-weight="650" text-anchor="start">客户端代理</text>
+      <text x="76" y="97" fill="#505D59" font-size="14.5" font-weight="500" text-anchor="start">封装方法和参数</text>
+      <g transform="translate(371 61)">
+        <rect x="0" y="0" width="40" height="15" rx="3" fill="#DFEDE5" stroke="#29644F" stroke-width="1.6"/>
+        <circle cx="7" cy="7.5" r="2.4" fill="#29644F" stroke="none" stroke-width="1.5"/>
+        <path d="M25 5v5" fill="none" stroke="#29644F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29 5v5" fill="none" stroke="#29644F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M33 5v5" fill="none" stroke="#29644F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="0" y="18" width="40" height="15" rx="3" fill="#DFEDE5" stroke="#29644F" stroke-width="1.6"/>
+        <circle cx="7" cy="25.5" r="2.4" fill="#29644F" stroke="none" stroke-width="1.5"/>
+        <path d="M25 23v5" fill="none" stroke="#29644F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29 23v5" fill="none" stroke="#29644F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M33 23v5" fill="none" stroke="#29644F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="425" y="75" fill="#29644F" font-size="17" font-weight="650" text-anchor="start">服务端</text>
+      <text x="425" y="97" fill="#505D59" font-size="14.5" font-weight="500" text-anchor="start">解码请求</text>
+    </g>
+    <g id="request">
+      <path d="M43 108V135Q43 148 56 148H412" fill="none" stroke="#345D79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+      <g transform="translate(420 148) rotate(0) scale(1)">
+        <path d="M0 0L-9 -4.5L-8 0L-9 4.5Z" fill="#345D79" stroke="#345D79" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <circle cx="427" cy="148" r="5" fill="#DFEDE5" stroke="#29644F" stroke-width="2"/>
+      <text x="239" y="119" fill="#345D79" font-size="14" font-weight="550" text-anchor="middle">编码后直发选中的实例</text>
+      <g transform="translate(142 129)">
+        <path d="M5 0H189Q194 0 194 5V33Q194 38 189 38H5Q0 38 0 33V5Q0 0 5 0Z" fill="#E0EBF3" stroke="#345D79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 0H60V38H5Q0 38 0 33V5Q0 0 5 0Z" fill="#F8E6D3" stroke="#95501E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60 4V34" fill="#FAFAF7" stroke="#95501E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+        <text x="30" y="25" fill="#95501E" font-size="16" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">7be2</text>
+        <text x="127.0" y="24" fill="#345D79" font-size="15" font-weight="610" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="aux">hello(hello)</text>
+      </g>
+    </g>
+    <g id="registration">
+      <path d="M78 148V191" fill="none" stroke="#345D79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+      <circle cx="78" cy="148" r="4" fill="#345D79" stroke="none" stroke-width="1.5"/>
+      <text x="91" y="185" fill="#345D79" font-size="15" font-weight="620" text-anchor="start">发送前登记</text>
+      <path d="M199 200Q203 202 203 207V296Q203 303 196 303H31Q26 303 25 299" fill="#F2F2ED" stroke="#A8B1A8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="20" y="195" width="179" height="104" rx="7" fill="#FFFFFF" stroke="#808D87" stroke-width="1.4"/>
+      <path d="M26 227H193M26 261H193" fill="none" stroke="#D1D8D3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="65" y="216" fill="#505D59" font-size="13.5" font-weight="550" text-anchor="middle" font-family="Menlo, Consolas, monospace">requestId</text>
+      <text x="148" y="216" fill="#505D59" font-size="14" font-weight="550" text-anchor="middle" font-family="Menlo, Consolas, monospace">Future</text>
+      <text x="65" y="250" fill="#505D59" font-size="16" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">93af</text>
+      <text x="148" y="250" fill="#505D59" font-size="15" font-weight="500" text-anchor="middle">等待中</text>
+      <rect x="25" y="263" width="169" height="32" rx="4" fill="#F8E6D3" stroke="none" stroke-width="1.4"/>
+      <text x="65" y="285" fill="#95501E" font-size="16" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">7be2</text>
+      <text x="148" y="285" fill="#95501E" font-size="15" font-weight="600" text-anchor="middle">等待中</text>
+    </g>
+    <g id="response">
+      <path d="M427 154V264Q427 279 412 279H208" fill="none" stroke="#29644F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+      <g transform="translate(200 279) rotate(180) scale(1)">
+        <path d="M0 0L-9 -4.5L-8 0L-9 4.5Z" fill="#29644F" stroke="#29644F" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <rect x="349" y="183" width="156" height="54" rx="5" fill="#FAFAF7" stroke="none" stroke-width="1.4"/>
+      <text x="427" y="200" fill="#29644F" font-size="15" font-weight="580" text-anchor="middle">查找服务实现</text>
+      <text x="427" y="224" fill="#29644F" font-size="15" font-weight="580" text-anchor="middle">反射调用 hello</text>
+      <g transform="translate(235 260)">
+        <path d="M5 0H144Q149 0 149 5V33Q149 38 144 38H5Q0 38 0 33V5Q0 0 5 0Z" fill="#DFEDE5" stroke="#29644F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 0H60V38H5Q0 38 0 33V5Q0 0 5 0Z" fill="#F8E6D3" stroke="#95501E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60 4V34" fill="#FAFAF7" stroke="#95501E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+        <text x="30" y="25" fill="#95501E" font-size="16" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">7be2</text>
+        <text x="104.5" y="24" fill="#29644F" font-size="15" font-weight="610" text-anchor="middle">返回值</text>
+      </g>
+      <text x="309" y="249" fill="#29644F" font-size="14" font-weight="550" text-anchor="middle">编码响应</text>
+      <text x="309" y="319" fill="#29644F" font-size="14" font-weight="550" text-anchor="middle">解码，按编号查找</text>
+    </g>
+    <g id="complete">
+      <path d="M65 304V323Q65 337 79 337H98" fill="none" stroke="#95501E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+      <g transform="translate(105 337) rotate(0) scale(1)">
+        <path d="M0 0L-9 -4.5L-8 0L-9 4.5Z" fill="#95501E" stroke="#95501E" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <circle cx="122" cy="337" r="10" fill="#29644F" stroke="none" stroke-width="1.5"/>
+      <path d="M117 337L121 341L128 333" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="142" y="343" fill="#29644F" font-size="16" font-weight="650" text-anchor="start">取出 7be2 的记录，完成对应的 Future</text>
+      <text x="20" y="376" fill="#505D59" font-size="14" font-weight="500" text-anchor="start">7be2 是请求正文中业务 requestId 的简写。</text>
+    </g>
+  </g>
+</svg>

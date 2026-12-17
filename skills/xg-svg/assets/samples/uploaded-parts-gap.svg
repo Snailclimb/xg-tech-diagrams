@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="392" viewBox="0 0 520 392" role="img" lang="zh-CN" aria-labelledby="resume-title resume-desc" id="uploaded-parts-gap-root">
+  <title id="resume-title">断网重连后，哪一片需要补传？</title>
+  <desc id="resume-desc">以同一上传会话的第 36 至 40 片为例。浏览器查询上传进度，响应里的 chunkList 列出已传片号。第 37 片已持久化，确认消息丢失也不用重传。第 39 片未登记，补传后按编号归位。全部分片收齐再按片号合并，校验整文件后发布。</desc>
+  <rect width="520" height="392" rx="6" fill="#FAFAF7"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232B2B">
+    <text x="20" y="35" fill="#232B2B" font-size="22" font-weight="650">断网重连后，哪一片需要补传？</text>
+    <text x="20" y="62" fill="#53605C" font-size="15" font-weight="420">浏览器用原来的 uploadId 查进度，服务端返回已传清单。</text>
+    <g id="browser" transform="translate(29 89)">
+    <rect x="0" y="0" width="78" height="55" rx="5" fill="#F1F5F8" stroke="#345D79" stroke-width="1.4"/>
+    <path d="M1 14H77" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="8" cy="7" r="1.8" fill="#345D79" stroke="none" stroke-width="1.5"/>
+    <circle cx="15" cy="7" r="1.8" fill="#345D79" stroke="none" stroke-width="1.5"/>
+    <circle cx="22" cy="7" r="1.8" fill="#345D79" stroke="none" stroke-width="1.5"/>
+    <path d="M39 45V23m-7 7 7-7 7 7M23 40v6h32v-6" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    <text x="39" y="79" fill="#232B2B" font-size="15.5" font-weight="570" text-anchor="middle">浏览器</text>
+    </g>
+    <g id="upload-service" transform="translate(414 88)">
+    <rect x="0" y="0" width="76" height="24" rx="4" fill="#DFEDE5" stroke="#547964" stroke-width="1.4"/>
+    <circle cx="11" cy="12" r="2.8" fill="#2B664E" stroke="none" stroke-width="1.5"/>
+    <path d="M24 12h17m17 0h8" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+    <rect x="0" y="30" width="76" height="24" rx="4" fill="#DFEDE5" stroke="#547964" stroke-width="1.4"/>
+    <circle cx="11" cy="42" r="2.8" fill="#2B664E" stroke="none" stroke-width="1.5"/>
+    <path d="M24 42h17m17 0h8" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+    <text x="38" y="80" fill="#232B2B" font-size="15.5" font-weight="570" text-anchor="middle">上传服务</text>
+    </g>
+    <text x="260" y="97" fill="#345D79" font-size="16" font-weight="560" text-anchor="middle">查询已传片号</text>
+    <path d="M121 108H398m-7-5 7 5-7 5" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" data-connector="true"/>
+    <path d="M398 147H121" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" stroke-dasharray="5 5" data-connector="true"/>
+    <path d="M129 142l-8 5 8 5" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <text x="260" y="137" fill="#53605C" font-size="15.5" font-weight="560" text-anchor="middle">返回清单 chunkList</text>
+    <text x="20" y="204" fill="#232B2B" font-size="16" font-weight="600">对照清单找缺片</text>
+    <text x="353" y="204" fill="#53605C" font-size="14" font-weight="420" data-text-role="aux">仅展示第 36 至 40 片</text>
+    <g id="stored-fragments" transform="translate(0 220)">
+    <rect x="51" y="0" width="76" height="43" rx="5" fill="#E8ECEB" stroke="none" stroke-width="1.4"/>
+    <text x="89" y="28" fill="#232B2B" font-size="18" font-weight="630" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="aux">36</text>
+    <rect x="135" y="0" width="76" height="43" rx="5" fill="#DFEDE5" stroke="none" stroke-width="1.4"/>
+    <text x="173" y="28" fill="#2B664E" font-size="18" font-weight="630" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">37</text>
+    <rect x="219" y="0" width="76" height="43" rx="5" fill="#E8ECEB" stroke="none" stroke-width="1.4"/>
+    <text x="257" y="28" fill="#232B2B" font-size="18" font-weight="630" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="aux">38</text>
+    <path d="M308 0h66q5 0 5 5v33q0 5-5 5h-66q-5 0-5-5V5q0-5 5-5Z" fill="#FFFBF5" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <text x="341" y="28" fill="#95501E" font-size="16" font-weight="600" text-anchor="middle" data-text-role="key">缺 39</text>
+    <rect x="387" y="0" width="76" height="43" rx="5" fill="#E8ECEB" stroke="none" stroke-width="1.4"/>
+    <text x="425" y="28" fill="#232B2B" font-size="18" font-weight="630" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="aux">40</text>
+    <text x="30" y="28" fill="#53605C" font-size="18" font-weight="600" text-anchor="middle" data-text-role="aux">…</text>
+    <text x="490" y="28" fill="#53605C" font-size="18" font-weight="600" text-anchor="middle" data-text-role="aux">…</text>
+    </g>
+    <path d="M173 268v14q0 5-5 5H116" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    <circle cx="102" cy="287" r="10" fill="#2B664E" stroke="none" stroke-width="1.5"/>
+    <path d="M97 287l3.5 3.5 6-7.5" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <text x="21" y="317" fill="#2B664E" font-size="16" font-weight="600" data-text-role="key">第 37 片已落盘</text>
+    <text x="21" y="339" fill="#53605C" font-size="14" font-weight="430">即使没收到确认也跳过</text>
+    <path d="M341 299V268m-5 6 5-6 5 6" fill="none" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" data-connector="true"/>
+    <rect x="303" y="304" width="76" height="38" rx="4" fill="#F8E6D3" stroke="#95501E" stroke-width="1.4"/>
+    <text x="341" y="329" fill="#95501E" font-size="19" font-weight="640" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">39</text>
+    <text x="391" y="329" fill="#95501E" font-size="16" font-weight="570" data-text-role="key">只补这一片</text>
+    <path d="M20 356H500" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.15"/>
+    <text x="20" y="380" fill="#232B2B" font-size="15" font-weight="520">全部分片收齐后按片号合并，整文件校验通过才发布。</text>
+  </g>
+</svg>

@@ -24,7 +24,7 @@ function readCatalog(){
  source.textContent='';
  return data
 }
-const {styles,topics,recommended,common}=readCatalog();
+const {styles,topics,recommended,common,libraries}=readCatalog();
 const byID = new Map(styles.map(s=>[s.id,s]));
 const scenes = ['架构设计','执行流程','方案对比','原理讲解','算法推演','数据变化','并发时序','文章封面'];
 const looks = ['全部','简洁专业','手绘插画','卡通趣味','立体空间'];
@@ -112,14 +112,18 @@ const sceneAliases=new Map([
  ['架构图','架构设计'],['系统架构','架构设计'],['系统架构图','架构设计'],
  ['流程图','执行流程'],['时序图','并发时序'],['对比图','方案对比'],['封面图','文章封面']
 ]);
+// Keep sample IDs and field names together when Chinese and Latin words touch.
+function splitSearchTerms(q){
+ return q.replace(/([a-z0-9])(\p{Script=Han})/gu,'$1 $2').replace(/(\p{Script=Han})([a-z0-9])/gu,'$1 $2')
+   .replace(/\bmq\b/g,'消息队列').replace(/\ber\b(?:\s*图)?/g,'er图')
+   .split(/\s+/).filter(Boolean)
+}
 function searchQuery(text){
  const q=normalize(text),compact=q.replace(/\s+/g,'');
  if(scenes.includes(compact))return compact;
  if(sceneAliases.has(compact))return sceneAliases.get(compact);
  if(['mq','消息队列','messagequeue'].includes(compact))return '消息队列';
- // Match mixed-language queries such as Redis消息 and LRU缓存 without splitting sample IDs.
- return q.replace(/([a-z0-9])(\p{Script=Han})/gu,'$1 $2').replace(/(\p{Script=Han})([a-z0-9])/gu,'$1 $2')
-   .replace(/\bmq\b/g,'消息队列').split(/\s+/).map(word=>sceneAliases.get(word)||word).join(' ')
+ return splitSearchTerms(q).map(word=>sceneAliases.get(word)||word).join(' ')
 }
 function searchScene(q){return q.split(' ').find(term=>scenes.includes(term))||scene}
 const views={all:'全部风格',common:'常用风格',fav:'我的收藏',topics:'同题对比'};
@@ -267,6 +271,7 @@ function card(s){
   </article>`
 }
 function render(resetSlides=false){
+ if(library?.renderFiles())return;
  sidebar();filters();
  const isTopic=view==='topics',q=$('#query').value.trim();
  $('.controlbar').hidden=isTopic;
@@ -284,6 +289,7 @@ function render(resetSlides=false){
  $('#applied').innerHTML=`${q?'搜索「'+esc(q)+'」 ':''}${look==='全部'?'':look} <button ${action('resetFilters')}>清除筛选 ${icon('close')}</button>`;
  const emptyFav=view==='fav'&&!favorites.size;
  $('#list').innerHTML=visible.map(card).join('')||emptyResults(emptyFav,q);
+ library?.updateTabs(visible.length);
 }
 function tray(){
  const target=$('#tray');
@@ -746,7 +752,7 @@ document.addEventListener('click',event=>{
   case 'menu':setMenu(true);break;
   case 'hideMenu':if(!navigation)setMenu(false);break;
   case 'nav':chooseSection(id);if(!navigation)$('#rail [aria-pressed=true]')?.focus({preventScroll:true});break;
-  case 'reset':chooseSection('all');break;
+  case 'reset':library?.home();chooseSection('all');break;
   case 'resetFilters':resetFilters();render(true);break;
   case 'topic':topic=topics.find(t=>t.id===id);resetFilters();render(true);break;
   case 'look':look=id;render(true);$('#looks [aria-pressed=true]').focus({preventScroll:true});break;
@@ -832,11 +838,14 @@ detail.addEventListener('close',()=>{
   if(target&&!target.contains(document.activeElement))target.querySelector('.view')?.focus({preventScroll:true})
  }
 });
-$$('dialog').forEach(d=>d.addEventListener('click',event=>{
- if(event.target!==d)return;
- const b=d.getBoundingClientRect();
- if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)d.close()
-}));
+function closeOnBackdrop(d){
+ d.addEventListener('click',event=>{
+   if(event.target!==d)return;
+   const b=d.getBoundingClientRect();
+   if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)d.close()
+ })
+}
+$$('dialog').forEach(closeOnBackdrop);
 matchMedia('(max-width:840px)').addEventListener('change',()=>{if(document.body.classList.contains('nav-open'))setMenu(false)});
 function replaceHash(hash){
  try{history.replaceState(null,'',hash)}catch{/* File URLs may restrict history changes. */}
@@ -845,6 +854,7 @@ function route(){
  const key=location.hash.slice(1);
  if(detail.open)detail.close();
  if(comparison.open)comparison.close();
+ if(library?.route(key))return;
  if(key.startsWith('sample-')){
   const sample=samplesById.get(key.slice(7).toUpperCase());
   chooseSection('all');
@@ -868,6 +878,8 @@ window.addEventListener('storage',event=>{
  if(markDialog.open)markDialog.close();
  refreshMark()
 });
+// Only the web build includes the other collections and their interface.
+const library=libraries?setupLibraries(libraries):null;
 window.addEventListener('hashchange',route);
 refreshMark();
 route();

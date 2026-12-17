@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 520 380" role="img" lang="zh-CN" aria-labelledby="transfer-timeout-title transfer-timeout-desc" id="transfer-timeout-root">
+  <title id="transfer-timeout-title">钱包已经加款，领取单还在等什么？</title>
+  <desc id="transfer-timeout-desc">小 G 的领取单 C8 显示待入账，钱包已按 T8 加了 10 元，成功响应却丢失。红包服务用原转账单 T8 查到成功流水，核对收款人和金额后把 C8 标为已到账。</desc>
+  <rect width="520" height="380" rx="6" fill="#FAFAF7"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232B2B">
+    <text x="20" y="35" fill="#232B2B" font-size="22" font-weight="650">钱包已经加款，领取单还在等什么？</text>
+    <text x="20" y="63" fill="#53605C" font-size="16" font-weight="480">同一笔转账 T8，成功响应没能送回红包服务。</text>
+    <g id="two-views" transform="translate(0 0)">
+    <g transform="translate(23 91) scale(1)">
+    <path d="M0 0H173V147l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6Z" fill="#FFFFFF" stroke="#95501E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/>
+    </g>
+    <text x="109" y="122" fill="#95501E" font-size="18" font-weight="620" text-anchor="middle">领取单 C8</text>
+    <path d="M36 137H182" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="109" y="171" fill="#232B2B" font-size="17" font-weight="570" text-anchor="middle">小 G 领到 10 元</text>
+    <text x="109" y="207" fill="#95501E" font-size="19" font-weight="620" text-anchor="middle" data-text-role="key">待入账</text>
+    <g transform="translate(324 91) scale(1)">
+    <path d="M0 0H173V147l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6l-9.6111 -6 -9.6111 6Z" fill="#FFFFFF" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/>
+    </g>
+    <text x="411" y="122" fill="#2B664E" font-size="18" font-weight="620" text-anchor="middle">转账单 T8</text>
+    <path d="M337 137H483" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="411" y="171" fill="#232B2B" font-size="18" font-weight="570" text-anchor="middle" data-text-role="key">余额 +10 元</text>
+    <text x="411" y="207" fill="#2B664E" font-size="19" font-weight="620" text-anchor="middle" data-text-role="key">已成功</text>
+    <text x="260" y="128" fill="#93402B" font-size="16" font-weight="570" text-anchor="middle" data-text-role="key">响应丢失</text>
+    <path d="M316 146H211" fill="none" stroke="#93402B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <circle cx="215" cy="146" r="10" fill="#93402B" stroke="none" stroke-width="1.5"/>
+    <path d="M211.5 142.5l7 7m0-7-7 7" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <text x="260" y="191" fill="#345D79" font-size="17" font-weight="570" text-anchor="middle" data-text-role="key">查 T8</text>
+    <path d="M205 206H313" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M313 206l-6 -4m6 4-6 4" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <path d="M411 247V263Q411 276 398 276H122Q109 276 109 263V247" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M109 247l-4 6m4-6 4 6" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <text x="260" y="266" fill="#2B664E" font-size="16" font-weight="570" text-anchor="middle">返回原流水</text>
+    </g>
+    <path d="M20 301H500" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"/>
+    <circle cx="32" cy="337" r="10" fill="#2B664E" stroke="none" stroke-width="1.5"/>
+    <path d="M27 337l3.5 3.5 6-7.5" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <text x="54" y="343" fill="#232B2B" font-size="17" font-weight="570">核对收款人、金额和流水号，C8 改为已到账。</text>
+  </g>
+</svg>

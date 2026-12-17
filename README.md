@@ -11,27 +11,31 @@
 
 你好，我是小 G，[JavaGuide](https://javaguide.cn/) 作者。
 
-有不少读者朋友好奇我的文章里的图片是怎么绘制的，于是我把自己写技术文章时常用的两个画图 Skill 一起开源了：
+我把写技术文章时常用的三种画图方式整理成了可以单独安装的 Skill。
 
 - 如果想要更形象的可视化效果，可以用 `xg-tech-diagrams` 画插图。**这个需要模型支持生图，推荐用 GPT Image 或者 Nano Banana。**
-- 如果后面还得调整，可以用 `xg-drawio` 生成可编辑的`.drawio` 配图。**模型不支持生图也能用。**
+- 如果后面还得调整，可以用 `xg-drawio` 生成可编辑的 `.drawio` 配图。**模型不支持生图也能用。**
+- 想精确控制图里的数字和连线，直接把图放进正文，可以试试 `xg-svg`。**同样不用生图模型。** 我整理了 [24 张 SVG 样图](skills/xg-svg/references/sample-index.md)供大家参考。
 
-**Codex、DeepSeek Harness、Claude Code、WorkBuddy** 等支持 Agent Skills 的工具都能用这两个 Skill。
+**Codex、DeepSeek Harness、Claude Code、WorkBuddy** 等支持 Agent Skills 的工具都能用这三个 Skill。
 
-拿**读缓存**举个例子。服务先查缓存，命中就直接返回，没命中才去查数据库，回填缓存后再返回。下面是用两个 Skill 分别画出来的效果。
+拿**读缓存**举个例子。服务先查缓存，命中就直接返回，没命中才去查数据库，回填缓存后再返回。用三个 Skill 分别画一遍，大家可以点开看大图。
 
 <table>
   <tr>
-    <th width="50%">文章插图 · xg-tech-diagrams</th>
-    <th width="50%">可编辑流程图 · xg-drawio</th>
+    <th width="34%">技术插画<br><code>xg-tech-diagrams</code></th>
+    <th width="33%">可编辑流程图<br><code>xg-drawio</code></th>
+    <th width="33%">两次请求对比<br><code>xg-svg</code></th>
   </tr>
   <tr>
     <td align="center"><a href="skills/xg-tech-diagrams/assets/samples/M01.webp"><img src="skills/xg-tech-diagrams/assets/samples/M01.webp" width="100%" alt="剪纸剧场画法，服务先查缓存，未命中时查数据库并回填缓存"></a></td>
     <td align="center"><a href="docs/cache-read.png"><img src="docs/cache-read.png" width="100%" alt="缓存命中后直接返回，未命中时查库、回填缓存再返回的可编辑流程图"></a></td>
+    <td align="center"><a href="skills/xg-svg/assets/samples/cache-read.svg"><img src="skills/xg-svg/assets/samples/cache-read.svg" width="100%" alt="连续两次读商品价格，第一次查库回填 89 元，第二次命中缓存，无需查库"></a></td>
   </tr>
   <tr>
-    <td>想换种画法？去<a href="https://draw.javaguide.cn/">在线配图风格库</a>看看 19 种风格、38 张样图。</td>
+    <td>想换种画法？去<a href="https://draw.javaguide.cn/">在线配图风格库</a>看看 19 种风格。</td>
     <td>想给查库加个异常分支？下载 <a href="skills/xg-drawio/examples/cache-read.drawio">.drawio 源文件</a>，直接拖动节点、修改连线。</td>
+    <td>为什么第二次不用查库？看<a href="skills/xg-svg/assets/samples/cache-read.svg">这张 SVG</a>，下面那组箭头只在应用和缓存之间往返。</td>
   </tr>
 </table>
 
@@ -59,9 +63,12 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-tech-diagrams
 
 # 只装可编辑图表
 npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
+
+# 只装静态 SVG 配图
+npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 ```
 
-**想手动安装？** 下载并解压仓库，把 `skills/` 下的 [xg-tech-diagrams](skills/xg-tech-diagrams/SKILL.md) 或 [xg-drawio](skills/xg-drawio/SKILL.md) 整个文件夹复制到对应目录。下面的路径都从你写文章的项目根目录算起。
+**想手动安装？** 下载并解压仓库，把 `skills/` 下的 [xg-tech-diagrams](skills/xg-tech-diagrams/SKILL.md)、[xg-drawio](skills/xg-drawio/SKILL.md) 或 [xg-svg](skills/xg-svg/SKILL.md) 整个文件夹复制到对应目录。下面的路径都从你写文章的项目根目录算起。
 
 | 平时用的工具 | 把 Skill 文件夹放到哪里 |
 | --- | --- |
@@ -106,6 +113,9 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
   </tr>
 </table>
 
+[本地图鉴](skills/xg-tech-diagrams/gallery/index.html)中的书架手绘精选了 3 张 Go 样图。用 [BK10 Channel 发送](skills/xg-tech-diagrams/assets/samples/BK10.png) 对照不同条件下数据的去向，用 [BK09 优雅停机](skills/xg-tech-diagrams/assets/samples/BK09.png) 展示正常完成和等待超时，用 [BK15 事务与连接池](skills/xg-tech-diagrams/assets/samples/BK15.png) 解释代码为什么卡住。
+
+> 用 $xg-tech-diagrams 的书架手绘风格，参考样图 BK10，分三行画出查询商品价格的路径。第一行本地缓存命中，第二行本地未命中但 Redis 命中，第三行两级缓存都未命中，需要查数据库。
 
 拿上面截图里的 [LRU 缓存淘汰示意图](skills/xg-tech-diagrams/assets/samples/R01.webp) 举个例子。你可以直接把要讲的内容发给 Agent。
 
@@ -162,6 +172,40 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 这份[支付重试 .drawio 源文件](skills/xg-drawio/examples/payment-retry-flow.drawio)也可以按你的业务重试次数直接改字。
 
 画图不需要接入绘图模型。项目里附带的[生成](skills/xg-drawio/references/spec-and-routing.md)、[结构检查和单页编辑工具](skills/xg-drawio/references/xml-and-layout.md)以及[导出工具](skills/xg-drawio/references/export-and-files.md)都只用 Python 3.9+ 标准库。自动导出时找不到桌面版，Agent 会保留源文件，不会自动安装软件或把图传到网上。
+
+### xg-svg 绘制技术配图
+
+不确定怎么画，直接把想讲清楚的问题告诉 Agent 就行。比如，购物车合并时重试了一次，为什么没多出一双鞋？
+
+> 用 $xg-svg 画出购物车合并的重试过程。游客车 1 双，账号车 2 双。首次合并已提交但响应丢失，重试时用原标识 M1 查回合并记录。让读者看清为什么仍是 3 双鞋。
+
+<p align="center"><a href="skills/xg-svg/assets/samples/cart-merge.svg"><img src="skills/xg-svg/assets/samples/cart-merge.svg" width="520" alt="购物车首次合并得到 3 双鞋，重试时凭 M1 查回原结果，仍是 3 双"></a></p>
+
+下面这三张图都是用 DeepSeek Harness 调用 `xg-svg` 画的，点开就能看原图。
+
+**主从复制 · 时间轴图解**
+
+同样是讲主从复制，想讲清楚「请求发给了谁」，画出请求和返回就行。想讲清楚「写入成功了，为什么还能读到旧价格」，把主库和从库的价格放在同一条时间轴上更直观。图里浅黄色的部分，就是两边价格不一致的那段时间。
+
+<p align="center"><a href="docs/replication-lag.svg"><img src="docs/replication-lag.svg" width="680" alt="主库在 t1 提交 90 元，从库到 t3 才应用更新。同一客户端在 t2 读从库得到 80 元，在 t4 再读得到 90 元"></a></p>
+
+**环形队列 · 数据结构图解**
+
+C 写到了下标 0，为什么还排在 B 后面？从队首 `head` 开始读，读到 `tail` 前一格为止。经过的下标依次是 3、4、0，对应的元素就是 A、B、C。
+
+<p align="center"><a href="docs/circular-queue.svg"><img src="docs/circular-queue.svg" width="680" alt="环形队列中 A、B 分别在下标 3、4，C 从下标 0 入队后，head 仍为 3，tail 指向下一次写入的位置 1"></a></p>
+
+**重复通知 · 书架浅色**
+
+一箱书有 12 本，这次要出库 3 本。同一条出库通知收到了两次，最后还剩几本？看看两封信上的事件号，再数数架子上的书。
+
+<p align="center"><a href="docs/inventory-deduplication.svg"><img src="docs/inventory-deduplication.svg" width="680" alt="第一次在同一事务中登记事件 E7 并扣减库存，剩 9 本。确认丢失后再次收到 E7，查到处理记录便跳过，仍剩 9 本"></a></p>
+
+下载项目后，用浏览器打开 [SVG 图集](skills/xg-svg/gallery/index.html)就能看 24 张原图。可以按位置、归属、时序等八类关系筛选，也可以直接搜图里的字，比如「布隆过滤器」「PUBLISH」。搜「Go 横版」能找到左右对照、逐列换算和共用时间轴的三张示例。点开图片能看原始尺寸，手机上可以用两根手指放大。
+
+图集里还可以直接选画法，复制调用语句。默认用**书架浅色**，讲服务调用可以试试**极简工程**，讲数组、队列用**数据结构图解**，讲等待、延迟用**时间轴图解**。[这 23 个图元](skills/xg-svg/assets/primitives.svg)可以拆开用，文字和线条都能改。
+
+担心手机上看不清？让 Agent 用[检查脚本](skills/xg-svg/references/review.md)按正文宽度和 320 px 各预览一次。打开对照页，能看到关键读数缩小后还有多大、哪些字可能贴边或被线穿过。脚本还能帮你找出交叉、重合和穿过其他节点的连线。只需要 Python 3.9+ 和浏览器。
 
 ### 配图风格选择
 
@@ -229,13 +273,31 @@ python3 scripts/build_gallery.py --offline
 python3 scripts/build_gallery.py --check-offline
 ```
 
-提交时记得带上生成的 HTML。想把风格库拷到另一台电脑上，只带一个文件也可以。下面的命令会把现有样图、风格说明和许可一起打包，生成的 HTML 可以单独打开，样图仍遵循[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)。
+提交时记得带上生成的 HTML。想把 AI 插图风格库拷到另一台电脑上，只带一个文件也可以。下面的命令会把 AI 样图、风格说明和许可一起打包，生成的 HTML 可以单独打开，样图仍遵循[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)。
 
 ```bash
 python3 scripts/build_gallery.py --standalone ../xg-tech-diagrams-offline.html
 ```
 
-网站的静态目录另用 ImageMagick 7 生成预览图，构建和复核步骤见[回归用例](tests/cases.md)。
+### 怎么在本地预览三个图集？
+
+比如你准备写一篇介绍缓存的文章，可以试着搜一下“缓存读取”。点顶部的 **AI 插图、SVG 技术图、draw.io 图表**，就能看到同一个问题的不同画法，不用反复输入关键词。
+
+- 想借鉴构图，可以按技术关系筛选 SVG，点开后切到 320 像素，看看放在手机正文里能不能读清。
+- 想自己拖动节点、调整连线，可以按图表类型挑一份 `.drawio` 文件。多页示例会展示第一页和目录，下载的源文件包含全部页面。
+- 想换成自己的例子，点“复制调用”，把调用语句和原文一起发给装了对应 Skill 的 Coding Agent。收藏只保存在当前浏览器里。
+
+单独安装 Skill 时，仍可分别打开 [AI 插图风格库](skills/xg-tech-diagrams/gallery/index.html)和 [SVG 图集](skills/xg-svg/gallery/index.html)，或直接编辑 [draw.io 缓存读取示例](skills/xg-drawio/examples/cache-read.drawio)。
+
+在仓库根目录运行下面的命令，需要 ImageMagick 7 生成预览图。输出目录请用仓库外的新目录。
+
+```bash
+python3 scripts/build_gallery.py ../gallery-preview
+python3 scripts/build_gallery.py --verify ../gallery-preview
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../gallery-preview
+```
+
+在浏览器里打开 `127.0.0.1:8000` 就能预览。网站版的导航、搜索和布局在 [library.js](gallery-src/library.js) 和 [library.css](gallery-src/library.css) 里。SVG 从[样图索引](skills/xg-svg/references/sample-index.md)读取标题和分组，draw.io 的分类与调用语句在 [drawio.json](gallery-src/drawio.json) 里。更多检查步骤见[回归用例](tests/cases.md)。
 
 ### 运行测试
 
@@ -247,10 +309,10 @@ python3 -m unittest discover -s tests
 node tests/invocations.mjs
 ```
 
-第一项检查两个 Skill 的文件、链接、样图、许可、分发范围和生成页是否同步。第二项检查离线页构建和 draw.io 的图表生成、布局、示例技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴搜索、对比、收藏、复制调用和署名。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
+第一项检查三个 Skill 的文件、链接、样图、许可、分发范围和生成页是否同步。第二项检查 SVG 校验与独立预览、离线页构建和 draw.io 的图表生成、布局、示例技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴搜索、对比、收藏、复制调用和署名。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
 
 需要离线分发时，可以用 `python3 tests/check.py --pack ../xg-tech-diagrams.zip` 打包整个仓库。只收录通过检查的文件，跳过个人设置，不覆盖已有压缩包。
 
 ## 开源许可
 
-两个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 38 张样图适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。
+三个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 41 张样图适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。SVG 案例另见[样图说明](skills/xg-svg/ASSETS-LICENSE.md)。

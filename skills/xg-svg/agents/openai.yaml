@@ -1,0 +1,4 @@
+interface:
+  display_name: "可编辑 SVG 技术配图"
+  short_description: "为中文技术文章绘制、修改和检查独立 SVG，按技术关系选择构图"
+  default_prompt: "用 $xg-svg 把这段说明画成可编辑的 SVG，核对关键读数、连线和正文宽度下的阅读顺序。"

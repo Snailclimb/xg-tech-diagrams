@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="356" viewBox="0 0 520 356" role="img" lang="zh-CN" aria-labelledby="promotion-order-title promotion-order-desc" id="promotion-order-root">
+  <title id="promotion-order-title">同一双鞋，换个优惠顺序少付 27 元</title>
+  <desc id="promotion-order-desc">同一双 269 元的鞋，先打九折只剩 242.10 元，达不到满 250 元减 30 元的门槛。先减 30 元得到 239 元，再打九折，应付 215.10 元，少付 27 元。</desc>
+  <rect width="520" height="356" rx="6" fill="#FAFAF7"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232B2B">
+    <text x="20" y="35" fill="#232B2B" font-size="22" font-weight="650">同一双鞋，换个优惠顺序少付 27 元</text>
+    <text x="20" y="64" fill="#53605C" font-size="16" font-weight="480">跑鞋 269 元，打九折和满 250 元减 30 元可以叠加。</text>
+    <g transform="translate(428 9) scale(0.83)">
+    <path d="M1 7Q4 5 8 9Q15 14 21 7L19 2Q22 -1 26 2L43 15Q47 18 56 19Q62 19 62 28H0Z" fill="#374249" stroke="#232B2B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    <path d="M0 25H62Q64 31 60 32H2Q-2 31 0 25Z" fill="#FFFFFF" stroke="#232B2B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    <path d="M27 5l-4 5M32 9l-4 5M37 13l-4 5M3 15Q9 17 11 23M44 23L48 18" fill="none" stroke="#E6E8E7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <path d="M15 18l4 3 9-3" fill="none" stroke="#CDD9DE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </g>
+    <g id="discount-first" transform="translate(0 112)">
+    <path d="M166 22H192" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M192 22l-6 -4m6 4-6 4" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <path d="M344 22H360" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M360 22l-6 -4m6 4-6 4" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <g id="discount" transform="translate(20 0)">
+    <path d="M0 0H136V14A8 8 0 0 0 136 30V44H0V30A8 8 0 0 0 0 14Z" fill="#E0EBF3" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M110 4V40" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <text x="59" y="28" fill="#345D79" font-size="18" font-weight="630" text-anchor="middle">九折券</text>
+    </g>
+    <g id="not-qualified" transform="translate(200 0)">
+    <path d="M0 0H136V14A8 8 0 0 0 136 30V44H0V30A8 8 0 0 0 0 14Z" fill="#F7E4DA" stroke="#93402B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M110 4V40" fill="none" stroke="#93402B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <text x="59" y="28" fill="#93402B" font-size="16" font-weight="630" text-anchor="middle">满 250 减 30</text>
+    <circle cx="133" cy="0" r="10" fill="#93402B" stroke="none" stroke-width="1.5"/>
+    <path d="M129.5 -3.5l7 7m0-7-7 7" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    </g>
+    <text x="88" y="72" fill="#345D79" font-size="17" font-weight="560" text-anchor="middle">269 × 0.9</text>
+    <text x="268" y="72" fill="#93402B" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">242.10 &lt; 250</text>
+    <g id="price-242" transform="translate(364 -2)">
+    <path d="M0 24L20 0H136V48H20Z" fill="#FFFFFF" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/>
+    <circle cx="21" cy="24" r="4" fill="#FFFFFF" stroke="#587069" stroke-width="1.5"/>
+    <text x="82" y="31" fill="#587069" font-size="20" font-weight="670" text-anchor="middle" data-text-role="key">242.10 元</text>
+    </g>
+    <text x="432" y="72" fill="#53605C" font-size="16" font-weight="510" text-anchor="middle">未达到满减门槛</text>
+    </g>
+    <g id="threshold-first" transform="translate(0 230)">
+    <path d="M166 22H192" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M192 22l-6 -4m6 4-6 4" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <path d="M344 22H360" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" data-connector="true"/>
+    <path d="M360 22l-6 -4m6 4-6 4" fill="none" stroke="#587069" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
+    <g id="qualified" transform="translate(20 0)">
+    <path d="M0 0H136V14A8 8 0 0 0 136 30V44H0V30A8 8 0 0 0 0 14Z" fill="#DFEDE5" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M110 4V40" fill="none" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <text x="59" y="28" fill="#2B664E" font-size="16" font-weight="630" text-anchor="middle">满 250 减 30</text>
+    <circle cx="133" cy="0" r="10" fill="#2B664E" stroke="none" stroke-width="1.5"/>
+    <path d="M128 0l3.5 3.5 6-7.5" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    </g>
+    <g id="discount-after-promotion" transform="translate(200 0)">
+    <path d="M0 0H136V14A8 8 0 0 0 136 30V44H0V30A8 8 0 0 0 0 14Z" fill="#E0EBF3" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M110 4V40" fill="none" stroke="#345D79" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <text x="59" y="28" fill="#345D79" font-size="18" font-weight="630" text-anchor="middle">九折券</text>
+    </g>
+    <text x="88" y="72" fill="#2B664E" font-size="17" font-weight="620" text-anchor="middle">269 ≥ 250</text>
+    <text x="268" y="72" fill="#345D79" font-size="17" font-weight="560" text-anchor="middle">239 × 0.9</text>
+    <g id="price-215" transform="translate(364 -2)">
+    <path d="M0 24L20 0H136V48H20Z" fill="#DFEDE5" stroke="#2B664E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/>
+    <circle cx="21" cy="24" r="4" fill="#FFFFFF" stroke="#2B664E" stroke-width="1.5"/>
+    <text x="82" y="31" fill="#2B664E" font-size="20" font-weight="670" text-anchor="middle" data-text-role="key">215.10 元</text>
+    </g>
+    <text x="432" y="72" fill="#2B664E" font-size="17" font-weight="640" text-anchor="middle" data-text-role="key">少付 27 元</text>
+    </g>
+    <text x="88" y="96" fill="#53605C" font-size="16" font-weight="550" text-anchor="middle" data-text-role="aux">第一步</text>
+    <text x="268" y="96" fill="#53605C" font-size="16" font-weight="550" text-anchor="middle" data-text-role="aux">第二步</text>
+    <text x="432" y="96" fill="#53605C" font-size="16" font-weight="550" text-anchor="middle">应付</text>
+    <path d="M20 206H500" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+    <path d="M20 320H500" fill="none" stroke="#CED6D1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+    <text x="260" y="344" fill="#232B2B" font-size="16" font-weight="540" text-anchor="middle">判断满减时，看这一步的商品金额。</text>
+  </g>
+</svg>

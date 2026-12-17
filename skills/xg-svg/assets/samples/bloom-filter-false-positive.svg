@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="306" viewBox="0 0 560 306" role="img" id="bloom-filter-root" aria-labelledby="bloom-filter-title bloom-filter-desc"><title id="bloom-filter-title">为什么没写入的 X 也会命中？</title><desc id="bloom-filter-desc">文件 A 没有地址 X。来自 B 的 X 在第 2、9、12 位读到此前留下的三个 1，所以只能判为可能存在。其他位未展示读数。</desc>
+<style>#bloom-filter-root text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}#bloom-filter-root .code{font-family:Menlo,Consolas,monospace}</style>
+<rect width="560" height="306" rx="6" fill="#F9F9F7"/>
+<text x="24" y="33" text-anchor="start" font-size="21" font-weight="600" fill="#282826" class="label">为什么没写入的 X 也会命中？</text>
+<text x="24" y="66" text-anchor="start" font-size="15" font-weight="600" fill="#282826" class="label">文件 A 的布隆过滤器</text>
+<text x="535" y="66" text-anchor="end" font-size="12" font-weight="400" fill="#63635F" class="label">只标出本次读取的三位</text>
+<text x="39" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">0</text>
+<rect x="25" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="71" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">1</text>
+<rect x="57" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="103" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="500" fill="#9F511F" class="code">2</text>
+<rect x="89" y="98" width="28" height="31" rx="3" fill="#FBEBDC" stroke="#C98C64"/>
+<text x="103" y="119" data-text-role="key" text-anchor="middle" font-size="17" font-weight="600" fill="#282826" class="code">1</text>
+<text x="135" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">3</text>
+<rect x="121" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="167" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">4</text>
+<rect x="153" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="199" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">5</text>
+<rect x="185" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="231" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">6</text>
+<rect x="217" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="263" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">7</text>
+<rect x="249" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="295" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">8</text>
+<rect x="281" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="327" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="500" fill="#9F511F" class="code">9</text>
+<rect x="313" y="98" width="28" height="31" rx="3" fill="#FBEBDC" stroke="#C98C64"/>
+<text x="327" y="119" data-text-role="key" text-anchor="middle" font-size="17" font-weight="600" fill="#282826" class="code">1</text>
+<text x="359" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">10</text>
+<rect x="345" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="391" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">11</text>
+<rect x="377" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="423" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="500" fill="#9F511F" class="code">12</text>
+<rect x="409" y="98" width="28" height="31" rx="3" fill="#FBEBDC" stroke="#C98C64"/>
+<text x="423" y="119" data-text-role="key" text-anchor="middle" font-size="17" font-weight="600" fill="#282826" class="code">1</text>
+<text x="455" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">13</text>
+<rect x="441" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="487" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">14</text>
+<rect x="473" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<text x="519" y="91" data-text-role="aux" text-anchor="middle" font-size="12" font-weight="400" fill="#63635F" class="code">15</text>
+<rect x="505" y="98" width="28" height="31" rx="3" fill="#EAEAE6" stroke="none"/>
+<path d="M103 158 V134 m-3.5 4 3.5 -4 3.5 4" fill="none" stroke="#9F511F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+<path d="M327 158 V134 m-3.5 4 3.5 -4 3.5 4" fill="none" stroke="#9F511F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+<path d="M423 158 V134 m-3.5 4 3.5 -4 3.5 4" fill="none" stroke="#9F511F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+<path d="M103 158 H423 M263 158 V172" fill="none" stroke="#9F511F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" data-connector="true"/>
+<rect x="190" y="173" width="146" height="28" rx="4" fill="#F2F1ED" stroke="#CFCEC8"/>
+<text x="263" y="192" text-anchor="middle" font-size="13" font-weight="550" fill="#282826" class="label">查询文件 B 的地址 X</text>
+<path d="M24 218 H536" fill="none" stroke="#CFCEC8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="244" text-anchor="start" font-size="16" font-weight="600" fill="#282826" class="label">三个 1 都是旧地址留下的。</text>
+<text x="24" y="272" text-anchor="start" font-size="14" font-weight="600" fill="#9F511F" class="label">全为 1</text>
+<text x="85" y="272" text-anchor="start" font-size="14" font-weight="400" fill="#282826" class="label">可能存在，还要核对完整地址。</text>
+<text x="24" y="293" text-anchor="start" font-size="13" font-weight="550" fill="#63635F" class="label">若有 0</text>
+<text x="85" y="293" text-anchor="start" font-size="13" font-weight="400" fill="#63635F" class="label">一定不存在，可以排除。</text>
+</svg>
