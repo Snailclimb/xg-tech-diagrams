@@ -39,16 +39,6 @@
   </tr>
 </table>
 
-## 最近更新
-
-### v1.0.0 · 2026-12-15
-
-- **[配图风格库](https://draw.javaguide.cn/)上线了！** 19 种风格、38 张样图。没想好用哪种画风？可以先看看同一个技术问题用不同风格画出来的效果，选好后直接复制调用语句。
-- 想自己改图的同学，可以试试 `xg-drawio`。**不用接入绘图模型，也不用安装 draw.io，就能生成可编辑的源文件。**
-- 补了两张后端开发中常见的图，分别讲[订单事件怎么可靠投递](docs/outbox-event-flow.png)和[扣款超时后怎么重试](docs/payment-retry-flow.png)。画这类图时，Agent 只需要描述节点、连线和布局，重复的 XML 交给本地脚本生成。
-
-[查看完整更新记录](CHANGELOG.md) · [下载最新正式版](https://github.com/Snailclimb/xg-tech-diagrams/releases/latest)
-
 ## 怎么安装？
 
 最省事的办法是让 Agent 帮你装，一句话的事：
@@ -312,6 +302,16 @@ node tests/invocations.mjs
 第一项检查三个 Skill 的文件、链接、样图、许可、分发范围和生成页是否同步。第二项检查 SVG 校验与独立预览、离线页构建和 draw.io 的图表生成、布局、示例技术关系、压缩页、局部编辑和导出失败处理，用模拟命令测试导出工具。第三项检查图鉴搜索、对比、收藏、复制调用和署名。[行为用例](tests/cases.md)里还有实际渲染、手机阅读和安装测试。
 
 需要离线分发时，可以用 `python3 tests/check.py --pack ../xg-tech-diagrams.zip` 打包整个仓库。只收录通过检查的文件，跳过个人设置，不覆盖已有压缩包。
+
+## 最近更新
+
+### v1.1.0 · 2026-12-17
+
+- 新增 `xg-svg`，不用生图模型也能画可编辑的 SVG 技术图，附 24 张样图。
+- 在[配图风格库](https://draw.javaguide.cn/)搜一次“缓存读取”，就能对比 AI 插图、SVG 和 draw.io 三种画法。
+- 书架手绘新增 3 张 Go 配图，AI 插图现有 19 种风格、41 张样图。
+
+[查看完整更新记录](CHANGELOG.md) · [下载最新正式版](https://github.com/Snailclimb/xg-tech-diagrams/releases/latest)
 
 ## 开源许可
 
