@@ -14,6 +14,7 @@ function readCatalog(){
  for(const s of data.styles){
   s.rule=urls.get(s.rule);
   if(s.example)s.example=urls.get(s.example);
+  if(s.styleSheet)s.styleSheet=urls.get(s.styleSheet);
   for(const im of s.images)im.original=im.src=urls.get(im.src)
  }
  for(const link of $$('a[href]')){
@@ -24,8 +25,9 @@ function readCatalog(){
  source.textContent='';
  return data
 }
-const {styles,topics,recommended,common,libraries}=readCatalog();
+const {styles,topics,recommended,common,searchPriority,libraries}=readCatalog();
 const byID = new Map(styles.map(s=>[s.id,s]));
+const styleCodes=new Set(styles.map(s=>s.code.toLowerCase()));
 const scenes = ['架构设计','执行流程','方案对比','原理讲解','算法推演','数据变化','并发时序','文章封面'];
 const looks = ['全部','简洁专业','手绘插画','卡通趣味','立体空间'];
 const themes = ['架构','流程','方案','原理','算法','数据','并发','封面'];
@@ -156,12 +158,15 @@ function searchMatch(s,q){
  const fallback=place>=0?place:view==='fav'&&!scene&&!q?favoriteIndex(s):0;
  if(category&&(!q||q===category))return {index:fallback,rank:place>=0?2:1};
  if(!q)return {index:fallback,rank:0};
- if(/^(?:[a-r]|bk)\d{2}$/.test(q)){
+ if(/^(?:[a-z]|bk)\d{2}$/.test(q)){
    const index=s.images.findIndex(im=>im.sampleId.toLowerCase()===q);
    return index<0?null:{index,rank:4}
  }
- if(q==='独立'||/^[a-r]$/.test(q))return s.code.toLowerCase()===q?{index:fallback,rank:3}:null;
- if(/^[a-r] /.test(q)&&q[0]!==s.code.toLowerCase())return null;
+ const code=q.split(' ',1)[0];
+ if(styleCodes.has(code)){
+   if(code!==s.code.toLowerCase())return null;
+   if(q===code)return {index:fallback,rank:3}
+ }
  const identity=normalize([s.name,s.id,...s.tags,...s.looks].join(' '));
  const terms=q.split(/\s+/).filter(word=>!identity.includes(word)&&word!==s.code.toLowerCase());
  if(!terms.length)return {index:fallback,rank:3};
@@ -199,7 +204,7 @@ function matching(resetSlides){
    return true
  });
  const sort=$('#sort').value;
- const highlights=recommended[category]||common;
+ const highlights=recommended[category]||(q?searchPriority:common);
  const order=s=>highlights.includes(s.id)?highlights.indexOf(s.id):s.images.length?20:30;
  group.sort((a,b)=>{
    if(sort==='code')return styles.indexOf(a)-styles.indexOf(b);
@@ -450,7 +455,7 @@ function shareButton(im){
 }
 function references(s,im){
  const link=(href,text)=>`<a class="small-link" href="${href}" ${blank}>${text}${icon('external')}</a>`;
- return shareButton(im)+link(s.rule,'风格规则')+(im?link(im.original,'查看大图'):'')+(s.example?link(s.example,'示例提示词'):'')
+ return shareButton(im)+link(s.rule,'风格规则')+(s.styleSheet?link(s.styleSheet,'默认母版'):'')+(im?link(im.original,'查看大图'):'')+(s.example?link(s.example,'示例提示词'):'')
 }
 function readingNotes(pic){
  if(!pic)return '';

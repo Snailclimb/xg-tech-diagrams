@@ -59,10 +59,15 @@ SPEC_DIAGRAMS = ("outbox-event-flow", "payment-retry-flow")
 IDS = """whiteboard engineering editorial duotone-swimlane highlighter-notes flat-cartoon
 warm-paper-knowledge pixel-art isometric editorial-collage cream-pixel-comic
 technical-cutaway paper-cut-theater data-tickets metro-wayfinding chalkboard
-engineering-sketch illustrated-encyclopedia bookshelf-handdrawn""".split()
+engineering-sketch illustrated-encyclopedia concept-handdrawn scene-handdrawn bookshelf-handdrawn""".split()
 EXAMPLES = frozenset(("engineering", "flat-cartoon", "isometric", "editorial-collage",
                       "chalkboard", "engineering-sketch"))
-CORE = {"scripts/build_gallery.py", "AGENTS.md", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE",
+STYLE_SHEETS = {
+    "bookshelf-handdrawn": (3200, 3264),
+    "concept-handdrawn": (4800, 3264),
+    "scene-handdrawn": (3200, 3264),
+}
+CORE = {"scripts/build_style_references.sh", "scripts/build_gallery.py", "AGENTS.md", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE",
         TEMPLATE, GALLERY_JS, "gallery-src/gallery.css", "gallery-src/catalog.json", "tests/test_gallery_build.py",
         "tests/sample_files.py", "tests/check.py",
         "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
@@ -94,8 +99,8 @@ CORE.update(f"{SVG}/{path}" for path in (
 TAGS = set("架构设计 执行流程 方案对比 原理讲解 算法推演 数据变化 并发时序 文章封面".split())
 LOOKS = set("简洁专业 手绘插画 卡通趣味 立体空间".split())
 # Retired sample IDs must never resolve to different pictures.
-BOOKSHELF_NUMBERS = (1, 2, 3, 4, 9, 10, 15)
-IMAGE_COUNTS = {"whiteboard": 7, "bookshelf-handdrawn": len(BOOKSHELF_NUMBERS), "illustrated-encyclopedia": 4,
+BOOKSHELF_NUMBERS = (4, 17, 18, 19, 20, 21, 22)
+IMAGE_COUNTS = {"whiteboard": 7, "concept-handdrawn": 7, "scene-handdrawn": 6, "bookshelf-handdrawn": len(BOOKSHELF_NUMBERS), "illustrated-encyclopedia": 4,
                 "isometric": 3, "flat-cartoon": 2, "engineering": 2,
                 "warm-paper-knowledge": 3, "pixel-art": 2}
 
@@ -254,8 +259,12 @@ def check_gallery(catalog, rows):
     require(catalog, "Missing gallery catalog")
     styles = {s["id"]: s for s in catalog["styles"]}
     require(set(styles) == set(IDS) and len(catalog["styles"]) == len(IDS), "Gallery IDs")
+    priority = catalog["searchPriority"]
+    require(len(priority) == len(set(priority)) and set(priority) <= set(styles), "Search priority")
     common = catalog["common"]
-    require(len(common) == len(set(common)) == 6 and set(common) <= set(styles), "Common styles")
+    require(len(common) == len(set(common)) == 8 and set(common) <= set(styles), "Common styles")
+    require(common[:3] == ["bookshelf-handdrawn", "concept-handdrawn", "scene-handdrawn"],
+            "Keep the three hand-drawn styles together at the top of the gallery")
     topic_samples = set()
     index = re.findall(
         r"^\| (\w+) \| \[([^]]+)\]\(styles/([^)]*)\) \| \[([^]]+)\]\(([^)]+)\) \|$",
@@ -270,6 +279,14 @@ def check_gallery(catalog, rows):
         require(style["code"] == code and style["name"] == title, f"Gallery label: {key}")
         require(style["rule"] == "../references/styles/" + dest, f"Gallery rule: {key}")
         urls.append(style["rule"])
+        if key in STYLE_SHEETS:
+            sheet = f"../assets/style-references/{key}.png"
+            require(style.get("styleSheet") == sheet, f"Missing style sheet: {key}")
+            require(f"({sheet.replace('../', '../../')})" in read(f"{ART}/references/styles/{key}.md"),
+                    f"Style page does not link to its default sheet: {key}")
+            urls.append(sheet)
+        else:
+            require("styleSheet" not in style, f"Unexpected style sheet: {key}")
         require(style["tags"] and set(style["tags"]) <= TAGS
                 and style["looks"] and set(style["looks"]) <= LOOKS, f"Filters: {key}")
         require(all(style.get(k) for k in ("brief", "limit", "keywords", "density", "fit")),
@@ -306,6 +323,10 @@ def check_gallery(catalog, rows):
             check_sample(ROOT / ART / src[3:], image["width"], image["height"])
             urls.append(src)
 
+    scene_style = styles["scene-handdrawn"]
+    require([im["sampleId"] for im in scene_style["images"]] == [f"T{i:02}" for i in range(1, 7)]
+            and all(has_preview(image) and image.get("fit") for image in scene_style["images"]),
+            "Review scene sample order, reading previews and sample guidance")
     require(seen == set(samples_by_id), "Orphaned sample IDs in index")
     for path in ("README.md", f"{ART}/references/style-catalog.md"):
         require(f"{len(seen)} 张样图" in read(path), f"Stale gallery count: {path}")
@@ -451,12 +472,15 @@ def check():
     offline(check=True)
     require(read(f"{SVG}/gallery/index.html") == svg_gallery(), "Run scripts/build_svg_gallery.py")
     files = set(inventory(ROOT))
-    expected = CORE | sample_names() | {README_PREVIEW, AUTHOR_ART} | PREVIEWS
+    sheets = {f"{ART}/assets/style-references/{key}.png": dims for key, dims in STYLE_SHEETS.items()}
+    expected = CORE | sample_names() | {README_PREVIEW, AUTHOR_ART} | PREVIEWS | set(sheets)
     require(files == expected, f"Review package file list: {expected ^ files}")
     inspect_svg(ROOT / SVG / "assets/primitives.svg")
     for name in SVG_DIAGRAMS:
         root, _, _ = inspect_svg(ROOT / name)
         require(root.find('.//*[@data-text-role="key"]') is not None, f"Mark a key reading in {name}")
+    for name, dimensions in sheets.items():
+        check_sample(ROOT / name, *dimensions)
     check_sample(ROOT / README_PREVIEW, 3262, 1436)
     check_sample(ROOT / AUTHOR_ART, 1585, 992)
     for name in PREVIEWS:
@@ -498,7 +522,7 @@ def check():
                       read(f"{ART}/references/style-catalog.md"), re.M)
     require([r[1] for r in rows] == IDS, "Unexpected style list or order")
     for index, (code, style, title, dest) in enumerate(rows):
-        require(code == (chr(65 + index) if index < 18 else "独立"),
+        require(code == ("独立" if style == "bookshelf-handdrawn" else chr(65 + index)),
                 f"Changed shortcut for {style}")
         require(dest == style + ".md" and title.endswith(f"`{style}`"),
                 f"Misrouted {style}")

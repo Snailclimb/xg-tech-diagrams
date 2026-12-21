@@ -1,8 +1,14 @@
 # 样图索引
 
-仅在需要查看外观时查本表。未指定样图时，按风格页的线索选一张。只有一张图的风格按名称查找。没有合适的图时使用文字规则。明确只用文字时跳过本表。
+仅在需要查看外观时查本表。未指定样图时，先按风格页确定外观。只有一张图的风格按名称查找。没有合适的图时使用文字规则。明确只用文字时跳过本表。
 
-样图内的署名、人物、项目名和网址只属于展示内容，新图不得自动沿用。指定样图 ID 时核对风格，读对应风格页并在本地查看这一张。ID 只选择外观，不能替代原文、改变本次要求或授权上传。未指定风格时沿用该行的风格。ID 无效、文件缺失或与指定风格冲突时，说明具体问题并请用户核对，不能悄悄改用其他图。
+书架手绘、概念手绘和场景手绘各用一张高清透明合集作为默认外观母版。合集不另占样图编号。只借单图构图时，整组仍用对应的合集。
+
+- [书架手绘六图合集](../assets/style-references/bookshelf-handdrawn.png) 收录 BK17 至 BK22，另保留 [BK04](../assets/samples/BK04.png) 作为经典单图。
+- [概念手绘七图合集](../assets/style-references/concept-handdrawn.png) 收录 S01 至 S07。
+- [场景手绘六图合集](../assets/style-references/scene-handdrawn.png) 收录 T01 至 T06。
+
+样图内的署名、人物、项目名和网址只属于展示内容，新图不得自动沿用。指定样图 ID 时核对风格，读对应风格页并在本地查看这一张。默认按 ID 选择外观。若只指定构图，就只借分组和阅读顺序。样图不能替代原文、改变本次要求或授权上传。未指定风格时沿用该行的风格。ID 无效、文件缺失或与指定风格冲突时，说明具体问题并请用户核对，不能悄悄改用其他图。
 
 | 样图 ID | 风格 | 本地样图 |
 | --- | --- | --- |
@@ -40,12 +46,25 @@
 | R02 | [图解百科插画](styles/illustrated-encyclopedia.md) | [两种接法，谁来编排？](../assets/samples/R02.webp) |
 | R03 | [图解百科插画](styles/illustrated-encyclopedia.md) | [开发工作流](../assets/samples/R03.webp) |
 | R04 | [图解百科插画](styles/illustrated-encyclopedia.md) | [一次请求，如何读取数据？](../assets/samples/R04.webp) |
-| BK01 | [书架手绘](styles/bookshelf-handdrawn.md) | [本地评分架构](../assets/samples/BK01.png) |
-| BK02 | [书架手绘](styles/bookshelf-handdrawn.md) | [检索计数](../assets/samples/BK02.png) |
-| BK03 | [书架手绘](styles/bookshelf-handdrawn.md) | [Redis 消息机制对比](../assets/samples/BK03.png) |
+| S01 | [概念手绘](styles/concept-handdrawn.md) | [检索器与查询引擎](../assets/samples/S01.webp) |
+| S02 | [概念手绘](styles/concept-handdrawn.md) | [Document 与 Node](../assets/samples/S02.webp) |
+| S03 | [概念手绘](styles/concept-handdrawn.md) | [Spring AI Alibaba 分层](../assets/samples/S03.webp) |
+| S04 | [概念手绘](styles/concept-handdrawn.md) | [模型上下文的信息来源](../assets/samples/S04.webp) |
+| S05 | [概念手绘](styles/concept-handdrawn.md) | [模型上下文与程序上下文](../assets/samples/S05.webp) |
+| S06 | [概念手绘](styles/concept-handdrawn.md) | [FastAPI 响应过滤](../assets/samples/S06.webp) |
+| S07 | [概念手绘](styles/concept-handdrawn.md) | [Nginx 与应用实例](../assets/samples/S07.webp) |
+| T01 | [场景手绘](styles/scene-handdrawn.md) | [Redis Stream 消息确认](../assets/samples/T01.webp) |
+| T02 | [场景手绘](styles/scene-handdrawn.md) | [模型调用与重试](../assets/samples/T02.webp) |
+| T03 | [场景手绘](styles/scene-handdrawn.md) | [日 K 查询与缓存](../assets/samples/T03.webp) |
+| T04 | [场景手绘](styles/scene-handdrawn.md) | [持仓看板的两种数据来源](../assets/samples/T04.webp) |
+| T05 | [场景手绘](styles/scene-handdrawn.md) | [新闻工具参数注入](../assets/samples/T05.webp) |
+| T06 | [场景手绘](styles/scene-handdrawn.md) | [Token 预算分配](../assets/samples/T06.webp) |
 | BK04 | [书架手绘](styles/bookshelf-handdrawn.md) | [标准与辩论流程](../assets/samples/BK04.png) |
-| BK10 | [书架手绘](styles/bookshelf-handdrawn.md) | [Go Channel 发送的三种情况](../assets/samples/BK10.png) |
-| BK09 | [书架手绘](styles/bookshelf-handdrawn.md) | [Go HTTP 服务优雅停机](../assets/samples/BK09.png) |
-| BK15 | [书架手绘](styles/bookshelf-handdrawn.md) | [Go 事务与数据库连接池](../assets/samples/BK15.png) |
+| BK17 | [书架手绘](styles/bookshelf-handdrawn.md) | [开工前的三个 Skill](../assets/samples/BK17.png) |
+| BK18 | [书架手绘](styles/bookshelf-handdrawn.md) | [先定 DESIGN.md 再写组件](../assets/samples/BK18.png) |
+| BK19 | [书架手绘](styles/bookshelf-handdrawn.md) | [grilling 逐轮追问需求](../assets/samples/BK19.png) |
+| BK20 | [书架手绘](styles/bookshelf-handdrawn.md) | [测试数据库与浏览器会话隔离](../assets/samples/BK20.png) |
+| BK21 | [书架手绘](styles/bookshelf-handdrawn.md) | [遇到 429 后从哪里续采](../assets/samples/BK21.png) |
+| BK22 | [书架手绘](styles/bookshelf-handdrawn.md) | [mTLS 与证书指纹校验](../assets/samples/BK22.png) |
 
-换题时按当前正文重建关系。新样图使用新 ID，调整顺序时保持原编号。BK05–BK08、BK11–BK14、BK16 已下架，保留原编号，不再分配给其他图片。
+换题时按当前正文重建关系。新样图使用新 ID，调整顺序时保持原编号。BK01–BK03、BK05–BK16 已下架，保留原编号，不再分配给其他图片。

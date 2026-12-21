@@ -104,6 +104,8 @@ def standalone(output):
     data = load_catalog()
     files = {"../" + name: "text/plain;charset=utf-8" for name in documents(data)}
     for style in data["styles"]:
+        if style.get("styleSheet"):
+            files[style["styleSheet"]] = "image/png"
         for image in style["images"]:
             src = image["src"]
             files[src] = {".webp": "image/webp", ".png": "image/png"}[Path(src).suffix]
@@ -227,6 +229,8 @@ def build(out, *, verify=False):
         return hashed_asset(emit, path.stem, content, ".webp" if width else path.suffix)
 
     for style in data["styles"]:
+        if style.get("styleSheet"):
+            style["styleSheet"] = asset(style["styleSheet"])
         for image in style["images"]:
             original = image["original"]
             image["thumb"] = asset(original, 640)

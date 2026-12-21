@@ -33,7 +33,7 @@
     <td align="center"><a href="skills/xg-svg/assets/samples/cache-read.svg"><img src="skills/xg-svg/assets/samples/cache-read.svg" width="100%" alt="连续两次读商品价格，第一次查库回填 89 元，第二次命中缓存，无需查库"></a></td>
   </tr>
   <tr>
-    <td>想换种画法？去<a href="https://draw.javaguide.cn/">在线配图风格库</a>看看 19 种风格。</td>
+    <td>想换种画法？去<a href="https://draw.javaguide.cn/">在线配图风格库</a>浏览不同画风。</td>
     <td>想给查库加个异常分支？下载 <a href="skills/xg-drawio/examples/cache-read.drawio">.drawio 源文件</a>，直接拖动节点、修改连线。</td>
     <td>为什么第二次不用查库？看<a href="skills/xg-svg/assets/samples/cache-read.svg">这张 SVG</a>，下面那组箭头只在应用和缓存之间往返。</td>
   </tr>
@@ -88,13 +88,13 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 <table>
   <tr>
     <td colspan="2">
-      <a href="skills/xg-tech-diagrams/assets/readme/gallery.png"><img src="skills/xg-tech-diagrams/assets/readme/gallery.png" width="100%" alt="配图风格库，按文章内容筛选 19 种风格，并排查看书架手绘、图解百科插画和极简工程"></a>
+      <a href="skills/xg-tech-diagrams/assets/readme/gallery.png"><img src="skills/xg-tech-diagrams/assets/readme/gallery.png" width="100%" alt="配图风格库，按文章内容筛选画风，并排查看书架手绘、概念手绘和场景手绘"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="skills/xg-tech-diagrams/assets/samples/BK03.png"><img src="skills/xg-tech-diagrams/assets/samples/BK03.png" width="100%" alt="用喇叭、取号机和待确认清单对比 Redis 的 Pub/Sub、List 和 Stream"></a>
-      <br><strong>书架手绘 · Redis 消息机制对比</strong>
+      <a href="skills/xg-tech-diagrams/assets/samples/BK18.png"><img src="skills/xg-tech-diagrams/assets/samples/BK18.png" width="100%" alt="上下两排对照直接写组件和先定 DESIGN.md 时的页面效果"></a>
+      <br><strong>书架手绘 · 先定 DESIGN.md 再写组件</strong>
     </td>
     <td width="50%" align="center">
       <a href="skills/xg-tech-diagrams/assets/samples/BK04.png"><img src="skills/xg-tech-diagrams/assets/samples/BK04.png" width="100%" alt="上排展示研究员与分析师的分工，下排展示采集事实、立论与质疑、经理仲裁"></a>
@@ -103,9 +103,19 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
   </tr>
 </table>
 
-[本地图鉴](skills/xg-tech-diagrams/gallery/index.html)中的书架手绘精选了 3 张 Go 样图。用 [BK10 Channel 发送](skills/xg-tech-diagrams/assets/samples/BK10.png) 对照不同条件下数据的去向，用 [BK09 优雅停机](skills/xg-tech-diagrams/assets/samples/BK09.png) 展示正常完成和等待超时，用 [BK15 事务与连接池](skills/xg-tech-diagrams/assets/samples/BK15.png) 解释代码为什么卡住。
+[本地图鉴](skills/xg-tech-diagrams/gallery/index.html)提供 21 种画风。想画清概念的区别、组成和职责，可以选[概念手绘](skills/xg-tech-diagrams/references/styles/concept-handdrawn.md)。[S01](skills/xg-tech-diagrams/assets/samples/S01.webp) 对齐检索器和查询引擎的返回值，[S06](skills/xg-tech-diagrams/assets/samples/S06.webp) 用一个字段说明两种返回方式的区别。
 
-> 用 $xg-tech-diagrams 的书架手绘风格，参考样图 BK10，分三行画出查询商品价格的路径。第一行本地缓存命中，第二行本地未命中但 Redis 命中，第三行两级缓存都未命中，需要查数据库。
+> 用 $xg-tech-diagrams 的概念手绘风格，参考样图 S01，比较模型上下文和程序上下文。两栏分别标明谁能看到、由谁提供，无须举业务例子。
+
+书架手绘、概念手绘和场景手绘各有一张合集母版。点开[书架手绘六图合集](skills/xg-tech-diagrams/assets/style-references/bookshelf-handdrawn.png)看纸卡、物件和箭头，点开[概念手绘七图合集](skills/xg-tech-diagrams/assets/style-references/concept-handdrawn.png)看术语、图标和分区。画新图时沿用整组的画风，按题目安排构图，每次只画一幅。也可以指定单图，例如 [BK04 标准与辩论流程](skills/xg-tech-diagrams/assets/samples/BK04.png)。
+
+[《AI 全栈开发实战》的 6 张示例](skills/xg-tech-diagrams/references/styles/bookshelf-handdrawn.md)展示了怎样用同一套纸卡讲不同的问题。比如 [BK17](skills/xg-tech-diagrams/assets/samples/BK17.png) 横排三个 Skill 讲交接，[BK21](skills/xg-tech-diagrams/assets/samples/BK21.png) 上下对齐同一批任务讲续采，[BK22](skills/xg-tech-diagrams/assets/samples/BK22.png) 用四行短箭头对照访问条件和结果。
+
+> 用 $xg-tech-diagrams 的书架手绘风格，只借 BK22 的条件与结果布局，分三行画出查询商品价格的路径。第一行本地缓存命中，第二行本地未命中但 Redis 命中，第三行两级缓存都未命中，需要查数据库。
+
+[T · 场景手绘](skills/xg-tech-diagrams/references/styles/scene-handdrawn.md) 收录了《多 Agent 股票分析实战》的 6 张图。默认用[场景手绘六图合集](skills/xg-tech-diagrams/assets/style-references/scene-handdrawn.png)统一画风。换题时可以借 [T02](skills/xg-tech-diagrams/assets/samples/T02.webp) 的请求路径或 [T06](skills/xg-tech-diagrams/assets/samples/T06.webp) 的额度变化。
+
+> 用 $xg-tech-diagrams 的场景手绘风格，只借 T03 的构图。第一次请求从数据库读取商品价格并写入 Redis，第二次请求直接命中缓存。让读者看出哪一次访问了数据库。
 
 拿上面截图里的 [LRU 缓存淘汰示意图](skills/xg-tech-diagrams/assets/samples/R01.webp) 举个例子。你可以直接把要讲的内容发给 Agent。
 
@@ -263,7 +273,7 @@ python3 scripts/build_gallery.py --offline
 python3 scripts/build_gallery.py --check-offline
 ```
 
-提交时记得带上生成的 HTML。想把 AI 插图风格库拷到另一台电脑上，只带一个文件也可以。下面的命令会把 AI 样图、风格说明和许可一起打包，生成的 HTML 可以单独打开，样图仍遵循[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)。
+替换手绘样图后，用 ImageMagick 7 运行 `sh scripts/build_style_references.sh`，按原图尺寸重建三张透明合集。提交时记得带上更新的合集和生成的 HTML。想把 AI 插图风格库拷到另一台电脑上，只带一个文件也可以。下面的命令会把 AI 样图、风格说明和许可一起打包，生成的 HTML 可以单独打开，样图仍遵循[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)。
 
 ```bash
 python3 scripts/build_gallery.py --standalone ../xg-tech-diagrams-offline.html
@@ -315,4 +325,4 @@ node tests/invocations.mjs
 
 ## 开源许可
 
-三个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 41 张样图适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。SVG 案例另见[样图说明](skills/xg-svg/ASSETS-LICENSE.md)。
+三个 Skill 的代码和文档采用 [MIT 许可证](LICENSE)。风格库里的 54 张样图和三张合集适用单独的[展示样图许可](skills/xg-tech-diagrams/ASSETS-LICENSE.md)，仅供随项目原样分发和展示。SVG 案例另见[样图说明](skills/xg-svg/ASSETS-LICENSE.md)。

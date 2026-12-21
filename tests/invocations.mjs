@@ -54,7 +54,18 @@ for (const [scene, id] of [['算法推演','R01'], ['方案对比','R02'], ['执
   assert.equal(encyclopedia.images[match.index].sampleId, id);
 }
 const bookshelf = catalogData.styles.find(s => s.id === 'bookshelf-handdrawn');
-for (const [scene, id] of [['架构设计','BK01'], ['数据变化','BK02'], ['方案对比','BK03'], ['原理讲解','BK03'], ['执行流程','BK04'], ['','BK01']]) {
+for (const style of catalogData.styles) {
+  const hasSheet = ['bookshelf-handdrawn','concept-handdrawn','scene-handdrawn'].includes(style.id);
+  for (const pic of style.images) {
+    const links = context.references(style, pic);
+    if (hasSheet) {
+      assert.ok(links.includes('href="../assets/style-references/' + style.id + '.png"'));
+      assert.match(links, /默认母版/);
+      assert.ok(links.includes('href="' + pic.original + '"'));
+    } else assert.doesNotMatch(links, /默认母版/);
+  }
+}
+for (const [scene, id] of [['架构设计','BK20'], ['数据变化','BK21'], ['方案对比','BK18'], ['原理讲解','BK22'], ['执行流程','BK04'], ['','BK04']]) {
   runInNewContext('scene = ' + JSON.stringify(scene), context);
   assert.equal(bookshelf.images[context.searchMatch(bookshelf, '').index].sampleId, id);
 }
@@ -73,9 +84,12 @@ function searchSamples(q, section='all') {
   context.render(true);
   return Array.from(field('#list').innerHTML.matchAll(/class="sample-id">([^<]+)/g), m => m[1]);
 }
+for (const section of ['all', 'common']) {
+  assert.deepEqual(searchSamples('', section).slice(0, 3), ['BK04', 'S01', 'T01']);
+}
 for (const [query, equivalent, first] of [
-  ['ReDiS消息','Redis 消息','BK03'], ['lru缓存','LRU 缓存','R01'], ['MQ','消息队列','BK03'],
-  ['架构图','系统架构','BK01'], ['流程图','执行流程','G01'], ['时序图','并发时序','D01']
+  ['MtLs证书','mTLS 证书','BK22'], ['lru缓存','LRU 缓存','R01'], ['MQ','消息队列','E01'],
+  ['架构图','系统架构','BK20'], ['流程图','执行流程','G01'], ['时序图','并发时序','D01']
 ]) {
   const matches = searchSamples(query);
   assert.equal(matches[0], first, query);
@@ -84,15 +98,17 @@ for (const [query, equivalent, first] of [
 for (const category of Object.keys(catalogData.recommended)) {
   assert.deepEqual(searchSamples(category), searchSamples('', category), category);
 }
-assert.equal(searchSamples('方案对比')[0], 'BK03');
-assert.equal(searchSamples('组件协作')[0], 'BK01');
-for (const query of ['品牌图标', 'Logo', '文件图标']) assert.equal(searchSamples(query)[0], 'BK01', query);
-assert.equal(searchSamples('Go')[0], 'BK10');
-assert.equal(searchSamples('Gopher')[0], 'BK10');
-assert.equal(searchSamples('机制对比')[0], 'BK03');
+assert.equal(searchSamples('书架手绘')[0], 'BK04');
+assert.equal(searchSamples('方案对比')[0], 'BK18');
+assert.deepEqual(bookshelf.images.map(im => im.sampleId), ['BK04','BK17','BK18','BK19','BK20','BK21','BK22']);
 for (const [query, id] of [
-  ['优雅停机', 'BK09'], ['SIGTERM', 'BK09'], ['Channel 发送', 'BK10'],
-  ['连接池', 'BK15'], ['db.ExecContext', 'BK15']
+  ['开工前','BK17'], ['DESIGN.md','BK18'], ['grilling','BK19'],
+  ['测试隔离','BK20'], ['429','BK21'], ['证书指纹','BK22'],
+  ['概念手绘', 'S01'], ['S', 'S01'], ['检索器', 'S01'], ['文档切分', 'S02'],
+  ['Graph Core', 'S03'], ['信息汇聚', 'S04'], ['程序上下文', 'S05'],
+  ['Python 响应过滤', 'S06'], ['S 反向代理', 'S07'],
+  ['T', 'T01'], ['场景手绘', 'T01'], ['T 消息确认', 'T01'], ['T 模型 重试', 'T02'],
+  ['T 共享抓取', 'T03'], ['风险覆盖', 'T04'], ['参数注入', 'T05'], ['T Token 预算', 'T06']
 ]) {
   assert.equal(searchSamples(query)[0], id, query);
   assert.deepEqual(searchSamples(id), [id]);
@@ -198,7 +214,7 @@ console.log('Signature modes, four corners, drafts, preferences and clearing OK'
 
 const favoriteKey = 'xg-tech-diagrams-gallery-v1';
 field('#detail').close();
-const retiredSamples = ['BK05', 'BK06', 'BK07', 'BK08', 'BK11', 'BK12', 'BK13', 'BK14', 'BK16'];
+const retiredSamples = Array.from({length:16}, (_,i) => 'BK' + String(i+1).padStart(2,'0')).filter(id => id !== 'BK04');
 for (const retired of retiredSamples) {
   assert.deepEqual(searchSamples(retired), []);
   context.location.hash = '#sample-' + retired;
@@ -208,26 +224,27 @@ for (const retired of retiredSamples) {
   assert.match(field('#notice').textContent, /已下架/);
 }
 context.location.hash = '';
-assert.equal(context.toggleFavorite(bookshelf, 2), true);
-assert.equal(searchSamples('', 'fav')[0], 'BK03');
+const designIndex = bookshelf.images.findIndex(im => im.sampleId === 'BK18');
+assert.equal(context.toggleFavorite(bookshelf, designIndex), true);
+assert.equal(searchSamples('', 'fav')[0], 'BK18');
 const stored = JSON.parse(prefs.get(favoriteKey));
-assert.equal(stored.samples[bookshelf.id], 'BK03');
-assert.equal(context.toggleFavorite(bookshelf, 2), false);
+assert.equal(stored.samples[bookshelf.id], 'BK18');
+assert.equal(context.toggleFavorite(bookshelf, designIndex), false);
 assert.deepEqual(JSON.parse(prefs.get(favoriteKey)).samples, {});
 for (const [samples, expected] of [
-  [undefined, 0], [{[bookshelf.id]:'R01'}, 0], [stored.samples, 2],
+  [undefined, 0], [{[bookshelf.id]:'R01'}, 0], [stored.samples, designIndex],
   ...retiredSamples.map(id => [{[bookshelf.id]:id}, 0]),
-  ...['BK09', 'BK10', 'BK15'].map(id => [{[bookshelf.id]:id}, bookshelf.images.findIndex(im => im.sampleId === id)])
+  ...bookshelf.images.map((im,i) => [{[bookshelf.id]:im.sampleId}, i])
 ]) {
   prefs.set(favoriteKey, JSON.stringify({...stored, samples}));
   const restored = {...context};
   runInNewContext(source, restored);
   assert.equal(restored.favoriteIndex(bookshelf), expected);
 }
-const offline = context.sampleLink('BK03');
-assert.ok(offline.endsWith('/#sample-BK03') && !offline.startsWith('file:'));
+const offline = context.sampleLink('BK18');
+assert.ok(offline.endsWith('/#sample-BK18') && !offline.startsWith('file:'));
 Object.assign(context.location, {protocol:'https:', origin:new URL(offline).origin, pathname:'/demo/', search:'?private=1'});
-assert.equal(context.sampleLink('BK03'), context.location.origin + '/demo/#sample-BK03');
+assert.equal(context.sampleLink('BK18'), context.location.origin + '/demo/#sample-BK18');
 for (const {items} of catalogData.topics) {
   for (const size of [2,3]) for (const pin of [null,0,1,items.length-1]) {
     const seen = new Set();
@@ -415,7 +432,7 @@ for (const query of ['ER 图', 'ER图', 'er']) {
 }
 openTab('all');
 assert.match(field('#list').innerHTML, /href="#drawio"/);
-searchSite('BK03');
+searchSite('BK18');
 assert.deepEqual(counts(), [1,0,0]);
 openTab('svg');
 console.log('Website tabs, shared search, distinct favorites and download names OK');

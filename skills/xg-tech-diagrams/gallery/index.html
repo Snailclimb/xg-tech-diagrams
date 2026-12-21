@@ -681,15 +681,15 @@ details[open] p{margin:9px 0}
 <dialog id="guide" aria-labelledby="guide-title">
  <div class="dialoghead"><h2 id="guide-title">挑一张适合正文的图</h2><button class="iconbtn" data-icon="close" data-action="close" aria-label="关闭帮助"></button></div>
  <div class="explain">
-  <p><b>先选内容，再挑画风。</b> 搜索支持风格名称、编号和主题，例如「LRU」「Redis 消息」。「样图匹配」表示题材命中，「仅看画风」表示可以借鉴外观。按 / 聚焦搜索，按 Esc 退出预览。</p>
+  <p><b>先选内容，再挑画风。</b> 搜索支持风格名称、编号和主题，例如「LRU」「证书指纹」。「样图匹配」表示题材命中，「仅看画风」表示可以借鉴外观。按 / 聚焦搜索，按 Esc 退出预览。</p>
   <p><b>比较已有样图。</b> 打开同题速览，点「固定」把喜欢的图留在左侧，按方向键换一组。用「同位切换」在同一位置逐张看，手机上可左右滑图。也可以跨分类挑 2–4 种风格自由对比。</p>
   <p><b>收藏与分享。</b> 点星标收藏风格，「我的收藏」会优先展示当时那张图。打开样图后点「复制链接」，对方就能直接看到它。链接不含署名、草稿或个人设置。</p>
   <p><b>看正文效果。</b> 点击样图切换 320 或 512 像素图宽。预览文字只模拟行距，夜间底色不会把不透明的样图反色。窄屏上可左右滚动查看原尺寸。</p>
-  <p><b>复制调用。</b> 默认只复制风格与任务，助手按文章内容选参考图。想固定某张图的外观，在详情里勾选「指定这张样图」再复制。切换样图或重新打开详情时需重新勾选。复制不会生图或上传文件。</p>
+  <p><b>复制调用。</b> 默认只复制风格与任务。书架手绘、概念手绘和场景手绘各有一张合集，点详情里的「默认母版」即可查看。想固定某张图的外观，在详情里勾选「指定这张样图」再复制。切换样图或重新打开详情时需重新勾选。复制不会生图或上传文件。</p>
   <p><b>指定绘图模型。</b> 详情里可选 Nano Banana、GPT Image 或输入其他名称，留空沿用当前设置。想去其他工具绘图，勾选「只写提示词」，把调用语句连同原文交给助手，再将回复里的画面描述粘贴到绘图工具。示例提示词用单独的题目演示画法。</p>
   <p><b>配图署名。</b> 顶部的「署名」控制所有复制入口。选择自定义后，署名文字会进入剪贴板和你粘贴的对话。清除偏好后恢复跟随 Skill。新图不自动沿用样图中的名称和人物。</p>
   <p><b>样图使用范围。</b> 样图仅供随项目展示和对比画风。请勿单独转载、上传给绘图服务或直接用作文章插图。<a class="small-link" href="../ASSETS-LICENSE.md" target="_blank" rel="noopener">查看展示样图许可 ↗</a></p>
-  <p>常用收录六种推荐风格。署名、收藏和列数只存当前浏览器，移动 HTML 文件或更换浏览器后可能无法读取。</p>
+  <p>「常用风格」收录了推荐画风。署名、收藏和列数只存当前浏览器，移动 HTML 文件或更换浏览器后可能无法读取。</p>
   <a class="small-link" href="../SKILL.md" target="_blank" rel="noopener">阅读技能说明 ↗</a>
   <a class="small-link" href="../LICENSE" target="_blank" rel="noopener">MIT 许可证 ↗</a>
  </div>
@@ -1859,6 +1859,356 @@ details[open] p{margin:9px 0}
       "paper": "#f3efe6"
     },
     {
+      "id": "concept-handdrawn",
+      "code": "S",
+      "name": "概念手绘",
+      "tags": [
+        "原理讲解",
+        "方案对比",
+        "架构设计",
+        "数据变化",
+        "执行流程"
+      ],
+      "looks": [
+        "手绘插画"
+      ],
+      "brief": "用并排、分层和分组讲清概念的区别、组成和职责。",
+      "limit": "先对齐读者要比较的部分。归属用边界，箭头只表示有方向的关系。",
+      "keywords": "概念图 手绘概念图 概念对比 概念辨析 窗口 水彩 暖白 技术图标 组成 分层 信息来源 职责分工",
+      "density": "适中",
+      "colors": [
+        "#233143",
+        "#AACFF2",
+        "#FFDE75",
+        "#C8E5A9"
+      ],
+      "rule": "../references/styles/concept-handdrawn.md",
+      "styleSheet": "../assets/style-references/concept-handdrawn.png",
+      "images": [
+        {
+          "sampleId": "S01",
+          "src": "../assets/samples/S01.webp",
+          "title": "检索器与查询引擎",
+          "alt": "两边从问题出发，检索器返回节点和分数，查询引擎还可处理节点并合成回答",
+          "width": 1536,
+          "height": 1024,
+          "brief": "对齐两种接口的输入和输出，找出它们共用的检索步骤。",
+          "keywords": "LlamaIndex RAG Retriever Query Engine 检索器 查询引擎 概念辨析 左右对比 返回值",
+          "focus": "先看两栏底部的返回值，再回到右栏找到检索器。",
+          "caution": "右栏虚线框中的后处理可选。两栏分别表示两种接口，不要连成先后步骤。",
+          "scenes": [
+            "方案对比",
+            "原理讲解"
+          ],
+          "preview": [
+            "给检索器和查询引擎传入同一个问题，调用方分别能拿到什么？",
+            "如果只想取回相关段落，可以直接用检索器。需要根据材料生成回答时，可以使用查询引擎。"
+          ],
+          "fit": "分清两个容易混淆的接口，指出一方如何用到另一方。",
+          "original": "../assets/samples/S01.webp"
+        },
+        {
+          "sampleId": "S02",
+          "src": "../assets/samples/S02.webp",
+          "title": "Document 与 Node",
+          "alt": "一份文档切成三个节点，三种颜色对应原文片段，节点各有 ID 并可继承元数据",
+          "width": 1536,
+          "height": 1024,
+          "brief": "用原文片段和节点的对应关系讲清整体与部分。",
+          "keywords": "LlamaIndex Document Node Node Parser 文档切分 元数据 组成拆解",
+          "focus": "顺着同色段落找到对应的节点，再看各节点旁的元数据标签。",
+          "caution": "三个节点只表示图中的拆分结果。继承元数据不代表共用节点 ID。",
+          "scenes": [
+            "数据变化",
+            "原理讲解"
+          ],
+          "preview": [
+            "一份文档可以拆成多个节点。切分后，节点怎样保留来源信息？",
+            "节点可以继承文档的元数据，同时拥有各自的 ID。"
+          ],
+          "fit": "同时展示拆分后的对应关系、共享属性和独立属性。",
+          "original": "../assets/samples/S02.webp"
+        },
+        {
+          "sampleId": "S03",
+          "src": "../assets/samples/S03.webp",
+          "title": "Spring AI Alibaba 分层",
+          "alt": "ReactAgent 和自定义 StateGraph 都由 Graph Core 执行，Spring AI 提供模型和工具支持",
+          "width": 1536,
+          "height": 1024,
+          "brief": "看封装好的 Agent 和自定义工作流共用哪些能力。",
+          "keywords": "Spring AI Alibaba ReactAgent StateGraph Graph Core Agent Framework 分层架构 图执行",
+          "focus": "看上面两条箭头落到哪一层，再看底部由 Spring AI 提供的能力。",
+          "caution": "两个入口可以组合使用，图的上下位置不代表调用顺序。",
+          "scenes": [
+            "架构设计",
+            "原理讲解"
+          ],
+          "preview": [
+            "使用 ReactAgent 和自己编排节点，需要两套执行引擎吗？",
+            "两种写法都能交给 Graph Core 执行。差别在于节点和边由谁组织。"
+          ],
+          "fit": "把不同入口和共同依赖放在同一张分层图里。",
+          "original": "../assets/samples/S03.webp"
+        },
+        {
+          "sampleId": "S04",
+          "src": "../assets/samples/S04.webp",
+          "title": "模型上下文的信息来源",
+          "alt": "历史消息、检索资料和工具结果分别进入模型上下文，检索也可以作为工具",
+          "width": 1536,
+          "height": 1024,
+          "brief": "从三种来源看模型可能收到哪些信息。",
+          "keywords": "会话记忆 RAG 工具调用 检索 信息汇聚 上下文",
+          "focus": "从每个来源下方的短标签读到汇合处，注意上方检索与工具的关联。",
+          "caution": "各来源按需组合，三个箭头不表示每次都要使用全部来源。",
+          "scenes": [
+            "原理讲解"
+          ],
+          "preview": [
+            "回答一个问题时，模型能参考哪些信息？",
+            "历史消息、检索资料和工具结果都可以放进本次上下文。程序也可以把检索封装成一个工具。"
+          ],
+          "fit": "多种来源汇入同一处，来源之间可能交叠。",
+          "original": "../assets/samples/S04.webp"
+        },
+        {
+          "sampleId": "S05",
+          "src": "../assets/samples/S05.webp",
+          "title": "模型上下文与程序上下文",
+          "alt": "同一个函数工具接收模型生成的参数和 SDK 注入的上下文，模型不会自动看到程序上下文",
+          "width": 1536,
+          "height": 1024,
+          "brief": "分别追踪工具参数和运行时信息由谁提供。",
+          "keywords": "OpenAI Agents SDK 上下文 函数工具 程序上下文 模型上下文 职责分工 可见范围",
+          "focus": "左右两支箭头都指向函数工具，但箭头旁的提供者不同。",
+          "caution": "不要从程序上下文直接连到模型，工具可以访问的数据不一定会发送给模型。",
+          "scenes": [
+            "原理讲解",
+            "方案对比"
+          ],
+          "preview": [
+            "一个函数工具拿到的参数都是模型生成的吗？",
+            "SDK 可以把程序里的对象传给工具。模型要看到其中的信息，还需要程序把它放进消息或工具结果。"
+          ],
+          "fit": "区分共同接收方、不同提供者和各自可见的数据。",
+          "original": "../assets/samples/S05.webp"
+        },
+        {
+          "sampleId": "S06",
+          "src": "../assets/samples/S06.webp",
+          "title": "FastAPI 响应过滤",
+          "alt": "返回普通数据时响应模型只保留 id 和 name，直接返回的 JSONResponse 还包含 password_hash",
+          "width": 1536,
+          "height": 1024,
+          "brief": "两栏保留相同字段，用多出的一行展示过滤差异。",
+          "keywords": "Python FastAPI JSONResponse response_model UserOut 响应模型 字段过滤",
+          "focus": "看两栏的漏斗，再比较下方字段列表的最后一行。",
+          "caution": "多出的字段来自示例传入的数据。直接返回响应对象会跳过这里的响应模型过滤。",
+          "scenes": [
+            "方案对比",
+            "数据变化"
+          ],
+          "preview": [
+            "路由声明了响应模型 UserOut。直接返回 JSONResponse 时，哪些字段会发给客户端？",
+            "直接构造响应时，开发者需要自己筛选字段。图里多出的 password_hash 就来自传入的原始数据。"
+          ],
+          "fit": "用一个有辨识度的字段说明两种写法的区别。",
+          "original": "../assets/samples/S06.webp"
+        },
+        {
+          "sampleId": "S07",
+          "src": "../assets/samples/S07.webp",
+          "title": "Nginx 与应用实例",
+          "alt": "同一个 Nginx 入口把两个请求分别转给两个运行 FastAPI 的 Uvicorn 实例",
+          "width": 1536,
+          "height": 1024,
+          "brief": "在一个域名下看清反向代理和应用实例的关系。",
+          "keywords": "Python Nginx Uvicorn FastAPI 反向代理 多实例 请求分发 共享入口",
+          "focus": "先找到唯一的反向代理，再顺着两个请求编号找到各自的实例。",
+          "caution": "两个编号只用于区分请求，不能由此推断转发算法或固定路由。",
+          "scenes": [
+            "架构设计",
+            "执行流程"
+          ],
+          "preview": [
+            "用户访问同一个域名，两次请求一定由同一个应用实例处理吗？",
+            "Nginx 可以把请求转发给不同的后端实例。每个实例都能运行同一份应用代码。"
+          ],
+          "fit": "用少量标识区分共享入口和多个处理方。",
+          "original": "../assets/samples/S07.webp"
+        }
+      ],
+      "visual": "暖白底、圆润墨线和浅色分区。用技术图标和醒目短标签点明对象，窗口外框按需使用。",
+      "note": "默认参考 S01 至 S07 的七图合集。遮住图注，看能否直接指出差别或归属。能讲清概念就不加业务场景，需要证据时只取必要字段或标识。",
+      "fit": "分清相近概念，找到组成部分与共同依赖",
+      "paper": "#fffaf2"
+    },
+    {
+      "id": "scene-handdrawn",
+      "code": "T",
+      "name": "场景手绘",
+      "tags": [
+        "执行流程",
+        "数据变化",
+        "原理讲解",
+        "方案对比"
+      ],
+      "looks": [
+        "手绘插画"
+      ],
+      "brief": "跟踪一次具体操作，让读者从屏幕、文件和工具上的变化看懂结果。",
+      "limit": "只保留影响判断的字段和动作。先看清物件的变化，再补必要的短标注。",
+      "keywords": "项目实战 技术场景 故障排查 业务逻辑 透明 手绘 具象 操作 数据流转 多 Agent 股票分析实战 AgentInvest",
+      "density": "适中",
+      "colors": [
+        "#222833",
+        "#BCD6F0",
+        "#FFD056",
+        "#ADD58C"
+      ],
+      "rule": "../references/styles/scene-handdrawn.md",
+      "styleSheet": "../assets/style-references/scene-handdrawn.png",
+      "images": [
+        {
+          "sampleId": "T01",
+          "src": "../assets/samples/T01.webp",
+          "title": "Redis Stream 消息确认",
+          "alt": "消费者领取 A 后再确认，待确认抽屉里的 A 号牌消失，消息 A、B 仍在原处。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "分开画消息正文和待确认记录，比较领取与确认之后的状态。",
+          "keywords": "Redis Stream ACK XACK 消费者 待确认 消息确认 消息队列 pending lag retained 预热",
+          "focus": "先找两封信，再看抽屉里的 A 号牌。确认后只有号牌消失。",
+          "caution": "分清消息正文和处理记录。确认消息也不能证明业务处理成功。",
+          "scenes": [
+            "数据变化",
+            "原理讲解"
+          ],
+          "preview": [
+            "同一个消费者组里，A 已经被领取，B 还没有投递。确认 A 后，哪些计数会变？",
+            "待确认数从 1 降到 0。两条消息的正文仍在，未投递的 B 也还在。"
+          ],
+          "fit": "区分原件与引用它的记录，追踪同一编号的前后变化。",
+          "original": "../assets/samples/T01.webp"
+        },
+        {
+          "sampleId": "T02",
+          "src": "../assets/samples/T02.webp",
+          "title": "模型调用与重试",
+          "alt": "研究员第一轮请求模型决定查什么，工具查完公告后进入第二轮。首条响应前断线，向原模型重试后拿到报告。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "沿研究员与模型之间的请求和返回，分清调用轮数、尝试次数和工具调用。",
+          "keywords": "DeepSeek 重试 模型调用 网络异常 工具调用 首条响应 研究员 风险报告 断线 用量",
+          "focus": "只数指向 DeepSeek 的编号箭头。第一轮一条，第二轮两条。",
+          "caution": "把工具放在两轮交接处。未收到响应时，请求仍可能到过服务端。",
+          "scenes": [
+            "执行流程",
+            "原理讲解"
+          ],
+          "preview": [
+            "研究员只查了一次公告，为什么两轮模型调用会留下三次尝试？",
+            "第二轮第一次尝试断线，重试成功。只拿到重试的用量时，整轮费用仍要留空。"
+          ],
+          "fit": "区分新一轮调用和同一轮重试，找到故障发生的位置。",
+          "original": "../assets/samples/T02.webp"
+        },
+        {
+          "sampleId": "T03",
+          "src": "../assets/samples/T03.webp",
+          "title": "日 K 查询与缓存",
+          "alt": "首次查宁德时代的 180 根日 K 遇到百度限流，改从新浪取回并写入 Redis。再次查询直接命中缓存。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "跟着同一个采集时刻，区分两次查询和一次共享抓取。",
+          "keywords": "日K 日 K 行情来源 共享抓取 缓存命中 Redis 新浪 百度 限流 宁德时代 sz300750 备用源",
+          "focus": "比对新浪和 Redis 记录上的 19:52:36，再看左下角的查询时间。",
+          "caution": "区分采集时间与读取时间。换来源发生在同一次抓取中。",
+          "scenes": [
+            "执行流程",
+            "数据变化"
+          ],
+          "preview": [
+            "两次查询的股票代码、周期和根数相同。后台为什么只记了一次共享抓取成功？",
+            "第二次在 19:52:48 命中缓存，数据仍是 19:52:36 采集的。"
+          ],
+          "fit": "用同一条记录串起来源切换、缓存写入和再次读取。",
+          "original": "../assets/samples/T03.webp"
+        },
+        {
+          "sampleId": "T04",
+          "src": "../assets/samples/T04.webp",
+          "title": "持仓看板的两种数据来源",
+          "alt": "两笔持仓里，比亚迪缺少最新价，但两只股票都有历史收盘价。报价覆盖 1/2，风险覆盖 2/2。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "从同一份持仓明细分两路查价，对照两种覆盖率。",
+          "keywords": "报价覆盖 风险覆盖 持仓看板 历史日 K 贵州茅台 比亚迪 缺价 收益 分支",
+          "focus": "在上面的报价屏幕和下面的日历里，分别找一次比亚迪。",
+          "caution": "两路都从整份明细出发。标出各自缺的字段，避免把缺价画成零元。",
+          "scenes": [
+            "方案对比",
+            "数据变化"
+          ],
+          "preview": [
+            "两笔持仓都在，为什么报价只覆盖一笔，历史风险却能覆盖两笔？",
+            "缺的是比亚迪的最新价。它仍有历史收盘价，所以可以参与历史风险计算。"
+          ],
+          "fit": "同一份输入走两条路径时，看清各自采用哪些数据。",
+          "original": "../assets/samples/T04.webp"
+        },
+        {
+          "sampleId": "T05",
+          "src": "../assets/samples/T05.webp",
+          "title": "新闻工具参数注入",
+          "alt": "模型给出贵州茅台、oneWeek 和 10，AgentScope 注入 AnalysisContext。工具从中读出搜索源 TAVILY。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "把模型请求单和框架传入的上下文分别送到工具，再追踪搜索源。",
+          "keywords": "工具参数 参数注入 新闻工具 AgentScope AnalysisContext searchStockNews TAVILY BOCHA 上下文 第四个参数 搜索源",
+          "focus": "沿右侧绿色文件找到工具的第四个参数，再看搜索服务收到的第四项。",
+          "caution": "工具收到的是上下文对象，搜索服务收到的是从对象中取出的搜索源。",
+          "scenes": [
+            "原理讲解",
+            "执行流程"
+          ],
+          "preview": [
+            "模型只给了三个参数。新闻工具执行时，第四个参数从哪里来？",
+            "只把策略里的搜索源改为 BOCHA，模型请求不变，搜索服务收到的第四项随之改变。"
+          ],
+          "fit": "区分调用方提供的参数、框架注入的对象与最终取出的字段。",
+          "original": "../assets/samples/T05.webp"
+        },
+        {
+          "sampleId": "T06",
+          "src": "../assets/samples/T06.webp",
+          "title": "Token 预算分配",
+          "alt": "固定部分占 2000 个 Token，另有 2000 个分给材料。首轮没有对手观点，研究数据按需多用 500 个。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "资料盒总宽不变，画出一块空余额度怎样重新分配。",
+          "keywords": "Token 预算 额度 重新分配 辩论 首轮 对手观点 材料 研究数据 500",
+          "focus": "对齐上下两排的记忆和 Skill，再看黄色的 500 个 Token 去了哪里。",
+          "caution": "保留总量与分配条件。研究数据需要时才会用掉空出的额度。",
+          "scenes": [
+            "数据变化",
+            "原理讲解"
+          ],
+          "preview": [
+            "每次输入上限为 4000 个估算 Token。首轮没有对手发言，留给对手观点的额度怎么办？",
+            "如果研究材料还缺 500 个 Token，就能从 1100 补到 1600。记忆与 Skill 的额度保持不变。"
+          ],
+          "fit": "说明总量固定时，哪一部分让出了多少空间。",
+          "original": "../assets/samples/T06.webp"
+        }
+      ],
+      "visual": "透明留白、圆润深墨轮廓和淡彩纸纹。大号短标签直接写在设备、文件或票据上，实心箭头标清去向。",
+      "note": "默认用 T01 至 T06 的六图合集确定画风。按题材借用单图构图，保留读者能重新数一遍或核对的依据。",
+      "fit": "沿着一次操作找出数据从哪里来、哪一步发生变化",
+      "paper": "#faf9f5"
+    },
+    {
       "id": "bookshelf-handdrawn",
       "code": "独立",
       "name": "书架手绘",
@@ -1872,10 +2222,10 @@ details[open] p{margin:9px 0}
       "looks": [
         "手绘插画"
       ],
-      "brief": "跟着一次请求看组件如何协作，或对照同一输入下各方案为何得到不同结果。",
+      "brief": "用纸卡和短箭头讲清分工、条件与结果，或对照同一个对象的前后变化。",
       "limit": "把关键动作画在物件上，标清条件和去向。并列方案各自读完，别用箭头把它们串成步骤。",
-      "keywords": "书架 透明 水彩 物件 项目概览 Redis 消息队列 消费 投递 检索 计数 RAG 数据变化 评分 Docker 存储 分工 交接 Agent 工作流",
-      "density": "较高",
+      "keywords": "书架 透明 手绘 暖白纸卡 蜜黄箭头 对照 分工 交接 需求 工作流 状态变化 AI 全栈开发实战 dsh-picks",
+      "density": "适中",
       "colors": [
         "#27343C",
         "#B9D4DD",
@@ -1883,74 +2233,13 @@ details[open] p{margin:9px 0}
         "#B5CDA6"
       ],
       "rule": "../references/styles/bookshelf-handdrawn.md",
+      "styleSheet": "../assets/style-references/bookshelf-handdrawn.png",
       "images": [
-        {
-          "sampleId": "BK01",
-          "src": "../assets/samples/BK01.png",
-          "title": "本地评分架构",
-          "alt": "本地应用接收简历 PDF，分别存放文件、记录和排队任务，领取任务后调用模型评分",
-          "width": 1536,
-          "height": 1024,
-          "brief": "跟着一份简历看文件存在哪里、任务怎样排队、谁来评分。",
-          "keywords": "Docker 评分 PostgreSQL RustFS Spring Boot Ollama 任务队列 组件协作 请求流转 职责分工 产品图标 品牌图标 Logo 组件标志 PDF 文件图标",
-          "focus": "从 PDF 图标找到 Spring Boot，沿箭头看 RustFS、PostgreSQL 和 Redis 的标志旁各放了什么。",
-          "caution": "同一应用调用多个服务时分别连线。窄屏保留动作与去向，避免把并列职责画成顺序步骤。",
-          "scenes": [
-            "架构设计"
-          ],
-          "preview": [
-            "一次评分任务涉及哪些服务？从提交的文件开始，沿着箭头看各个组件的分工。",
-            "再看每条连接，区分模型调用、存储和排队。"
-          ],
-          "fit": "用产品标志辨认组件，借文件、记录和队列说明各自的职责。",
-          "original": "../assets/samples/BK01.png"
-        },
-        {
-          "sampleId": "BK02",
-          "src": "../assets/samples/BK02.png",
-          "title": "检索计数",
-          "alt": "检索计数",
-          "width": 1200,
-          "height": 800,
-          "brief": "逐行标出检索结果，追踪哪些请求计入同一个计数器。",
-          "keywords": "检索 计数 命中计数 单次检索 检索命中 single no_hit",
-          "focus": "看 A、C 两行如何汇入同一处，再单独追踪 B。",
-          "caution": "分清请求数与片段数。底部「核对原文」提醒不沿用。",
-          "scenes": [
-            "数据变化"
-          ],
-          "preview": [
-            "三次检索返回的片段数量不同。哪些请求会进入同一个计数器？",
-            "沿每一行的连线，核对右侧的计数变化。"
-          ],
-          "original": "../assets/samples/BK02.png"
-        },
-        {
-          "sampleId": "BK03",
-          "src": "../assets/samples/BK03.png",
-          "title": "Redis 消息机制对比",
-          "alt": "同一条消息，订阅者离线错过通知，列表中的消息取走后队列已空，流中待确认的消息闲置超时后可由 B 接手",
-          "width": 1536,
-          "height": 1024,
-          "brief": "跟踪同一条消息，比较三种机制在不同故障时点留下了什么。",
-          "keywords": "消息队列 消费者 投递 Pub/Sub 订阅 List Stream PEL 待确认 机制对比 三栏对比 共同输入",
-          "focus": "先看共同的消息编号，再逐栏看离线、取走后宕机和待确认时，消息在哪里、谁能接手。",
-          "caution": "把各栏独有的条件画在动作旁。闲置超时后 B 可以接手，仍需主动领取。",
-          "scenes": [
-            "方案对比",
-            "原理讲解"
-          ],
-          "preview": [
-            "消费者离线、取走消息后宕机、消息仍待确认，分别会发生什么？",
-            "三栏的故障时点不同。区分消息是否还在，以及谁能接手。"
-          ],
-          "original": "../assets/samples/BK03.png"
-        },
         {
           "sampleId": "BK04",
           "src": "../assets/samples/BK04.png",
           "title": "标准与辩论流程",
-          "alt": "标准与辩论流程",
+          "alt": "标准流程从研究员分给两位分析师，再汇合到投资经理。辩论流程从采集事实到立论与质疑，最后由经理仲裁。",
           "width": 1536,
           "height": 1024,
           "brief": "让两条流程上下对齐，比较角色如何分工和交接。",
@@ -1964,77 +2253,135 @@ details[open] p{margin:9px 0}
             "把两条工作流程放在一起看，哪些角色会先后处理同一份信息？",
             "比较两条路径汇合的位置。"
           ],
+          "fit": "书架手绘经典单图。看暖白纸卡上的大字和物件，再沿蜜黄箭头找分支与汇合。",
           "original": "../assets/samples/BK04.png"
         },
         {
-          "sampleId": "BK10",
-          "src": "../assets/samples/BK10.png",
-          "title": "Go Channel 发送的三种情况",
-          "alt": "G1 向容量为 2 且未关闭的 channel 发送 10。若 G2 正在等待，10 直接交给 G2。无人等待时，有空位就写入缓冲区，两个槽位都满时 G1 阻塞。",
+          "sampleId": "BK17",
+          "src": "../assets/samples/BK17.png",
+          "title": "开工前的三个 Skill",
+          "alt": "三个 Skill 依次问清业务取舍、确定闭环与切片、复述清单再动手。",
           "width": 1536,
           "height": 1024,
-          "brief": "同样发送 10，什么时候直接交付，什么时候入队，什么时候阻塞？",
-          "keywords": "Go Golang Channel 发送 缓冲区 有缓冲通道 通道发送 发送阻塞 条件分流 条件分行 互斥分支 Gopher Go 标志 goroutine G1 G2 buf 缓冲槽 直接交付",
-          "focus": "沿着黄色的 10 看三行。第一行越过两个空槽，10 到了 G2 手里。第二行 10 落在左槽。第三行两个槽已被 1 和 2 占满，10 仍在 G1 手里。",
-          "caution": "三行表示三种独立情况。代码里的发送符号向左，图中数据从 G1 流向接收方或空槽。阻塞时不要画入槽箭头。",
-          "fit": "用一行代码和相同的数值，对照不同条件下数据的去向。",
+          "brief": "从想法到动手写代码，三个 Skill 怎样接力？",
+          "keywords": "接力 业务取舍 需求确认 分工 开工前 xg-design-and-plan xg-restate-and-confirm pre-coding-skills-handoff",
+          "focus": "从左往右读每张卡底部的动作，问号、计划和清单分别对应三步。",
+          "caution": "长名称独占顶栏，底部只写这一步的职责。",
           "scenes": [
-            "原理讲解",
             "执行流程"
           ],
           "preview": [
-            "假设 ch 是一个容量为 2 且尚未关闭的 channel。G1 执行 ch \u003c- 10 时，10 一定会先进入缓冲区吗？",
-            "G2 已在等着接收时，G1 可以直接把 10 交给它。没有接收方等待时才看缓冲区是否有空位。两个槽都满了，G1 就得等。"
+            "从想法到动手写代码，三个 Skill 怎样接力？",
+            "先问清业务取舍，再拆出能验收的小任务。动手前，最后核对一遍清单。"
           ],
-          "original": "../assets/samples/BK10.png"
+          "original": "../assets/samples/BK17.png"
         },
         {
-          "sampleId": "BK09",
-          "src": "../assets/samples/BK09.png",
-          "title": "Go HTTP 服务优雅停机",
-          "alt": "收到 SIGTERM 后，Shutdown 关闭监听器并等待已有请求。请求完成后正常返回，等待 10 秒超时后请求仍可能在执行。",
+          "sampleId": "BK18",
+          "src": "../assets/samples/BK18.png",
+          "title": "先定 DESIGN.md 再写组件",
+          "alt": "直接写组件时各自选配色和字号，先定 DESIGN.md 后各组件共用一套设计规则。",
           "width": 1536,
           "height": 1024,
-          "brief": "关闭监听后，为什么还要等已有请求完成？",
-          "keywords": "Go Golang HTTP 优雅停机 优雅关闭 Shutdown srv.Shutdown(timeout) 超时 SIGTERM 退出信号 请求处理 等待 结果分支 关闭监听 监听器",
-          "focus": "左边的监听器已经关闭，中间的订单请求仍在写数据库。右边分别画出了请求完成和等待超时。",
-          "caution": "把计时器放在等待方。10 秒是本例的等待上限，超时一侧要保留请求仍在执行的迹象。",
-          "fit": "区分停止接收新请求、等待已有请求完成和等待超时。",
+          "brief": "同一个站点的页面，为什么看起来像不同的人做的？",
+          "keywords": "设计规范 设计系统 页面风格 配色 字号 Token 组件 UI 一致性 design-md-before-coding",
+          "focus": "左侧折角纸签标做法，中间对齐选色与字号，右侧对齐页面效果。",
+          "caution": "上下两行是两种做法，箭头只在各自的行内移动。",
           "scenes": [
-            "执行流程",
-            "原理讲解"
+            "方案对比"
           ],
           "preview": [
-            "HTTP 服务收到 SIGTERM 时，还有一笔订单没有处理完。示例给 srv.Shutdown 留了 10 秒。",
-            "这 10 秒限制的是等待时间。Shutdown 超时返回时，已经接收的请求仍可能在执行。"
+            "同一个站点的页面，为什么看起来像不同的人做的？",
+            "对照中间一列。各自挑颜色和字号，跟共用一套设计变量，会得到不同的页面。"
           ],
-          "original": "../assets/samples/BK09.png"
+          "original": "../assets/samples/BK18.png"
         },
         {
-          "sampleId": "BK15",
-          "src": "../assets/samples/BK15.png",
-          "title": "Go 事务与数据库连接池",
-          "alt": "db.BeginTx 让 tx 占用唯一连接，db.ExecContext 等待空闲连接，当前函数无法继续执行到 tx.Commit()。",
+          "sampleId": "BK19",
+          "src": "../assets/samples/BK19.png",
+          "title": "grilling 逐轮追问需求",
+          "alt": "从模糊想法开始追问，确认取舍后展开下层分支，最后写进需求稿。",
           "width": 1536,
           "height": 1024,
-          "brief": "连接池只有一条连接，程序为什么卡在 db.ExecContext？",
-          "keywords": "Go Golang Gopher database/sql 数据库连接池 事务 唯一连接 db.SetMaxOpenConns(1) db.BeginTx db.ExecContext tx.Commit() 循环等待 阻塞 资源占用",
-          "focus": "先看 tx 接通的蓝色连线，再看编辑器里高亮的 db.ExecContext。它在等连接，下面灰色的提交语句还没机会执行。",
-          "caution": "只画一条已接通的连接。要区分 db.ExecContext 和 tx.ExecContext，等待中的调用不能连到已被占用的连接上。",
-          "fit": "用当前代码行和资源占用关系解释循环等待。",
+          "brief": "怎样把一个模糊想法问成能动手的需求？",
+          "keywords": "决策树 分支 追问 需求定稿 模糊想法 澄清需求 grilling-decision-tree",
+          "focus": "看中间两张上下叠放的小卡，确认取舍后才展开下一层。",
+          "caution": "别把确认取舍和继续追问画成二选一。",
           "scenes": [
-            "执行流程",
-            "原理讲解"
+            "执行流程"
           ],
           "preview": [
-            "调用 db.SetMaxOpenConns(1) 后，在事务中误用了 db.ExecContext，会发生什么？",
-            "tx 持有唯一的连接，db.ExecContext 还要另取一条。当前函数得等它返回才能提交或回滚。没有超时或取消时，可能一直等下去。"
+            "怎样把一个模糊想法问成能动手的需求？",
+            "先确认当前问题的取舍，再沿答案展开下层问题。定稿只收录确认过的内容。"
           ],
-          "original": "../assets/samples/BK15.png"
+          "original": "../assets/samples/BK19.png"
+        },
+        {
+          "sampleId": "BK20",
+          "src": "../assets/samples/BK20.png",
+          "title": "测试数据库与浏览器会话隔离",
+          "alt": "共用开发环境会改动开发库和 Cookie，隔离测试使用临时容器和独立浏览器会话。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "跑完自动化测试，为什么日常使用的账号和数据也乱了？",
+          "keywords": "测试隔离 浏览器 会话 临时数据库 容器 Cookie 测试环境 集成测试 环境隔离 isolated-test-db-guard",
+          "focus": "对照两排的数据库和浏览器图标，找出测试会改动哪些资源。",
+          "caution": "临时数据库只隔离数据，浏览器登录状态还需单独隔离。",
+          "scenes": [
+            "架构设计",
+            "方案对比"
+          ],
+          "preview": [
+            "跑完自动化测试，为什么日常使用的账号和数据也乱了？",
+            "看下排两处隔离。数据库使用临时容器，登录状态留在独立的浏览器会话里。"
+          ],
+          "original": "../assets/samples/BK20.png"
+        },
+        {
+          "sampleId": "BK21",
+          "src": "../assets/samples/BK21.png",
+          "title": "遇到 429 后从哪里续采",
+          "alt": "首轮 A 完成、B 遇到 429、C 未请求。冷却后跳过 A，从 B 重试，再请求 C。后来加入的 D 不在本批。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "B 遇到 429 后，冷却结束时该从哪里继续？",
+          "keywords": "批次 限流 重试 断点续采 冷却 跳过 文件夹 状态变化 HTTP 429 batch-resume-after-429",
+          "focus": "A、B、C 在两排中保持同一列。对照暂停和重试标记，找到恢复位置。",
+          "caution": "D 在本批范围之外，不能把它接在 C 后面。",
+          "scenes": [
+            "数据变化",
+            "执行流程"
+          ],
+          "preview": [
+            "B 遇到 429 后，冷却结束时该从哪里继续？",
+            "按列看同一项。A 已经完成，从 B 重试，再接着请求 C。后来加入的 D 留到下一批。"
+          ],
+          "original": "../assets/samples/BK21.png"
+        },
+        {
+          "sampleId": "BK22",
+          "src": "../assets/samples/BK22.png",
+          "title": "mTLS 与证书指纹校验",
+          "alt": "四行分别对照未提供证书、指纹未登记、未登录和已登录时的访问结果。",
+          "width": 1536,
+          "height": 1024,
+          "brief": "在这个后台，证书有效就能直接进入管理页吗？",
+          "keywords": "客户端证书 指纹 后台访问 握手 登录 身份验证 角色授权 条件对照 mtls-fingerprint-access",
+          "focus": "每行只读一对条件与结果。先分清握手失败和应用拒绝，再看登录状态。",
+          "caution": "这里的后台另行检查证书指纹。四行是独立情况，不能串成四个步骤。",
+          "scenes": [
+            "原理讲解",
+            "方案对比"
+          ],
+          "preview": [
+            "在这个后台，证书有效就能直接进入管理页吗？",
+            "证书握手通过后，应用还会核对指纹。指纹已登记的用户仍需登录，登录后按角色授权。"
+          ],
+          "original": "../assets/samples/BK22.png"
         }
       ],
-      "visual": "用圆润墨线和淡彩画出浏览器、文件、代码和数据。启用品牌图标时，将准确的 Logo 放在组件名旁。正文优先横幅和透明留白，也可用纯白或暖白底。",
-      "note": "共用前提只写一次。遮住文章标题，能否认出技术对象？遮住结论，能否从动作推出结果？检索计数图不沿用底部提醒。",
+      "visual": "用微微起伏的深墨线勾出暖白圆角纸卡。灰蓝、鼠尾草绿和浅陶橙色条上写粗黑短标签，卡内画大而简洁的物件。蜜黄实心箭头带墨边，卡片之间透明。",
+      "note": "默认参考 BK17 至 BK22 的六图合集。BK04 保留为经典单图。按题材借用构图，明确指定样图时才切换外观。",
       "fit": "看清谁处理了什么，哪一步改变了结果",
       "paper": "#f7f5ed"
     }
@@ -2157,15 +2504,18 @@ details[open] p{margin:9px 0}
     ],
     "执行流程": [
       "warm-paper-knowledge",
+      "scene-handdrawn",
       "whiteboard",
       "bookshelf-handdrawn"
     ],
     "方案对比": [
       "bookshelf-handdrawn",
+      "concept-handdrawn",
       "illustrated-encyclopedia",
       "cream-pixel-comic"
     ],
     "原理讲解": [
+      "concept-handdrawn",
       "illustrated-encyclopedia",
       "editorial",
       "technical-cutaway"
@@ -2176,6 +2526,7 @@ details[open] p{margin:9px 0}
     ],
     "数据变化": [
       "bookshelf-handdrawn",
+      "scene-handdrawn",
       "data-tickets",
       "chalkboard"
     ],
@@ -2190,8 +2541,19 @@ details[open] p{margin:9px 0}
       "pixel-art"
     ]
   },
+  "searchPriority": [
+    "bookshelf-handdrawn",
+    "concept-handdrawn",
+    "illustrated-encyclopedia",
+    "engineering",
+    "warm-paper-knowledge",
+    "cream-pixel-comic",
+    "chalkboard"
+  ],
   "common": [
     "bookshelf-handdrawn",
+    "concept-handdrawn",
+    "scene-handdrawn",
     "illustrated-encyclopedia",
     "engineering",
     "warm-paper-knowledge",
@@ -2217,6 +2579,7 @@ function readCatalog(){
  for(const s of data.styles){
   s.rule=urls.get(s.rule);
   if(s.example)s.example=urls.get(s.example);
+  if(s.styleSheet)s.styleSheet=urls.get(s.styleSheet);
   for(const im of s.images)im.original=im.src=urls.get(im.src)
  }
  for(const link of $$('a[href]')){
@@ -2227,8 +2590,9 @@ function readCatalog(){
  source.textContent='';
  return data
 }
-const {styles,topics,recommended,common,libraries}=readCatalog();
+const {styles,topics,recommended,common,searchPriority,libraries}=readCatalog();
 const byID = new Map(styles.map(s=>[s.id,s]));
+const styleCodes=new Set(styles.map(s=>s.code.toLowerCase()));
 const scenes = ['架构设计','执行流程','方案对比','原理讲解','算法推演','数据变化','并发时序','文章封面'];
 const looks = ['全部','简洁专业','手绘插画','卡通趣味','立体空间'];
 const themes = ['架构','流程','方案','原理','算法','数据','并发','封面'];
@@ -2359,12 +2723,15 @@ function searchMatch(s,q){
  const fallback=place>=0?place:view==='fav'&&!scene&&!q?favoriteIndex(s):0;
  if(category&&(!q||q===category))return {index:fallback,rank:place>=0?2:1};
  if(!q)return {index:fallback,rank:0};
- if(/^(?:[a-r]|bk)\d{2}$/.test(q)){
+ if(/^(?:[a-z]|bk)\d{2}$/.test(q)){
    const index=s.images.findIndex(im=>im.sampleId.toLowerCase()===q);
    return index<0?null:{index,rank:4}
  }
- if(q==='独立'||/^[a-r]$/.test(q))return s.code.toLowerCase()===q?{index:fallback,rank:3}:null;
- if(/^[a-r] /.test(q)&&q[0]!==s.code.toLowerCase())return null;
+ const code=q.split(' ',1)[0];
+ if(styleCodes.has(code)){
+   if(code!==s.code.toLowerCase())return null;
+   if(q===code)return {index:fallback,rank:3}
+ }
  const identity=normalize([s.name,s.id,...s.tags,...s.looks].join(' '));
  const terms=q.split(/\s+/).filter(word=>!identity.includes(word)&&word!==s.code.toLowerCase());
  if(!terms.length)return {index:fallback,rank:3};
@@ -2402,7 +2769,7 @@ function matching(resetSlides){
    return true
  });
  const sort=$('#sort').value;
- const highlights=recommended[category]||common;
+ const highlights=recommended[category]||(q?searchPriority:common);
  const order=s=>highlights.includes(s.id)?highlights.indexOf(s.id):s.images.length?20:30;
  group.sort((a,b)=>{
    if(sort==='code')return styles.indexOf(a)-styles.indexOf(b);
@@ -2653,7 +3020,7 @@ function shareButton(im){
 }
 function references(s,im){
  const link=(href,text)=>`<a class="small-link" href="${href}" ${blank}>${text}${icon('external')}</a>`;
- return shareButton(im)+link(s.rule,'风格规则')+(im?link(im.original,'查看大图'):'')+(s.example?link(s.example,'示例提示词'):'')
+ return shareButton(im)+link(s.rule,'风格规则')+(s.styleSheet?link(s.styleSheet,'默认母版'):'')+(im?link(im.original,'查看大图'):'')+(s.example?link(s.example,'示例提示词'):'')
 }
 function readingNotes(pic){
  if(!pic)return '';

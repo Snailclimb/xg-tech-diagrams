@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 JavaGuide
 
-本许可仅适用于 `assets/samples/` 中由[样图索引](references/sample-index.md)列出的 41 张展示图片。它们不适用随本 Skill 分发的 [MIT 许可证](LICENSE)。
+本许可适用于[样图索引](references/sample-index.md)列出的 `assets/samples/` 中的 54 张展示图片及 `assets/style-references/` 中由这些图片拼成的三张合集。它们不适用随本 Skill 分发的 [MIT 许可证](LICENSE)。
 
 ## 允许的用途
 
@@ -14,9 +14,9 @@ Copyright (c) 2026 JavaGuide
 
 本许可不授予图中第三方名称、商标或其他标识的使用权。你可以不附带样图，按照 MIT 许可证使用项目代码和文档。
 
-## 第三方素材
+## 历史版本的第三方素材
 
-BK09、BK10、BK15 中的 [Go Gopher](https://go.dev/blog/gopher) 由 Renee French 原创，原设计采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。样图为讲解 Go 技术场景改绘了角色的动作和道具。上述展示限制不改变原设计的许可。Go 名称和标志仅用于指代 Go 语言，项目与 Go 官方无隶属关系。
+已下架的 BK09、BK10、BK15 中的 [Go Gopher](https://go.dev/blog/gopher) 由 Renee French 原创，原设计采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。样图为讲解 Go 技术场景改绘了角色的动作和道具。上述展示限制不改变原设计的许可。Go 名称和标志仅用于指代 Go 语言，项目与 Go 官方无隶属关系。
 
 ## 自己绘制的新图
 

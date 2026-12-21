@@ -1,6 +1,6 @@
 # 风格目录
 
-[打开风格图鉴](../gallery/index.html)查看 19 种风格、41 张样图和 3 组同题对比。已知 ID 可直接读对应文件。按中文名、编号或下面的关系选一种。样图的画幅和内容不限制新图。标题、署名和人物按当前设置开关。
+[打开风格图鉴](../gallery/index.html)查看 21 种风格、54 张样图和 3 组同题对比。已知 ID 可直接读对应文件。按中文名、编号或下面的关系选一种。样图的画幅和内容不限制新图。标题、署名和人物按当前设置开关。
 
 | 编号 | 风格 | 适合展示 |
 | --- | --- | --- |
@@ -22,7 +22,9 @@
 | P | <a id="chalkboard"></a>[黑板粉笔 `chalkboard`](styles/chalkboard.md) | 算法推演、数据结构操作、状态变化 |
 | Q | <a id="engineering-sketch"></a>[工程手稿 `engineering-sketch`](styles/engineering-sketch.md) | 接口构造、部件配合、操作位置 |
 | R | <a id="illustrated-encyclopedia"></a>[图解百科插画 `illustrated-encyclopedia`](styles/illustrated-encyclopedia.md) | 用物件解释状态、归属、时序、分工和执行流程 |
-| 独立 | <a id="bookshelf-handdrawn"></a>[书架手绘 `bookshelf-handdrawn`](styles/bookshelf-handdrawn.md) | 组件协作、机制对比、计数与交接、条件分支、资源等待 |
+| S | <a id="concept-handdrawn"></a>[概念手绘 `concept-handdrawn`](styles/concept-handdrawn.md) | 概念辨析、组成拆解、分层架构、信息来源、职责分工 |
+| T | <a id="scene-handdrawn"></a>[场景手绘 `scene-handdrawn`](styles/scene-handdrawn.md) | 项目实战、请求与重试、数据流转、缓存复用、资源分配 |
+| 独立 | <a id="bookshelf-handdrawn"></a>[书架手绘 `bookshelf-handdrawn`](styles/bookshelf-handdrawn.md) | 角色交接、方案对比、需求分支、环境隔离、状态变化、条件与结果 |
 
 ## 用同一个问题比较画法
 
@@ -40,5 +42,6 @@
 - B 画职责边界，D 看跨角色的时间先后，I 看模块空间分布，L 看内部，Q 看某个局部。
 - E 标出改变结论的关键词，N 对齐同一条记录的关键字段。需要精确代码时保留源码。
 - F 看角色动作，H 看游戏精灵与路径，K 看浅色漫画面板的对照。
-- 书架手绘用圆润墨线和淡彩物件，正文优先透明留白，也可用纯白或暖白底。白板用不透明浅底。书架手绘沿用独立 ID，不占用 A–R。
+- S 概念手绘用浅底、短标签和分组说明区别与归属。书架手绘跟着具体物件看动作和结果，正文优先透明留白。比如讲队列与栈各从哪一端取数据可选 S，跟踪队满时谁在等、何时恢复可选书架手绘。默认外观分别看[概念手绘七图合集](../assets/style-references/concept-handdrawn.png)和[书架手绘六图合集](../assets/style-references/bookshelf-handdrawn.png)。单图按需参考构图。
+- T 场景手绘以[六图合集](../assets/style-references/scene-handdrawn.png)为默认外观母版。用同一次操作中的实物、编号和读数找原因。例如对比缓存和数据库的职责选 S，用纸卡列出命中与未命中两种分支选书架手绘，追踪同一批数据如何被再次读取选 [T03](../assets/samples/T03.webp)。
 - 自定义示例「暖纸编辑的颜色，极简工程的分组」只组合指定属性。参考图只用作内容示例时，不改变原定外观。
