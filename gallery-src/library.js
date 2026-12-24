@@ -29,6 +29,8 @@ function setupLibraries(data) {
  const kinds = {all:'AI 插图', svg:'SVG 技术图', drawio:'draw.io 图表'};
  const files = ['svg','drawio'];
  const keyFor = (kind, item) => `${kind}-${item.id}`;
+ // The architecture example moved with its editable source. Keep old links and stars.
+ const canonicalKey = key => key === 'svg-system-overview' ? 'drawio-system-overview' : key;
  const index = new Map();
  const groups = {};
  for (const kind of files) {
@@ -39,7 +41,7 @@ function setupLibraries(data) {
  function readStars() {
    let ids;
    try { ids = JSON.parse(localStorage.getItem(storageKey)) } catch {}
-   return new Set(Array.isArray(ids) ? ids.filter(id => index.has(id)) : []);
+   return new Set(Array.isArray(ids) ? ids.map(canonicalKey).filter(id => index.has(id)) : []);
  }
  let stars = readStars(), kind = 'all', group = '', shown = [], opened = null;
  const query = $('#query'), list = $('#list'), title = $('h1'), bar = $('.topbar');
@@ -256,7 +258,7 @@ function setupLibraries(data) {
      <textarea id="file-call" rows="${kind==='svg'?3:5}" spellcheck="false">${esc(invocationFor(item))}</textarea>
      <div class="between"><button class="small-link" data-lib="link">${icon('link')}复制链接</button>
      ${kind==='svg' ? `<a class="small-link" href="${data.svgLicense}" ${blank}>样图说明 ${icon('external')}</a>` :
-     `<a class="small-link" href="${item.src}" ${blank}>打开 PNG ${icon('external')}</a>`}</div></div>
+     `<a class="small-link" href="${item.src}" ${blank}>打开 ${item.src.endsWith('.svg')?'SVG':'PNG'} ${icon('external')}</a>`}</div></div>
    </div><div class="act">${actions(item)}</div>`;
    $('#file-info').scrollTop = 0;
    show(source,item.title);
@@ -366,6 +368,7 @@ function setupLibraries(data) {
    }
  });
  function route(key) {
+   key = canonicalKey(key);
    const next = files.find(k=>key===k || key.startsWith(k+'-'));
    const fromFiles = kind !== 'all';
    if ($('#file-help').open) $('#file-help').close();

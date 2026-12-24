@@ -15,7 +15,7 @@
 
 - 如果想要更形象的可视化效果，可以用 `xg-tech-diagrams` 画插图。**这个需要模型支持生图，推荐用 GPT Image 或者 Nano Banana。**
 - 如果后面还得调整，可以用 `xg-drawio` 生成可编辑的 `.drawio` 配图。**模型不支持生图也能用。**
-- 想精确控制图里的数字和连线，直接把图放进正文，可以试试 `xg-svg`。**同样不用生图模型。** 我整理了 [25 张 SVG 样图](skills/xg-svg/references/sample-index.md)供大家参考。
+- 想精确控制图里的数字和连线，直接把图放进正文，可以试试 `xg-svg`。**同样不用生图模型。** 我整理了 [24 张 SVG 样图](skills/xg-svg/references/sample-index.md)供大家参考。
 
 **Codex、DeepSeek Harness、Claude Code、WorkBuddy** 等支持 Agent Skills 的工具都能用这三个 Skill。
 
@@ -143,6 +143,18 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 
 我一般会顺着图里的箭头走一遍。比如这次修改，缓存命中时就不该查库，数据库没查到时也不该走到“回填缓存”。
 
+**AgentInvest · 系统架构图和行情调用路径图**
+
+后端拆成五个模块，就要部署五个服务吗？看图里的绿色框，Web、Service、Agent、Data 和 Common 都跑在同一个 Spring Boot 进程里。浏览器发起订阅后，后端沿着同一条连接陆续发回分析进度，这就是图里的 SSE 推送。
+
+<p align="center"><a href="docs/system-overview.svg"><img src="docs/system-overview.svg" width="671" alt="Vue 前端、Spring Boot 后端的五个模块、外部服务和数据存储"></a></p>
+
+在 `MarketDataService.getQuote` 上打个断点，程序停住了，就说明研究员开始查行情了吗？选股票时要展示股价，创建会话时要补充股票名称，这两步都会查行情。只有最右边这条路径经过研究员。
+
+<p align="center"><a href="docs/quote-paths.svg"><img src="docs/quote-paths.svg" width="671" alt="选股、创建会话和研究员选用行情工具时，三条调用路径汇入同一个 getQuote 方法"></a></p>
+
+两张图都可以用 draw.io 打开修改。[系统架构图源文件](skills/xg-drawio/examples/system-overview.drawio) · [行情调用路径图源文件](skills/xg-drawio/examples/quote-paths.drawio)
+
 一篇文章要配好几张图，也可以放进同一个文件里。比如[这份订单示例](skills/xg-drawio/examples/order-lifecycle.drawio)就有两页。第一页讲订单在哪一步可以取消，第二页单独讲支付成功后谁来更新订单。
 
 <p align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-order-lifecycle-3a699a1b8c.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-order-lifecycle-3a699a1b8c.webp" width="620" alt="订单状态图，待支付时可取消，支付确认后依次发货、签收"></a></p>
@@ -181,12 +193,6 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 
 <p align="center"><a href="skills/xg-svg/assets/samples/cart-merge.svg"><img src="skills/xg-svg/assets/samples/cart-merge.svg" width="520" alt="购物车首次合并得到 3 双鞋，重试时凭 M1 查回原结果，仍是 3 双"></a></p>
 
-**AgentInvest · 系统架构图**
-
-后端拆成了五个模块，就要部署五个服务吗？看图里的绿色框，Web、Service、Agent、Data 和 Common 都跑在同一个 Spring Boot 进程里。再看上面两条方向相反的箭头。浏览器发起订阅后，后端沿着同一条连接陆续发回分析进度，这就是图里的 SSE 推送。
-
-<p align="center"><a href="skills/xg-svg/assets/samples/system-overview.svg"><img src="skills/xg-svg/assets/samples/system-overview.svg" width="671" alt="Vue 前端、Spring Boot 后端的五个模块、外部服务和数据存储"></a></p>
-
 下面这三张图都是用 DeepSeek Harness 调用 `xg-svg` 画的，点开就能看原图。
 
 **主从复制 · 时间轴图解**
@@ -207,7 +213,7 @@ C 写到了下标 0，为什么还排在 B 后面？从队首 `head` 开始读�
 
 <p align="center"><a href="docs/inventory-deduplication.svg"><img src="docs/inventory-deduplication.svg" width="680" alt="第一次在同一事务中登记事件 E7 并扣减库存，剩 9 本。确认丢失后再次收到 E7，查到处理记录便跳过，仍剩 9 本"></a></p>
 
-下载项目后，用浏览器打开 [SVG 图集](skills/xg-svg/gallery/index.html)就能看 25 张原图。可以按位置、归属、时序等八类关系筛选，也可以直接搜图里的字，比如「布隆过滤器」「PUBLISH」。搜「Go 横版」能找到左右对照、逐列换算和共用时间轴的三张示例。点开图片能看原始尺寸，手机上可以用两根手指放大。
+下载项目后，用浏览器打开 [SVG 图集](skills/xg-svg/gallery/index.html)就能看 24 张原图。可以按位置、归属、时序等八类关系筛选，也可以直接搜图里的字，比如「布隆过滤器」「PUBLISH」。搜「Go 横版」能找到左右对照、逐列换算和共用时间轴的三张示例。点开图片能看原始尺寸，手机上可以用两根手指放大。
 
 图集里还可以直接选画法，复制调用语句。默认用**书架浅色**，讲服务调用可以试试**极简工程**，讲数组、队列用**数据结构图解**，讲等待、延迟用**时间轴图解**。[这 23 个图元](skills/xg-svg/assets/primitives.svg)可以拆开用，文字和线条都能改。
 
@@ -325,7 +331,7 @@ node tests/invocations.mjs
 
 - 新增两种手绘风格。讲清两个概念的区别，试试[概念手绘](skills/xg-tech-diagrams/assets/samples/S05.webp)。想看一次请求怎么命中缓存，试试[场景手绘](skills/xg-tech-diagrams/assets/samples/T03.webp)。
 - 书架手绘更新了 6 张样图。[配图风格库](https://draw.javaguide.cn/)现有 21 种画风、54 张 AI 插图。
-- 后端拆成五个模块，就要部署五个服务吗？看看 SVG 图集新增的 [AgentInvest 系统架构图](skills/xg-svg/assets/samples/system-overview.svg)。
+- 后端拆成五个模块，就要部署五个服务吗？看看 [AgentInvest 系统架构图](docs/system-overview.svg)。
 
 [查看完整更新记录](CHANGELOG.md) · [下载最新正式版](https://github.com/Snailclimb/xg-tech-diagrams/releases/latest)
 

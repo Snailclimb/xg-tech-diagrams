@@ -8,6 +8,22 @@
     "prompt": "画缓存读取流程图。假设数据库有这条记录且读写都成功，命中直接返回，未命中查库、回填缓存后返回。"
   },
   {
+    "id": "system-overview",
+    "title": "AgentInvest 系统架构图",
+    "groups": ["架构图"],
+    "caption": "五个模块在一个 Spring Boot 进程里运行。Vue 前端发起 HTTP 订阅请求，后端沿同一条连接通过 SSE 推送分析进度。",
+    "alt": "Vue 前端、Spring Boot 后端的五个模块、外部服务和数据存储。Caffeine 在进程内，PostgreSQL 和 Redis 在进程外。",
+    "prompt": "画 AgentInvest 系统架构图。上方是 Vue 3 客户端，用两条反向箭头表示 HTTP 请求和 SSE 推送。中间的 Spring Boot 进程包含 Web、Service、Agent、Data、Common 五个模块。右侧画 Service 按需调用的新闻搜索和 MCP 服务、Agent 调用的模型 API、Data 访问的行情源。Caffeine 放在 Data 内，PostgreSQL 和 Redis 放在进程外下方。"
+  },
+  {
+    "id": "quote-paths",
+    "title": "AgentInvest 行情调用路径图",
+    "groups": ["流程图"],
+    "caption": "同一个 getQuote 断点可能从三处进入。选股时展示股价，创建会话时补充股票名称。首次订阅后，研究员选用行情工具且股票代码有效时，才会走第三条路径。",
+    "alt": "MarketController、AnalysisInitiationService 和 StockQuoteTool 都可能调用 MarketDataService.getQuote，只有第三条路径经过研究员。",
+    "prompt": "画 AgentInvest 行情调用路径图。三列分别画选股展示股价、创建会话补充股票名称、首次订阅后研究员按需查询行情。三列末端分别从 MarketController、AnalysisInitiationService 和 StockQuoteTool 连到同一个 MarketDataService.getQuote。第三列先校验订阅票据，再提交分析任务。研究员若选用行情工具，StockQuoteTool 校验股票代码后才查行情。用虚线标明这一步按需执行。"
+  },
+  {
     "id": "outbox-event-flow",
     "title": "事务发件箱事件流",
     "groups": ["架构图"],

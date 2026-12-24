@@ -119,9 +119,12 @@ class WebGalleryTests(unittest.TestCase):
         libraries = self.builder.web_libraries(emitted.__setitem__)
         svg = {item["id"]: item for item in libraries["svg"]}
         drawio = {item["id"]: item for item in libraries["drawio"]}
-        self.assertEqual((len(svg), len(drawio)), (25, 5))
-        self.assertEqual(svg["system-overview"]["groups"], ["分工与数据来源"])
-        self.assertIn("SSE 推送进度", svg["system-overview"]["search"])
+        self.assertEqual((len(svg), len(drawio)), (24, 7))
+        self.assertNotIn("system-overview", svg)
+        self.assertEqual(drawio["system-overview"]["groups"], ["架构图"])
+        self.assertIn("SSE 推送进度", drawio["system-overview"]["search"])
+        self.assertEqual(drawio["quote-paths"]["groups"], ["流程图"])
+        self.assertIn("MarketDataService.getQuote", drawio["quote-paths"]["search"])
         self.assertIn("布隆过滤器", svg["bloom-filter-false-positive"]["search"])
         self.assertIn("PUBLISH", svg["redis-pub-sub-delivery"]["search"])
         self.assertIn("event_id", drawio["outbox-event-flow"]["search"])
@@ -131,9 +134,18 @@ class WebGalleryTests(unittest.TestCase):
         for name, item in svg.items():
             self.assertEqual(item["src"], item["download"])
             self.assertEqual(emitted[item["src"]], (ROOT / f"skills/xg-svg/assets/samples/{name}.svg").read_bytes())
+        vector_previews = {"system-overview", "quote-paths"}
         for name, item in drawio.items():
-            self.assertEqual(emitted[item["src"]], (ROOT / f"docs/{name}.png").read_bytes())
+            suffix = "svg" if name in vector_previews else "png"
+            self.assertEqual(emitted[item["src"]], (ROOT / f"docs/{name}.{suffix}").read_bytes())
             self.assertEqual(emitted[item["download"]], (ROOT / f"skills/xg-drawio/examples/{name}.drawio").read_bytes())
+            if name in vector_previews:
+                preview = ET.fromstring(emitted[item["src"]])
+                source = ET.fromstring(emitted[item["download"]])
+                self.assertEqual({c.get("id") for c in source.iter("mxCell")},
+                                 {g.get("data-cell-id") for g in preview.iter() if "data-cell-id" in g.attrib})
+                self.assertEqual(list(map(int, preview.get("viewBox").split()[2:])),
+                                 [item["width"], item["height"]])
         for item in (*svg.values(), *drawio.values()):
             self.assertGreater(min(item["width"], item["height"]), 0)
             for key in ("src", "download"):
@@ -142,7 +154,7 @@ class WebGalleryTests(unittest.TestCase):
                 if key == "download" and "pages" in item:
                     self.assertEqual(path, f"examples/{item['id']}-{digest}.drawio.txt")
                 else:
-                    extension = "png" if "pages" in item else "svg"
+                    extension = "png" if "pages" in item and item["id"] not in vector_previews else "svg"
                     self.assertEqual(path, f"images/{item['id']}-{digest}.{extension}")
         for key, name in (("svgLicense", "ASSETS-LICENSE.md"), ("upstreamLicense", "DIAGRAM-DESIGN-LICENSE.txt")):
             self.assertEqual(emitted[libraries[key]], (ROOT / "skills/xg-svg" / name).read_bytes())

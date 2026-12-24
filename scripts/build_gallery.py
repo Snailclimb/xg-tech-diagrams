@@ -166,14 +166,22 @@ def web_libraries(emit):
             raise ValueError(f"Unknown or duplicate draw.io file: {name}")
         expected.remove(name)
         source = read_file(examples / f"{name}.drawio")
-        preview = read_file(ROOT / "docs" / f"{name}.png")
+        previews = [ROOT / "docs" / f"{name}.{ext}" for ext in ("png", "svg")]
+        available = [path for path in previews if path.is_file()]
+        if len(available) != 1:
+            raise ValueError(f"Expected one PNG or SVG preview for {name}")
+        path = available[0]
+        preview = read_file(path)
         root = ET.fromstring(source)
         item["pages"] = [page.attrib["name"] for page in root.findall("diagram")]
         labels = [cell.get("value") for cell in root.iter("mxCell") if cell.get("value")]
         item["search"] = " ".join(dict.fromkeys(item["pages"] + labels))
-        # check_project has already checked the full PNG including its IHDR and dimensions.
-        item["width"], item["height"] = struct.unpack_from(">II", preview, 16)
-        item["src"] = hashed_asset(emit, name, preview, ".png")
+        if path.suffix == ".svg":
+            box = ET.fromstring(preview).attrib["viewBox"].replace(",", " ").split()
+            item["width"], item["height"] = (round(float(value)) for value in box[2:])
+        else:
+            item["width"], item["height"] = struct.unpack_from(">II", preview, 16)
+        item["src"] = hashed_asset(emit, name, preview, path.suffix)
         # The static host allows text under examples/, but only images under images/.
         # The download attribute restores the .drawio filename.
         item["download"] = hashed_asset(emit, name, source, ".drawio.txt", folder="examples")

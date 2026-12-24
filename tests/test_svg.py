@@ -28,7 +28,7 @@ class SVGTests(unittest.TestCase):
 
     def test_all_samples(self):
         samples = sorted(self.sample.parent.glob("*.svg"))
-        self.assertEqual(25, len(samples))
+        self.assertEqual(24, len(samples))
         result = self.run_check(*samples, "--strict-geometry")
         self.assertEqual(result.returncode, 0, result.stderr)
 

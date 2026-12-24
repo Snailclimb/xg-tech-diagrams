@@ -14,7 +14,7 @@
 - 样图沿用稳定的 `sampleId`。下架后不复用编号，例如 BK05–BK07 已停用，避免历史链接、收藏和调用语句指向别的图。新增样图时同步维护 `tests/check.py` 的分发清单。
 - `tags` 表示风格适用场景，`scenes` 表示这张图真实展示的场景。`fit` 是选用建议。`topics[].samples` 按展示顺序填写样图 ID。同题的正文预览 `preview` 写在主题下，其他图写在图片下，每组依次为图前、图后两段文字。
 - 修改源码后在仓库根目录运行 `python3 scripts/build_gallery.py --offline`，把生成的 `skills/xg-tech-diagrams/gallery/index.html` 与源码一同提交。不要手改生成页。运行 `python3 tests/check.py` 会核对成品是否同步。
-- 网站版额外加载 `gallery-src/library.js`、`library.css` 和网站图集数据。SVG 复用离线索引。新增 draw.io 示例时同步更新 `gallery-src/drawio.json`，使用 `skills/xg-drawio/examples/` 的源文件和 `docs/` 下同名 PNG。保留原文件名，图集类型和文件名共同决定分享链接与收藏标识。
+- 网站版额外加载 `gallery-src/library.js`、`library.css` 和网站图集数据。SVG 复用离线索引。新增 draw.io 示例时同步更新 `gallery-src/drawio.json`，使用 `skills/xg-drawio/examples/` 的源文件和 `docs/` 下同名的 PNG 或 SVG 预览，每份示例只保留一种预览格式。保留原文件名，图集类型和文件名共同决定分享链接与收藏标识。
 - `gallery-src/image-viewer.js` 供网站版和 SVG 离线页共用，修改后运行 `python3 scripts/build_svg_gallery.py`。仅修改网站专用文件时无需重建 Skill 内的 HTML。网站版改动按[回归用例](tests/cases.md)构建和复核。
 - 保持三个 Skill 可单独安装。离线页不能依赖仓库中的源码、服务器或联网加载。便携 HTML 和网站构建目录输出到仓库外。详见 [README](README.md) 和[回归用例](tests/cases.md)。
 

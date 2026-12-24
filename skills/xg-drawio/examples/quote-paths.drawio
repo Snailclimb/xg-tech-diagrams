@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile>
+  <diagram id="quote-paths" name="三处行情查询">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="696" pageHeight="425" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="process" value="" parent="1" vertex="1" style="html=0;fillColor=#F6F9FC;strokeColor=#CDD8E3;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=22;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="14" y="14" width="668" height="383" as="geometry" />
+        </mxCell>
+        <mxCell id="webQuote" value="" parent="process" vertex="1" style="html=0;fillColor=#E9F2FF;strokeColor=#99B6D7;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=16;">
+          <mxGeometry x="13" y="14" width="194" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="webQuote-num" value="" parent="webQuote" vertex="1" style="html=0;fillColor=#225888;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;shape=ellipse;">
+          <mxGeometry x="40.0" y="10" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webQuote-index" value="1" parent="webQuote" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#FFFFFF;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="40.0" y="9" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webQuote-action" value="选中股票" parent="webQuote" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=20;fontColor=#225888;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="26" y="3" width="168" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="webQuote-detail" value="Web · 请求行情" parent="webQuote" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#465E73;fontFamily=Helvetica;fontStyle=0;connectable=0;">
+          <mxGeometry x="0" y="35" width="194" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="market" value="" parent="process" vertex="1" style="html=0;fillColor=#FFFFFF;strokeColor=#99B6D7;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=14;">
+          <mxGeometry x="13" y="239" width="194" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="market-label" value="Web" parent="market" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#225888;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="4" width="194" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="market-class" value="MarketController" parent="market" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#15334A;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="30" width="194" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e-webquote-market" parent="1" value="用于展示股价" edge="1" source="webQuote" target="market" style="html=0;edgeStyle=none;rounded=0;strokeColor=#225888;strokeWidth=2.2;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=17;fontColor=#225888;align=center;verticalAlign=middle;labelBackgroundColor=#F6F9FC;spacing=4;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-1-webQuote-data" parent="1" value="" edge="1" source="market" target="data" style="html=0;edgeStyle=none;rounded=0;strokeColor=#225888;strokeWidth=2.4;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.15109034267912771;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=16;fontColor=#225888;align=center;verticalAlign=middle;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="webInit" value="" parent="process" vertex="1" style="html=0;fillColor=#E9F2FF;strokeColor=#99B6D7;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=16;">
+          <mxGeometry x="219" y="14" width="230" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="webInit-num" value="" parent="webInit" vertex="1" style="html=0;fillColor=#225888;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;shape=ellipse;">
+          <mxGeometry x="58.0" y="10" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webInit-index" value="2" parent="webInit" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#FFFFFF;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="58.0" y="9" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webInit-action" value="发起分析" parent="webInit" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=20;fontColor=#225888;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="26" y="3" width="204" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="webInit-detail" value="Web · 请求创建会话" parent="webInit" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#465E73;fontFamily=Helvetica;fontStyle=0;connectable=0;">
+          <mxGeometry x="0" y="35" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="name" value="" parent="process" vertex="1" style="html=0;fillColor=#FFFFFF;strokeColor=#99B6D7;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=14;">
+          <mxGeometry x="219" y="239" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="name-label" value="Service" parent="name" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#225888;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="4" width="230" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="name-class" value="AnalysisInitiationService" parent="name" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#15334A;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="30" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e-2-webInit-name" parent="1" value="用于补充股票名称" edge="1" source="webInit" target="name" style="html=0;edgeStyle=none;rounded=0;strokeColor=#225888;strokeWidth=2.2;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=17;fontColor=#225888;align=center;verticalAlign=middle;labelBackgroundColor=#F6F9FC;spacing=4;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-3-name-data" parent="1" value="" edge="1" source="name" target="data" style="html=0;edgeStyle=none;rounded=0;strokeColor=#225888;strokeWidth=2.4;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=16;fontColor=#225888;align=center;verticalAlign=middle;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="webStream" value="" parent="process" vertex="1" style="html=0;fillColor=#FFF1DE;strokeColor=#DEA16B;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=16;">
+          <mxGeometry x="461" y="14" width="194" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="webStream-num" value="" parent="webStream" vertex="1" style="html=0;fillColor=#91400C;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;shape=ellipse;">
+          <mxGeometry x="40.0" y="10" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webStream-index" value="3" parent="webStream" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#FFFFFF;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="40.0" y="9" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webStream-action" value="首次订阅" parent="webStream" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=20;fontColor=#91400C;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="26" y="3" width="168" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="webStream-detail" value="Web · 校验票据" parent="webStream" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#465E73;fontFamily=Helvetica;fontStyle=0;connectable=0;">
+          <mxGeometry x="0" y="35" width="194" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tool" value="" parent="process" vertex="1" style="html=0;fillColor=#FFFFFF;strokeColor=#DEA16B;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=14;">
+          <mxGeometry x="461" y="239" width="194" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-label" value="Service · 校验股票代码" parent="tool" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#91400C;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="4" width="194" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-class" value="StockQuoteTool" parent="tool" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#15334A;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="30" width="194" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e-6-tool-data" parent="1" value="" edge="1" source="tool" target="data" style="html=0;edgeStyle=none;rounded=0;strokeColor=#91400C;strokeWidth=2.4;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.8489096573208723;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=16;fontColor=#91400C;align=center;verticalAlign=middle;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" value="" parent="process" vertex="1" style="html=0;fillColor=#FFF7ED;strokeColor=#E5B884;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=14;">
+          <mxGeometry x="461" y="102" width="194" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" value="Service · 提交任务" parent="schedule" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#91400C;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="0" width="194" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="" parent="process" vertex="1" style="html=0;fillColor=#FFF7ED;strokeColor=#E5B884;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=14;">
+          <mxGeometry x="461" y="158" width="194" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="researcher" value="Agent · 研究员" parent="agent" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#91400C;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="0" width="194" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-submit" parent="1" value="" edge="1" source="webStream" target="schedule" style="html=0;edgeStyle=none;rounded=0;strokeColor=#91400C;strokeWidth=2.2;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=16;fontColor=#91400C;align=center;verticalAlign=middle;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-4-schedule-agent" parent="1" value="" edge="1" source="schedule" target="agent" style="html=0;edgeStyle=none;rounded=0;strokeColor=#91400C;strokeWidth=2.2;endArrow=block;endSize=6;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=0;dashPattern=4 3;fontFamily=Helvetica;fontSize=16;fontColor=#91400C;align=center;verticalAlign=middle;">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-5-agent-tool" parent="1" value="选用行情工具" edge="1" source="agent" target="tool" style="html=0;edgeStyle=none;rounded=0;strokeColor=#91400C;strokeWidth=2.2;endArrow=block;endSize=6;endFill=1;exitX=0.78;exitY=1;entryX=0.78;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=4 3;fontFamily=Helvetica;fontSize=16;fontColor=#91400C;align=center;verticalAlign=middle;">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint x="-63" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="data" value="" parent="process" vertex="1" style="html=0;fillColor=#16364B;strokeColor=none;strokeWidth=1.4;rounded=1;absoluteArcSize=1;arcSize=16;">
+          <mxGeometry x="13" y="326" width="642" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="breakpoint" value="Data    ·    MarketDataService.getQuote" parent="data" vertex="1" style="html=0;fillColor=none;strokeColor=none;strokeWidth=1.4;rounded=0;absoluteArcSize=1;arcSize=0;text;align=center;verticalAlign=middle;spacing=0;fontSize=21;fontColor=#FFFFFF;fontFamily=Helvetica;fontStyle=1;connectable=0;">
+          <mxGeometry x="0" y="0" width="642" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -40,7 +40,7 @@ SVG_NAMES = """uploaded-parts-gap horizontal-and-vertical-sharding rpc-architect
 late-stock-release merge-idempotency order-lock-callback redis-pub-sub-delivery
 pipeline-and-agent-decisions voice-subtitle-submit like-events cart-merge promotion-order
 receipt-coverage record-snapshot transfer-timeout refund-eligibility bloom-filter-false-positive
-attempt-ownership attempt-ownership-check payment-outbox cache-read system-overview
+attempt-ownership attempt-ownership-check payment-outbox cache-read
 array-slice-assignment slice-growth rwmutex-writer""".split()
 SVG_SAMPLES = {f"{SVG}/assets/samples/{name}.svg" for name in SVG_NAMES}
 README_IMAGES = {
@@ -57,7 +57,8 @@ README_IMAGES = {
         "payment-retry-flow-ea76fb747b",
     )
 }
-README_SVGS = {"docs/replication-lag.svg", "docs/circular-queue.svg", "docs/inventory-deduplication.svg"}
+DRAW_SVG = ("system-overview", "quote-paths")
+README_SVGS = {f"docs/{name}.svg" for name in DRAW_SVG} | {"docs/replication-lag.svg", "docs/circular-queue.svg", "docs/inventory-deduplication.svg"}
 SVG_DIAGRAMS = SVG_SAMPLES | README_SVGS
 DRAW_EDITOR = urlunsplit(("https", "app.diagrams.net", "/", "", ""))
 DRAW_EDITOR_DOCS = {"README.md", f"{DRAW}/references/export-and-files.md"}
@@ -98,7 +99,7 @@ CORE.update(f"{DRAW}/{file}" for file in (
     "references/export-and-files.md", "references/spec-and-routing.md", "references/style-spec.md",
     "references/use-cases.md", "references/xml-and-layout.md", "scripts/build_drawio.py",
     "scripts/check_drawio.py", "scripts/export_drawio.py", "scripts/edit_page.py"))
-CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS)
+CORE.update(f"{DRAW}/examples/{name}.drawio" for name in DIAGRAMS + DRAW_SVG)
 CORE.update(f"{DRAW}/examples/{name}.spec.json" for name in SPEC_DIAGRAMS)
 CORE.update(LOGOS)
 CORE.update(SVG_DIAGRAMS)

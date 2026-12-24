@@ -4,11 +4,13 @@
 
 ## 未发布
 
+- [AgentInvest 系统架构图](skills/xg-drawio/examples/system-overview.drawio)移入 draw.io 图集，新增[行情调用路径图](skills/xg-drawio/examples/quote-paths.drawio)。两张图都能下载源文件，原架构图的在线分享链接和收藏继续可用。
+
 ## v1.2.0 · 2026-12-24
 
 - 新增概念手绘和场景手绘，更新 6 张书架手绘样图。三种画风各有一张默认母版，仍可指定单图。
 - `xg-tech-diagrams` 讲解代码和故障时，用请求路径、关键字段和前后状态说明原因。
-- `xg-drawio` 补充系统架构图画法，`xg-svg` 新增 [AgentInvest 系统架构图](skills/xg-svg/assets/samples/system-overview.svg)。
+- `xg-drawio` 补充系统架构图画法，`xg-svg` 新增 [AgentInvest 系统架构图](docs/system-overview.svg)。
 - 在线风格库新增「作者小 G」入口。README 的 9 张 WebP 预览需要联网，离线图集不受影响。
 
 升级时保留 `.local/`。BK01–BK03、BK09、BK10、BK15 已下架。指定过这些编号的调用请[重选样图](skills/xg-tech-diagrams/references/sample-index.md)，只写风格名的调用无需修改。
