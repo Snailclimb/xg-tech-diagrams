@@ -321,11 +321,11 @@ node tests/invocations.mjs
 
 ## 最近更新
 
-### v1.1.0 · 2026-12-17
+### v1.2.0 · 2026-12-24
 
-- 新增 `xg-svg`，不用生图模型也能画可编辑的 SVG 技术图，附 24 张样图。
-- 在[配图风格库](https://draw.javaguide.cn/)搜一次“缓存读取”，就能对比 AI 插图、SVG 和 draw.io 三种画法。
-- 书架手绘新增 3 张 Go 配图，AI 插图现有 19 种风格、41 张样图。
+- 新增两种手绘风格。讲清两个概念的区别，试试[概念手绘](skills/xg-tech-diagrams/assets/samples/S05.webp)。想看一次请求怎么命中缓存，试试[场景手绘](skills/xg-tech-diagrams/assets/samples/T03.webp)。
+- 书架手绘更新了 6 张样图。[配图风格库](https://draw.javaguide.cn/)现有 21 种画风、54 张 AI 插图。
+- 后端拆成五个模块，就要部署五个服务吗？看看 SVG 图集新增的 [AgentInvest 系统架构图](skills/xg-svg/assets/samples/system-overview.svg)。
 
 [查看完整更新记录](CHANGELOG.md) · [下载最新正式版](https://github.com/Snailclimb/xg-tech-diagrams/releases/latest)
 
