@@ -23,6 +23,7 @@
 
 ## 分工与数据来源
 
+- [AgentInvest 系统架构图](../assets/samples/system-overview.svg) 把五个模块放在同一个 Spring Boot 进程里，右侧列出按需调用的外部服务，下方放 PostgreSQL 和 Redis。Vue 前端发起 HTTP 订阅请求，后端沿同一条连接持续推送分析进度。两条方向相反的箭头分别表示请求和 SSE 推送。
 - [缓存读取时，哪次需要查数据库](../assets/samples/cache-read.svg) 应用、缓存和数据库各占一列。第一次缓存未命中，应用查库取回 89 元，回填后再返回。第二次缓存命中，箭头只在前两列之间往返。比较两条路径时，把省掉的那一步留空。
 - [谁决定研究员的下一步](../assets/samples/pipeline-and-agent-decisions.svg) 上半幅画 Java 策略安排的角色顺序，下半幅从研究员引出局部决策。把“下一个角色”和“这个角色接下来查什么”放在两个层次，避免把查新闻读成每次都要执行的步骤。
 - [提交时临时字幕会漏掉吗](../assets/samples/voice-subtitle-submit.svg) 从波形到页面字幕，再到提交帧，已定稿和临时片段始终保持左右顺序。最后两行保留相同原文，读者能逐字核对 `data.text` 里有没有后半句。

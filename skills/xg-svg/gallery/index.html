@@ -488,9 +488,18 @@ dialog::backdrop{background:#0f211dd1}
 <button class="zoom" aria-label="放大预览 · 评分请求在哪一段时间重叠"><img src="../assets/samples/attempt-ownership.svg" alt="简历 5 的执行编号先是 a1。超时重置清空了编号，B 领到任务后写入 b1。两次调用曾同时等待模型回复。A 先拿到回复，但用 a1 更新心跳只影响 0 行。B 随后用 b1 更新心跳成功，锁行复核任务仍在分析中且编号仍为 b1 后，保存了报告。"></button>
 <p>对齐接手时间与等待区间。A 还在等模型回复时，B 已经接手，超时重置没有取消原调用。</p>
 </article>
-<article id="cache-read" data-group="分工与数据来源" data-search="两次读商品价格，哪次要查库？ 连续查询商品 42 的价格，第二次缓存仍有效。 应用 缓存 数据库 第一次 · 未命中 回填后返回 89 元 查价格 没有记录 查数据库 89 元 回填 89 元 第二次 · 命中 直接返回 89 元 无需查库">
+<article id="system-overview" data-group="分工与数据来源" data-search="AgentInvest 系统整体架构 AgentInvest Vue 3 个股研究 持仓看板 分析记录 预警中心 Spring Boot 4 Java 25 · 单个进程 Web 接收请求，推送分析进度 Service 调度分析任务，管理预警 内置研究工具与 MCP 工具 Agent AgentScope Java 标准流水线或多模型辩论 Data 行情、K 线与技术指标 stock-crawler 取数，Caffeine 缓存 Common 通用响应、异常与加密 HTTP 请求 SSE 推送进度 外部服务 按需调用 新闻搜索 MCP 服务 模型 API 行情源 PostgreSQL 会话、报告与配置 Redis 行情缓存、订阅票据 持久化 读写缓存">
 <div class="meta">
 <small><span>11</span>分工与数据来源</small>
+<a href="../assets/samples/system-overview.svg" target="_blank" rel="noopener" aria-label="打开 SVG · AgentInvest 系统架构图">打开 SVG <span aria-hidden="true">↗</span></a>
+</div>
+<h2>AgentInvest 系统架构图</h2>
+<button class="zoom" aria-label="放大预览 · AgentInvest 系统架构图"><img src="../assets/samples/system-overview.svg" alt="Vue 3 页面发起 HTTP 请求，接收 SSE 推送。一个 Spring Boot 进程包含 Web、Service、Agent、Data 和 Common 五个模块。Service 可接入新闻搜索与 MCP 服务，Agent 调用模型，Data 访问行情源。stock-crawler 和 Caffeine 在进程内，PostgreSQL 和 Redis 在进程外。"></button>
+<p>把五个模块放在同一个 Spring Boot 进程里，右侧列出按需调用的外部服务，下方放 PostgreSQL 和 Redis。Vue 前端发起 HTTP 订阅请求，后端沿同一条连接持续推送分析进度。两条方向相反的箭头分别表示请求和 SSE 推送。</p>
+</article>
+<article id="cache-read" data-group="分工与数据来源" data-search="两次读商品价格，哪次要查库？ 连续查询商品 42 的价格，第二次缓存仍有效。 应用 缓存 数据库 第一次 · 未命中 回填后返回 89 元 查价格 没有记录 查数据库 89 元 回填 89 元 第二次 · 命中 直接返回 89 元 无需查库">
+<div class="meta">
+<small><span>12</span>分工与数据来源</small>
 <a href="../assets/samples/cache-read.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 缓存读取时，哪次需要查数据库">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>缓存读取时，哪次需要查数据库</h2>
@@ -499,7 +508,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="pipeline-and-agent-decisions" data-group="分工与数据来源" data-search="研究员的下一步，谁来定？ Java 策略安排执行顺序 研究员 技术分析师 舆情分析师 并行 投资经理汇总 研究员的模型选择下一步查什么 读到收盘价 周五 15:00 可以 继续查新闻 核对发布时间 若现有资料已足够，模型也可以直接给出判断。">
 <div class="meta">
-<small><span>12</span>分工与数据来源</small>
+<small><span>13</span>分工与数据来源</small>
 <a href="../assets/samples/pipeline-and-agent-decisions.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 谁决定研究员的下一步">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>谁决定研究员的下一步</h2>
@@ -508,7 +517,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="voice-subtitle-submit" data-group="分工与数据来源" data-search="点提交的那一刻，临时字幕会漏掉吗？ 前半句已定稿 停顿 2 秒 后半句仍在识别 页面字幕 先算文件哈希， 只改文件名也能识别 点击“提交回答” isFinal=false data.text 后端用提交的整段文字覆盖识别缓冲区。">
 <div class="meta">
-<small><span>13</span>分工与数据来源</small>
+<small><span>14</span>分工与数据来源</small>
 <a href="../assets/samples/voice-subtitle-submit.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 提交时临时字幕会漏掉吗">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>提交时临时字幕会漏掉吗</h2>
@@ -517,7 +526,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="like-events" data-group="重复操作与结果" data-search="同一个赞送达两次，会多算一人吗？ 人数已经更新，队列却没收到确认，于是重投 E93。 首次送达 E93 同一事件重投 新的取消事件 取消 92 人 93 人 原人数 人数不变 +1 登记 E93 +0 已有记录，跳过 −1 取消事件版本更高">
 <div class="meta">
-<small><span>14</span>重复操作与结果</small>
+<small><span>15</span>重复操作与结果</small>
 <a href="../assets/samples/like-events.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 同一个赞送达两次会多算吗">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>同一个赞送达两次会多算吗</h2>
@@ -526,7 +535,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="cart-merge" data-group="重复操作与结果" data-search="登录时重试合并，跑鞋会变成 4 双吗？ 同一款黑色 42 码跑鞋，这次登录的合并标识记作 M1。 1 双 游客车 2 双 账号车 合并 合并记录 标识 M1 3 双 首次合并时，登记 M1 和更新数量在同一笔事务里提交。 响应丢失 用原标识重试 查到 M1 已合并 直接返回 3 双 浏览器收到成功响应后，再清理已合并的游客条目。">
 <div class="meta">
-<small><span>15</span>重复操作与结果</small>
+<small><span>16</span>重复操作与结果</small>
 <a href="../assets/samples/cart-merge.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 购物车合并重试后有几双鞋">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>购物车合并重试后有几双鞋</h2>
@@ -535,7 +544,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="payment-outbox" data-group="重复操作与结果" data-search="同一封支付通知，为什么寄了两次？ EVT_1 收款流水 TX_1001 与待发事件 EVT_1 在支付库一起提交。 支付发件箱 消息队列 待发送 ① 首次投递 队列确认丢失 仍是待发送 ② 重发原事件 订单服务按信上的事件号去重 第一封 · 首次登记成功 同一事务内记下事件号、更新订单、建发货任务。 第二封 · 同号已登记 跳过，订单和发货任务都不再改动。">
 <div class="meta">
-<small><span>16</span>重复操作与结果</small>
+<small><span>17</span>重复操作与结果</small>
 <a href="../assets/samples/payment-outbox.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 同一封支付通知为什么寄了两次">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>同一封支付通知为什么寄了两次</h2>
@@ -544,7 +553,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="promotion-order" data-group="金额与统计口径" data-search="同一双鞋，换个优惠顺序少付 27 元 跑鞋 269 元，打九折和满 250 元减 30 元可以叠加。 九折券 满 250 减 30 269 × 0.9 242.10 &lt; 250 242.10 元 未达到满减门槛 269 ≥ 250 239 × 0.9 215.10 元 少付 27 元 第一步 第二步 应付 判断满减时，看这一步的商品金额。">
 <div class="meta">
-<small><span>17</span>金额与统计口径</small>
+<small><span>18</span>金额与统计口径</small>
 <a href="../assets/samples/promotion-order.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 优惠顺序为什么能差 27 元">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>优惠顺序为什么能差 27 元</h2>
@@ -553,7 +562,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="receipt-coverage" data-group="金额与统计口径" data-search="1,000 条明细里，哪 900 条算进分母？ 每个圆点代表厂商已受理的 10 条设备明细。 900 条支持回执 810 条已确认到达 按设备明细去重 90 条暂无回执 仍计入分母 100 条不支持回执 不计入分母 已确认到达比例 810 ÷ 900 = 90%">
 <div class="meta">
-<small><span>18</span>金额与统计口径</small>
+<small><span>19</span>金额与统计口径</small>
 <a href="../assets/samples/receipt-coverage.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 哪些回执计入分母">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>哪些回执计入分母</h2>
@@ -562,7 +571,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="record-snapshot" data-group="同一案例的连续配图" data-search="小 G 领走第八份，钱到账了吗？ 红包 H1 共 10 份，钱包已从发送人账户扣了 100 元。 8 9 10 前 7 份已到账，共 70 元 剩 20 元 第 8 份 领取单 C8 小 G 已领 10 元 待入账 核对转账 转账单 T8 按原单查钱包流水 是否到账待核实">
 <div class="meta">
-<small><span>19</span>同一案例的连续配图</small>
+<small><span>20</span>同一案例的连续配图</small>
 <a href="../assets/samples/record-snapshot.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 从第八份红包找到两张单据">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>从第八份红包找到两张单据</h2>
@@ -571,7 +580,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="transfer-timeout" data-group="同一案例的连续配图" data-search="钱包已经加款，领取单还在等什么？ 同一笔转账 T8，成功响应没能送回红包服务。 领取单 C8 小 G 领到 10 元 待入账 转账单 T8 余额 +10 元 已成功 响应丢失 查 T8 返回原流水 核对收款人、金额和流水号，C8 改为已到账。">
 <div class="meta">
-<small><span>20</span>同一案例的连续配图</small>
+<small><span>21</span>同一案例的连续配图</small>
 <a href="../assets/samples/transfer-timeout.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 钱包已加款，领取单还在等什么">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>钱包已加款，领取单还在等什么</h2>
@@ -580,7 +589,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="refund-eligibility" data-group="同一案例的连续配图" data-search="100 元红包到期，退 20 元还是 30 元？ 到期时，只有尚未分给群友的钱可以直接退回。 70 元 10 元 20 元 前 7 人已到账 未领 20 元 退给发送人 小 G 已领 10 元 查原转账单，确认是否到账。 查到成功流水 确认小 G 已到账。 结果仍未知 继续查原单，留着这 10 元。 已停止补发 所有尝试都已终止且未付款， 才按约定另建补偿退款单。">
 <div class="meta">
-<small><span>21</span>同一案例的连续配图</small>
+<small><span>22</span>同一案例的连续配图</small>
 <a href="../assets/samples/refund-eligibility.svg" target="_blank" rel="noopener" aria-label="打开 SVG · 到期时能直接退多少">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>到期时能直接退多少</h2>
@@ -589,7 +598,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="array-slice-assignment" data-group="代码与运行结果" data-search="为什么改 b[0] 不影响 a，改 c[0] 却会改变 a[0]？ 初始数组 a := [3]int{1, 2, 3} 1 b := a 数组 b 复制了全部元素 a 2 3 b 10 a[0] 仍是 1 b[0] = 10 c := a[:] 切片 c 与 a 共享数据 20 c[0] = 20 b[0] 仍是 10">
 <div class="meta">
-<small><span>22</span>代码与运行结果</small>
+<small><span>23</span>代码与运行结果</small>
 <a href="../assets/samples/array-slice-assignment.svg" target="_blank" rel="noopener" aria-label="打开 SVG · Go 数组和切片，哪次写入会改动原数组">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>Go 数组和切片，哪次写入会改动原数组</h2>
@@ -598,7 +607,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="slice-growth" data-group="代码与运行结果" data-search="候选容量同为 832，为什么 []byte 和 []int 的实际容量不同？ 原容量 512，追加第 513 个元素 → 候选容量 832 Go 1.26.4 · darwin/arm64 元素大小 候选容量 × 元素大小 按分配规格取整 实际容量 []byte 1 字节 832 × 1 = 832 B 896 B 896 ÷ 1 896 个 []int 8 字节 832 × 8 = 6656 B 6784 B 6784 ÷ 8 848 个">
 <div class="meta">
-<small><span>23</span>代码与运行结果</small>
+<small><span>24</span>代码与运行结果</small>
 <a href="../assets/samples/slice-growth.svg" target="_blank" rel="noopener" aria-label="打开 SVG · Go 切片扩容，为什么 832 变成了 896 和 848">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>Go 切片扩容，为什么 832 变成了 896 和 848</h2>
@@ -607,7 +616,7 @@ dialog::backdrop{background:#0f211dd1}
 </article>
 <article id="rwmutex-writer" data-group="代码与运行结果" data-search="A 持有读锁，B 已经在等写锁，C 能和 A 一起读吗？ sync.RWMutex 时间 A 释放读锁 B 释放写锁 A 读 持有读锁 B 写 等 A 释放 持有写锁 C 读 等 B 写完并释放 B 已在等写锁，后来的 C 调用 RLock 会阻塞">
 <div class="meta">
-<small><span>24</span>代码与运行结果</small>
+<small><span>25</span>代码与运行结果</small>
 <a href="../assets/samples/rwmutex-writer.svg" target="_blank" rel="noopener" aria-label="打开 SVG · Go 读写锁，为什么 A 读完了 C 还不能读">打开 SVG <span aria-hidden="true">↗</span></a>
 </div>
 <h2>Go 读写锁，为什么 A 读完了 C 还不能读</h2>

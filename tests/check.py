@@ -40,9 +40,23 @@ SVG_NAMES = """uploaded-parts-gap horizontal-and-vertical-sharding rpc-architect
 late-stock-release merge-idempotency order-lock-callback redis-pub-sub-delivery
 pipeline-and-agent-decisions voice-subtitle-submit like-events cart-merge promotion-order
 receipt-coverage record-snapshot transfer-timeout refund-eligibility bloom-filter-false-positive
-attempt-ownership attempt-ownership-check payment-outbox cache-read
+attempt-ownership attempt-ownership-check payment-outbox cache-read system-overview
 array-slice-assignment slice-growth rwmutex-writer""".split()
 SVG_SAMPLES = {f"{SVG}/assets/samples/{name}.svg" for name in SVG_NAMES}
+README_IMAGES = {
+    urlunsplit(("https", "oss.javaguide.cn", f"/github/javaguide/ai/coding/skills/{REPO}-{image}.webp", "", ""))
+    for image in (
+        "bookshelf-debate-c0caf88433",
+        "bookshelf-design-2b1df5d03b",
+        "cache-read-drawio-8fa9597674",
+        "cache-read-illustration-049ef29050",
+        "gallery-db1968031d",
+        "order-diagrams-c8dd718983",
+        "order-lifecycle-3a699a1b8c",
+        "outbox-event-flow-664c281045",
+        "payment-retry-flow-ea76fb747b",
+    )
+}
 README_SVGS = {"docs/replication-lag.svg", "docs/circular-queue.svg", "docs/inventory-deduplication.svg"}
 SVG_DIAGRAMS = SVG_SAMPLES | README_SVGS
 DRAW_EDITOR = urlunsplit(("https", "app.diagrams.net", "/", "", ""))
@@ -158,6 +172,10 @@ def check_content(name):
         require(body.count(badge) == 1, "Check latest release badge")
         require(body.count(download) == 1 and "!" + download not in body, "Check latest release link")
         body = body.replace(badge, "").replace(download, "")
+        for url in README_IMAGES:
+            preview = f'<a href="{url}"><img src="{url}"'
+            require(body.count(preview) == 1, f"Check README image: {url}")
+            body = body.replace(preview, "").replace(f"]({url})", "]()")
         # Match whole URLs before normalization, including a bare URL at end of line.
         body, count = re.subn(rf"(?<!\S){re.escape(REPO_URL)}(?!\S)", "", body)
         require(count == 1, "Check installation URL")
@@ -406,7 +424,7 @@ def check_links(files, rows):
             continue
         if name == GALLERY and url == REPO_URL:
             continue
-        if name == "README.md" and url in (AUTHOR_URL, ONLINE, LATEST_RELEASE, RELEASE_BADGE):
+        if name == "README.md" and (url in README_IMAGES or url in (AUTHOR_URL, ONLINE, LATEST_RELEASE, RELEASE_BADGE)):
             continue
         if name == "README.md" and url.startswith(ONLINE + "#"):
             require(urlsplit(url).fragment in anchors[GALLERY], f"Unknown online anchor: {url}")

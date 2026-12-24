@@ -15,7 +15,7 @@
 
 - 如果想要更形象的可视化效果，可以用 `xg-tech-diagrams` 画插图。**这个需要模型支持生图，推荐用 GPT Image 或者 Nano Banana。**
 - 如果后面还得调整，可以用 `xg-drawio` 生成可编辑的 `.drawio` 配图。**模型不支持生图也能用。**
-- 想精确控制图里的数字和连线，直接把图放进正文，可以试试 `xg-svg`。**同样不用生图模型。** 我整理了 [24 张 SVG 样图](skills/xg-svg/references/sample-index.md)供大家参考。
+- 想精确控制图里的数字和连线，直接把图放进正文，可以试试 `xg-svg`。**同样不用生图模型。** 我整理了 [25 张 SVG 样图](skills/xg-svg/references/sample-index.md)供大家参考。
 
 **Codex、DeepSeek Harness、Claude Code、WorkBuddy** 等支持 Agent Skills 的工具都能用这三个 Skill。
 
@@ -28,8 +28,8 @@
     <th width="33%">两次请求对比<br><code>xg-svg</code></th>
   </tr>
   <tr>
-    <td align="center"><a href="skills/xg-tech-diagrams/assets/samples/M01.webp"><img src="skills/xg-tech-diagrams/assets/samples/M01.webp" width="100%" alt="剪纸剧场画法，服务先查缓存，未命中时查数据库并回填缓存"></a></td>
-    <td align="center"><a href="docs/cache-read.png"><img src="docs/cache-read.png" width="100%" alt="缓存命中后直接返回，未命中时查库、回填缓存再返回的可编辑流程图"></a></td>
+    <td align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-cache-read-illustration-049ef29050.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-cache-read-illustration-049ef29050.webp" width="100%" alt="剪纸剧场画法，服务先查缓存，未命中时查数据库并回填缓存"></a></td>
+    <td align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-cache-read-drawio-8fa9597674.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-cache-read-drawio-8fa9597674.webp" width="100%" alt="缓存命中后直接返回，未命中时查库、回填缓存再返回的可编辑流程图"></a></td>
     <td align="center"><a href="skills/xg-svg/assets/samples/cache-read.svg"><img src="skills/xg-svg/assets/samples/cache-read.svg" width="100%" alt="连续两次读商品价格，第一次查库回填 89 元，第二次命中缓存，无需查库"></a></td>
   </tr>
   <tr>
@@ -88,16 +88,16 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 <table>
   <tr>
     <td colspan="2">
-      <a href="skills/xg-tech-diagrams/assets/readme/gallery.png"><img src="skills/xg-tech-diagrams/assets/readme/gallery.png" width="100%" alt="配图风格库，按文章内容筛选画风，并排查看书架手绘、概念手绘和场景手绘"></a>
+      <a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-gallery-db1968031d.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-gallery-db1968031d.webp" width="100%" alt="配图风格库，按文章内容筛选画风，并排查看书架手绘、概念手绘和场景手绘"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="skills/xg-tech-diagrams/assets/samples/BK18.png"><img src="skills/xg-tech-diagrams/assets/samples/BK18.png" width="100%" alt="上下两排对照直接写组件和先定 DESIGN.md 时的页面效果"></a>
+      <a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-bookshelf-design-2b1df5d03b.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-bookshelf-design-2b1df5d03b.webp" width="100%" alt="上下两排对照直接写组件和先定 DESIGN.md 时的页面效果"></a>
       <br><strong>书架手绘 · 先定 DESIGN.md 再写组件</strong>
     </td>
     <td width="50%" align="center">
-      <a href="skills/xg-tech-diagrams/assets/samples/BK04.png"><img src="skills/xg-tech-diagrams/assets/samples/BK04.png" width="100%" alt="上排展示研究员与分析师的分工，下排展示采集事实、立论与质疑、经理仲裁"></a>
+      <a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-bookshelf-debate-c0caf88433.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-bookshelf-debate-c0caf88433.webp" width="100%" alt="上排展示研究员与分析师的分工，下排展示采集事实、立论与质疑、经理仲裁"></a>
       <br><strong>书架手绘 · 标准流程与辩论流程</strong>
     </td>
   </tr>
@@ -107,7 +107,7 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 
 > 用 $xg-tech-diagrams 的概念手绘风格，参考样图 S01，比较模型上下文和程序上下文。两栏分别标明谁能看到、由谁提供，无须举业务例子。
 
-书架手绘、概念手绘和场景手绘各有一张合集母版。点开[书架手绘六图合集](skills/xg-tech-diagrams/assets/style-references/bookshelf-handdrawn.png)看纸卡、物件和箭头，点开[概念手绘七图合集](skills/xg-tech-diagrams/assets/style-references/concept-handdrawn.png)看术语、图标和分区。画新图时沿用整组的画风，按题目安排构图，每次只画一幅。也可以指定单图，例如 [BK04 标准与辩论流程](skills/xg-tech-diagrams/assets/samples/BK04.png)。
+书架手绘、概念手绘和场景手绘各有一张合集母版。点开[书架手绘六图合集](skills/xg-tech-diagrams/assets/style-references/bookshelf-handdrawn.png)看纸卡、物件和箭头，点开[概念手绘七图合集](skills/xg-tech-diagrams/assets/style-references/concept-handdrawn.png)看术语、图标和分区。画新图时沿用整组的画风，按题目安排构图，每次只画一幅。也可以指定单图，例如 [BK04 标准与辩论流程](https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-bookshelf-debate-c0caf88433.webp)。
 
 [《AI 全栈开发实战》的 6 张示例](skills/xg-tech-diagrams/references/styles/bookshelf-handdrawn.md)展示了怎样用同一套纸卡讲不同的问题。比如 [BK17](skills/xg-tech-diagrams/assets/samples/BK17.png) 横排三个 Skill 讲交接，[BK21](skills/xg-tech-diagrams/assets/samples/BK21.png) 上下对齐同一批任务讲续采，[BK22](skills/xg-tech-diagrams/assets/samples/BK22.png) 用四行短箭头对照访问条件和结果。
 
@@ -145,13 +145,13 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 
 一篇文章要配好几张图，也可以放进同一个文件里。比如[这份订单示例](skills/xg-drawio/examples/order-lifecycle.drawio)就有两页。第一页讲订单在哪一步可以取消，第二页单独讲支付成功后谁来更新订单。
 
-<p align="center"><a href="docs/order-lifecycle.png"><img src="docs/order-lifecycle.png" width="620" alt="订单状态图，待支付时可取消，支付确认后依次发货、签收"></a></p>
+<p align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-order-lifecycle-3a699a1b8c.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-order-lifecycle-3a699a1b8c.webp" width="620" alt="订单状态图，待支付时可取消，支付确认后依次发货、签收"></a></p>
 
 > 用 $xg-drawio 把订单示例的第二页导出成 SVG，再把两页合成一份 PDF。不要改源文件。
 
 同样是讲订单，如果想让读者看懂订单表和订单明细表是怎么关联的，就可以画一张 ER 图。我把用 `xg-drawio` 画的 **6 种技术图** 拼在了一起，大家可以对比着看。
 
-<p align="center"><a href="docs/order-diagrams.png"><img src="docs/order-diagrams.png" width="680" alt="一笔订单，六张技术图。用架构图、流程图、时序图、状态图、ER 图和思维导图分别展示商城服务、缓存读取、支付通知、订单流转、订单与明细的关系和订单信息"></a></p>
+<p align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-order-diagrams-c8dd718983.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-order-diagrams-c8dd718983.webp" width="680" alt="一笔订单，六张技术图。用架构图、流程图、时序图、状态图、ER 图和思维导图分别展示商城服务、缓存读取、支付通知、订单流转、订单与明细的关系和订单信息"></a></p>
 
 想自己改改看？下载[这 6 张图的 draw.io 源文件](skills/xg-drawio/examples/order-diagrams.drawio)。第 1 页是拼图，第 2～7 页每页一张图，可以单独修改和导出。
 
@@ -159,7 +159,7 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 
 > 用 $xg-drawio 画一张订单事务发件箱架构图，分生产侧、消息通道区和消费侧。生产侧同事务写订单表和发件箱表，中继拉取待发事件投递到主题并在确认入队后回写已发送；消费侧同事务记 event_id 去重并扣减库存、提交后再确认，重复只跳过已处理消息，重试耗尽转死信队列。
 
-<p align="center"><a href="docs/outbox-event-flow.png"><img src="docs/outbox-event-flow.png" width="760" alt="订单事务发件箱架构图，分生产侧、消息通道区和消费侧，包含本地事务、异步投递、确认入队回写、消费事务幂等去重与死信队列"></a></p>
+<p align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-outbox-event-flow-664c281045.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-outbox-event-flow-664c281045.webp" width="760" alt="订单事务发件箱架构图，分生产侧、消息通道区和消费侧，包含本地事务、异步投递、确认入队回写、消费事务幂等去重与死信队列"></a></p>
 
 需要调整分区或增减下游服务？直接打开[事务发件箱 .drawio 源文件](skills/xg-drawio/examples/outbox-event-flow.drawio)拖动修改。
 
@@ -167,7 +167,7 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 
 > 用 $xg-drawio 画一张适合手机正文阅读的支付扣款重试流程图。限定渠道支持幂等，只画成功、明确拒绝、超时或断网这几类结果：超时或断网带同一幂等键退避重试最多 2 次，耗尽后挂起待查单对账、不直接判失败；终态响应中成功更新已支付，明确拒绝直接标记失败不再重试，并在图底注明“处理中”需查单对账而非再次扣款。
 
-<p align="center"><a href="docs/payment-retry-flow.png"><img src="docs/payment-retry-flow.png" width="440" alt="支付扣款超时与重试流程图，两列竖向排版，区分超时或断网的有限幂等重试、挂起待对账，以及终态响应中的明确成功和明确拒绝出口，并注明处理中需查单而非再次扣款"></a></p>
+<p align="center"><a href="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-payment-retry-flow-ea76fb747b.webp"><img src="https://oss.javaguide.cn/github/javaguide/ai/coding/skills/xg-tech-diagrams-payment-retry-flow-ea76fb747b.webp" width="440" alt="支付扣款超时与重试流程图，两列竖向排版，区分超时或断网的有限幂等重试、挂起待对账，以及终态响应中的明确成功和明确拒绝出口，并注明处理中需查单而非再次扣款"></a></p>
 
 这份[支付重试 .drawio 源文件](skills/xg-drawio/examples/payment-retry-flow.drawio)也可以按你的业务重试次数直接改字。
 
@@ -180,6 +180,12 @@ npx skills add Snailclimb/xg-tech-diagrams --skill xg-svg
 > 用 $xg-svg 画出购物车合并的重试过程。游客车 1 双，账号车 2 双。首次合并已提交但响应丢失，重试时用原标识 M1 查回合并记录。让读者看清为什么仍是 3 双鞋。
 
 <p align="center"><a href="skills/xg-svg/assets/samples/cart-merge.svg"><img src="skills/xg-svg/assets/samples/cart-merge.svg" width="520" alt="购物车首次合并得到 3 双鞋，重试时凭 M1 查回原结果，仍是 3 双"></a></p>
+
+**AgentInvest · 系统架构图**
+
+后端拆成了五个模块，就要部署五个服务吗？看图里的绿色框，Web、Service、Agent、Data 和 Common 都跑在同一个 Spring Boot 进程里。再看上面两条方向相反的箭头。浏览器发起订阅后，后端沿着同一条连接陆续发回分析进度，这就是图里的 SSE 推送。
+
+<p align="center"><a href="skills/xg-svg/assets/samples/system-overview.svg"><img src="skills/xg-svg/assets/samples/system-overview.svg" width="671" alt="Vue 前端、Spring Boot 后端的五个模块、外部服务和数据存储"></a></p>
 
 下面这三张图都是用 DeepSeek Harness 调用 `xg-svg` 画的，点开就能看原图。
 
@@ -201,7 +207,7 @@ C 写到了下标 0，为什么还排在 B 后面？从队首 `head` 开始读�
 
 <p align="center"><a href="docs/inventory-deduplication.svg"><img src="docs/inventory-deduplication.svg" width="680" alt="第一次在同一事务中登记事件 E7 并扣减库存，剩 9 本。确认丢失后再次收到 E7，查到处理记录便跳过，仍剩 9 本"></a></p>
 
-下载项目后，用浏览器打开 [SVG 图集](skills/xg-svg/gallery/index.html)就能看 24 张原图。可以按位置、归属、时序等八类关系筛选，也可以直接搜图里的字，比如「布隆过滤器」「PUBLISH」。搜「Go 横版」能找到左右对照、逐列换算和共用时间轴的三张示例。点开图片能看原始尺寸，手机上可以用两根手指放大。
+下载项目后，用浏览器打开 [SVG 图集](skills/xg-svg/gallery/index.html)就能看 25 张原图。可以按位置、归属、时序等八类关系筛选，也可以直接搜图里的字，比如「布隆过滤器」「PUBLISH」。搜「Go 横版」能找到左右对照、逐列换算和共用时间轴的三张示例。点开图片能看原始尺寸，手机上可以用两根手指放大。
 
 图集里还可以直接选画法，复制调用语句。默认用**书架浅色**，讲服务调用可以试试**极简工程**，讲数组、队列用**数据结构图解**，讲等待、延迟用**时间轴图解**。[这 23 个图元](skills/xg-svg/assets/primitives.svg)可以拆开用，文字和线条都能改。
 

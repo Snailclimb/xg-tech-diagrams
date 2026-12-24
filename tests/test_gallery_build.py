@@ -119,7 +119,9 @@ class WebGalleryTests(unittest.TestCase):
         libraries = self.builder.web_libraries(emitted.__setitem__)
         svg = {item["id"]: item for item in libraries["svg"]}
         drawio = {item["id"]: item for item in libraries["drawio"]}
-        self.assertEqual((len(svg), len(drawio)), (24, 5))
+        self.assertEqual((len(svg), len(drawio)), (25, 5))
+        self.assertEqual(svg["system-overview"]["groups"], ["分工与数据来源"])
+        self.assertIn("SSE 推送进度", svg["system-overview"]["search"])
         self.assertIn("布隆过滤器", svg["bloom-filter-false-positive"]["search"])
         self.assertIn("PUBLISH", svg["redis-pub-sub-delivery"]["search"])
         self.assertIn("event_id", drawio["outbox-event-flow"]["search"])

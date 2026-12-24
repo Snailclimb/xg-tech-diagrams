@@ -269,7 +269,7 @@ const svgCards = Array.from(svgPage.matchAll(/<article id="([^"]+)" data-group="
       return {textContent: markup.match(new RegExp('<' + selector + '>(.*?)</' + selector + '>'))[1]};
     }
   }));
-assert.equal(svgCards.length, 24);
+assert.equal(svgCards.length, 25);
 const stylePicker = svgPage.match(/<details id="svg-styles">[\s\S]*?<\/details>/)[0];
 const svgChoices = Array.from(stylePicker.matchAll(/<button data-lib="([^"]+)" data-call="([^"]+)"/g),
   ([, lib, call]) => ({
@@ -302,7 +302,8 @@ svgSearch.value = 'Go 横版';
 svgSearch.oninput();
 assert.deepEqual(svgCards.filter(c => !c.hidden).map(c => c.id), goExamples);
 for (const [q, id] of [['布隆过滤器','bloom-filter-false-positive'], ['消息队列','payment-outbox'],
-  ['微信支付','order-lock-callback'], ['pUbLiSh','redis-pub-sub-delivery'], ['缓存读取 89元','cache-read']]) {
+  ['微信支付','order-lock-callback'], ['pUbLiSh','redis-pub-sub-delivery'],
+  ['Vue SSE','system-overview'], ['缓存读取 89元','cache-read']]) {
   svgSearch.value = q;
   svgSearch.oninput();
   assert.deepEqual(svgCards.filter(c => !c.hidden).map(c => c.id), [id], q);
