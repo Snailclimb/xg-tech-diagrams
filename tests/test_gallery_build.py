@@ -190,6 +190,45 @@ class WebGalleryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.builder.web_libraries(lambda name, content: None)
 
+    def test_web_search_pages_and_verification_are_isolated(self):
+        import gallery_search as search
+        builder = self.builder
+        data = builder.load_catalog()
+        data["libraries"] = builder.web_libraries(lambda *_: None)
+        first = data["styles"][0]["images"][0]
+        first["title"] = 'A < B </script> & "C"'
+        for style in data["styles"]:
+            for pic in style["images"]:
+                pic["src"] = pic["original"] = "images/" + Path(pic["src"]).name
+        files = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "ownership.json"
+            proof = dict(google="g"*43, bing="a"*32, indexnow="d"*48)
+            config.write_text(json.dumps(proof))
+            pages = dict(search.web_pages(data, files.__setitem__, config))
+            self.assertEqual(files[proof["indexnow"] + ".txt"], proof["indexnow"].encode())
+            self.assertIn(search.SITE + "sitemap.xml", files["robots.txt"].decode())
+            nodes = ET.fromstring(files["sitemap.xml"])
+            self.assertEqual(len(nodes), 3)
+            for node, (file, page), count in zip(nodes, pages.items(), (54, 24, 7)):
+                url = search.SITE + (file if file != "index.html" else "")
+                self.assertEqual(node.findtext("{*}loc"), url)
+                self.assertIn(f'rel="canonical" href="{url}"', page["meta"])
+                for name in ("google-site-verification", "msvalidate.01"):
+                    self.assertEqual(name in page["meta"], file == "index.html")
+                markup = re.search(r'<script type="application/ld\+json">(.*?)</script>', page["meta"])[1]
+                images = json.loads(markup)["@graph"][0]["image"]
+                self.assertEqual(len(images), count)
+                self.assertEqual(page["cards"].count("<img "), count)
+                self.assertEqual([x["contentUrl"] for x in images],
+                                 [i.findtext("{*}loc") for i in node.findall("{*}image")])
+                self.assertNotIn("</script>", page["cards"])
+                self.assertNotIn(proof["indexnow"], page["meta"])
+            config.write_text(json.dumps(dict(proof, indexnow="../other")))
+            with self.assertRaises(ValueError):
+                list(search.web_pages(data, files.__setitem__, config))
+            self.assertNotIn("google-site-verification", builder.render(builder.load_catalog()))
+
     def test_web_only_libraries_are_verified_without_modifying_output(self):
         # Leave out the raster styles here so this exercises the site builder without a codec.
         builder = self.builder

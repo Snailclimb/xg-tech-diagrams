@@ -46,7 +46,7 @@ function setupLibraries(data) {
  let stars = readStars(), kind = 'all', group = '', shown = [], opened = null;
  const query = $('#query'), list = $('#list'), title = $('h1'), bar = $('.topbar');
  const artFooter = $('.rail-foot'), originalLabel = $('.group-label').textContent;
- const baseTitle = document.title;
+ const entry = files.find(k=>location.pathname?.endsWith('/'+data.pages?.[k].href)) || 'all';
  const section = document.createElement('div');
  section.className = 'collection-row';
  bar.after(section);
@@ -60,9 +60,16 @@ function setupLibraries(data) {
  });
  const glyphs = {all:'封面', svg:'vector', drawio:'架构'};
  bar.insertAdjacentHTML('afterbegin', `<nav id="collections" aria-label="选择图集">
-   ${Object.keys(kinds).map(k=>`<a href="#${k}" data-kind="${k}">${icon(glyphs[k])}${kinds[k]}<span hidden></span></a>`).join('')}
+   ${Object.keys(kinds).map(k=>`<a href="${data.pages[k].href}" data-kind="${k}">${icon(glyphs[k])}${kinds[k]}<span hidden></span></a>`).join('')}
  </nav>`);
  const tabs = $$('#collections a');
+ // Real links for new tabs and crawlers. Keep search, favorites and scroll behavior in this tab.
+ $('#collections').addEventListener('click',event=>{
+   const tab = event.target.closest('a[data-kind]');
+   if (!tab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+   event.preventDefault();
+   location.hash = tab.dataset.kind;
+ });
  mountAuthorLink(data.authorArt);
  query.placeholder = '搜索主题、样图编号或图中文字';
  query.setAttribute('aria-label','搜索三个图集');
@@ -101,7 +108,7 @@ function setupLibraries(data) {
    scene = '';
    if (!isFav()) view = 'all';
    document.body.dataset.collection = kind;
-   document.title = art ? baseTitle : `${kinds[kind]} · 配图风格库`;
+   document.title = data.pages[kind].title;
    $('.group-label').textContent = art ? originalLabel : categoryLabel();
    $('#scenes').setAttribute('aria-label',$('.group-label').textContent);
    $('#markButton').hidden = artFooter.hidden = !art;
@@ -368,7 +375,7 @@ function setupLibraries(data) {
    }
  });
  function route(key) {
-   key = canonicalKey(key);
+   key = canonicalKey(key || entry);
    const next = files.find(k=>key===k || key.startsWith(k+'-'));
    const fromFiles = kind !== 'all';
    if ($('#file-help').open) $('#file-help').close();

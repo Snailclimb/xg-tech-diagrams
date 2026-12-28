@@ -4,6 +4,8 @@
 
 ## 未发布
 
+- 在线风格库为 SVG 技术图和 draw.io 图表增加独立入口。原分享链接、收藏和跨图集搜索继续可用，关闭 JavaScript 后也能浏览样图和下载源文件。
+
 - [AgentInvest 系统架构图](skills/xg-drawio/examples/system-overview.drawio)移入 draw.io 图集，新增[行情调用路径图](skills/xg-drawio/examples/quote-paths.drawio)。两张图都能下载源文件，原架构图的在线分享链接和收藏继续可用。
 
 ## v1.2.0 · 2026-12-24

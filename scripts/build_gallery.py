@@ -46,7 +46,11 @@ def load_catalog():
     return data
 
 
-def render(data, *, compact=False):
+OFFLINE_META = """<meta name="description" content="按文章内容筛选技术配图风格，用同一道题对比不同画法，按正文宽度预览效果。">
+<title>技术配图风格库 · XG Tech Diagrams</title>"""
+
+
+def render(data, *, compact=False, meta=OFFLINE_META, heading="全部风格", cards=""):
     template = read_source("index.template.html")
     css = read_source("gallery.css").rstrip()
     js = read_source("gallery.js").rstrip()
@@ -58,7 +62,8 @@ def render(data, *, compact=False):
         raise ValueError("Unexpected closing tag in inline CSS or JavaScript")
     formatting = {"separators": (",", ":")} if compact else {"indent": 2}
     catalog = json.dumps(data, ensure_ascii=False, allow_nan=False, **formatting)
-    blocks = {"{{GALLERY_CSS}}": css, "{{GALLERY_JS}}": js,
+    blocks = {"{{GALLERY_META}}": meta, "{{GALLERY_HEADING}}": heading,
+              "{{GALLERY_LIST}}": cards, "{{GALLERY_CSS}}": css, "{{GALLERY_JS}}": js,
               "{{GALLERY_CATALOG}}": catalog.replace("<", r"\u003c")}
     for marker in blocks:
         if template.count(marker) != 1:
@@ -198,7 +203,11 @@ def web_libraries(emit):
     return libraries
 
 
-def build(out, *, verify=False):
+def build(out, *, verify=False, site_config=None):
+    if __package__:
+        from .gallery_search import web_pages
+    else:
+        from gallery_search import web_pages
     out = out.resolve()
     if out == ROOT or ROOT in out.parents:
         raise SystemExit("Choose a gallery directory outside the project.")
@@ -245,7 +254,8 @@ def build(out, *, verify=False):
             image["src"] = asset(original, 1280)
             image["original"] = asset(original)
     libraries = data["libraries"] = web_libraries(emit)
-    html = render(data, compact=True).replace(LOGO, asset(LOGO))
+    logo = asset(LOGO)
+    links = {}
 
     # Serve linked documents as plain UTF-8 text without a Markdown runtime or external requests.
     for name in documents(data):
@@ -254,11 +264,15 @@ def build(out, *, verify=False):
             raise ValueError(name)
         dest = name if name.endswith(".txt") else name + ".txt"
         emit(dest, path.read_bytes())
-        html = html.replace("../" + name, dest)
-    if "../" in html:
-        raise ValueError("Unresolved relative URL")
-    # Exact HTML comparison covers the entire catalog, including sample IDs and topic order.
-    emit("index.html", html.encode("utf-8"))
+        links["../" + name] = dest
+
+    for filename, fields in web_pages(data, emit, site_config):
+        html = render(data, compact=True, **fields).replace(LOGO, logo)
+        for source, dest in links.items():
+            html = html.replace(source, dest)
+        if "../" in html:
+            raise ValueError("Unresolved relative URL")
+        emit(filename, html.encode("utf-8"))
     for path in out.rglob("*"):
         name = path.relative_to(out).as_posix()
         if path.is_symlink() or (not path.is_dir() and name not in expected):
@@ -276,18 +290,19 @@ if __name__ == "__main__":
     mode.add_argument("--check-offline", action="store_true", help="Check the Skill HTML without writing")
     mode.add_argument("--standalone", type=Path, metavar="FILE", help="Embed samples and docs in a new HTML file")
     mode.add_argument("--verify", action="store_true", help="Check an existing web directory without writing")
+    parser.add_argument("--site-config", type=Path, help="External production verification JSON (web only)")
     parser.add_argument("output", type=Path, nargs="?", help="Web directory outside the project")
     args = parser.parse_args()
     try:
         if args.offline or args.check_offline or args.standalone:
-            if args.output:
+            if args.output or args.site_config:
                 parser.error("Offline modes do not accept a web directory")
             if args.standalone:
                 standalone(args.standalone)
             else:
                 offline(check=args.check_offline)
         elif args.output:
-            build(args.output, verify=args.verify)
+            build(args.output, verify=args.verify, site_config=args.site_config)
         else:
             parser.error("Choose an offline mode or provide a web directory")
     except (OSError, ValueError, KeyError, TypeError) as exc:

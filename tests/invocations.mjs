@@ -355,6 +355,7 @@ console.log('Shared gallery viewer fit, original, widths, pinch and image replac
 // Exercise the website's shared search and routes without spinning up a browser.
 const gallerySource = name => readFileSync(new URL('../gallery-src/' + name, import.meta.url), 'utf8');
 const libraries = {
+  pages: {all:{href:'./', title:'技术配图风格库'},svg:{href:'svg.html',title:'SVG 技术图'},drawio:{href:'drawio.html',title:'draw.io 图表'}},
   authorArt:'images/author-moon-demo.webp',
   stylePicker,
   svg: svgCards.map(card => ({id:card.id, groups:[card.dataset.group], title:card.querySelector('h2').textContent,
@@ -379,7 +380,7 @@ field('#github').insertAdjacentHTML = (where, html) => {
 };
 field('#list').classList.remove = () => {};
 field('#catalog').textContent = JSON.stringify({...catalogData, libraries});
-const web = {...context, document:webDocument, location:{hash:'#svg'}, navigator:{clipboard}, setupImageViewer:() => {}};
+const web = {...context, document:webDocument, location:{pathname:'/svg.html',hash:''}, navigator:{clipboard}, setupImageViewer:() => {}};
 const starsKey = 'xg-tech-diagrams-file-favorites-v1';
 prefs.set(starsKey, JSON.stringify(['svg-cache-read','svg-system-overview','retired-file']));
 field('#query').value = '';

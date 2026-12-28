@@ -82,7 +82,7 @@ STYLE_SHEETS = {
     "concept-handdrawn": (4800, 3264),
     "scene-handdrawn": (3200, 3264),
 }
-CORE = {"scripts/build_style_references.sh", "scripts/build_gallery.py", "AGENTS.md", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE",
+CORE = {"scripts/gallery_search.py", "scripts/build_style_references.sh", "scripts/build_gallery.py", "AGENTS.md", "README.md", "CHANGELOG.md", ".gitignore", "LICENSE",
         TEMPLATE, GALLERY_JS, "gallery-src/gallery.css", "gallery-src/catalog.json", "tests/test_gallery_build.py",
         "tests/sample_files.py", "tests/check.py",
         "tests/cases.md", "tests/invocations.mjs", "tests/test_drawio.py", "tests/test_export.py",
