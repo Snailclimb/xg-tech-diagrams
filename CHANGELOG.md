@@ -4,6 +4,8 @@
 
 ## 未发布
 
+- `xg-tech-diagrams` 给整篇文章配图时，优先把不同案例背后的共同机制画透。起稿和验收都会核对图中能否看出判断依据，减少换个例子重复画图的情况。原有调用方式不变。
+
 - 在线风格库为 SVG 技术图和 draw.io 图表增加独立入口。原分享链接、收藏和跨图集搜索继续可用，关闭 JavaScript 后也能浏览样图和下载源文件。
 
 - [AgentInvest 系统架构图](skills/xg-drawio/examples/system-overview.drawio)移入 draw.io 图集，新增[行情调用路径图](skills/xg-drawio/examples/quote-paths.drawio)。两张图都能下载源文件，原架构图的在线分享链接和收藏继续可用。
